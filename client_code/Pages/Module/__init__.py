@@ -7,7 +7,7 @@ from ... import px, router, state
 
 
 class Module(ModuleTemplate):
-    """#module/<id>: the public briefing (anyone can read it): Do / Avoid, case files, sources, further reading and the module's lab. Members also get the
+    """#module/<id>: the public briefing (anyone can read it): a worked example, Do / Avoid, case files, sources, further reading and the module's lab. Members also get the
     three steps beside it: read the briefing (mark_read), drill (#study/<id>), the challenge (#challenge/<id>)."""
 
     def __init__(self, args=(), **properties):
@@ -36,6 +36,13 @@ class Module(ModuleTemplate):
                       meta=[["clock", "%d min" % m["minutes"]], ["cards", "%d recall · %d director's calls" % (m["cards"], m["advice"])],
                             ["target", "Challenge: " + m["challenge"]["title"]]])
         self.brief_panel.items = m["briefing"]
+        wk = m.get("worked")
+        self.worked_sec.visible = bool(wk)
+        if wk:
+            px.set_text(self.dom_nodes["wk_title"], wk["title"])
+            px.set_text(self.dom_nodes["wk_setup"], wk["setup"])
+            self.worked_panel.items = [{"n": k, "text": step} for k, step in enumerate(wk["steps"], 1)]  # not "t": Skulpt leaks comprehension names
+            px.set_text(self.dom_nodes["wk_result"], wk["result"])
         self.do_panel.items = [{"text": x, "good": True} for x in m["do"]]
         self.dont_panel.items = [{"text": x, "good": False} for x in m["dont"]]
         self.cases_sec.visible = bool(m["cases"])

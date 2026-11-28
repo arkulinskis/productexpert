@@ -755,6 +755,16 @@ a.tr-mod:hover { border-color: var(--c-brand); }
 .md-sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
 .anvil-role-md-cases > div { display: grid; gap: 12px; }
 .md-note { margin-top: 10px; }
+/* worked example (Pages/Module, Items/WorkedStep) */
+.md-wk { border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-surface); padding: 18px 20px; }
+.ui .md-wk h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.md-wk > p { margin: 0 0 12px; }
+.anvil-role-md-wk-steps > div { display: grid; gap: 10px; margin: 0 0 12px; }
+.md-wk-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.md-wk-step p { margin: 0; }
+.md-wk-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-brand-soft); color: var(--c-brand-text);
+  font: 700 .75rem/1 var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.md-wk-result { margin: 0; padding-top: 12px; border-top: 1px solid var(--c-line); }
 .md-steps { position: sticky; top: calc(var(--header-h) + 16px); display: grid; gap: 12px; }
 .md-steps.md-guest { display: block; }
 .md-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--c-line); }

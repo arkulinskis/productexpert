@@ -216,6 +216,46 @@
       ['s', 10, 100, 80, 'SLO', 'b'], ['e', 120, 100, 100, 'error budget', 'a'], ['f', 260, 40, 130, 'ship features', ''],
       ['r', 260, 160, 130, 'fix reliability', ''], ['d', 120, 20, 100, 'DORA metrics', 'g']],
       e: [['s', 'e'], ['e', 'f'], ['e', 'r', 1], ['d', 'e', 1]] },
+    prodops: { cap: 'Better decisions with less manual work', n: [
+      ['d', 10, 30, 120, 'data insight', 'b'], ['c', 10, 100, 120, 'customer insight', 'b'], ['p', 10, 170, 120, 'process', 'b'],
+      ['t', 160, 100, 90, 'product teams', ''], ['x', 290, 60, 100, 'decisions', 'a'], ['h', 290, 150, 100, 'hours freed', 'g']],
+      e: [['d', 't'], ['c', 't'], ['p', 't'], ['t', 'x'], ['t', 'h', 1]] },
+    ainative: { cap: 'Building got cheap; judgement and review did not', n: [
+      ['i', 10, 100, 90, 'idea', 'g'], ['p', 130, 40, 110, 'AI prototype', ''], ['e', 130, 160, 110, 'evals + review', 'a'],
+      ['c', 280, 40, 110, 'customer test', 'b'], ['l', 280, 160, 110, 'learning', 'b']],
+      e: [['i', 'p'], ['p', 'c'], ['p', 'e'], ['c', 'l'], ['e', 'l', 1]] },
+    global: { cap: 'Internationalise once, localise per market', n: [
+      ['i', 150, 15, 100, 'i18n core', 'b'], ['a', 10, 110, 110, 'market A', ''], ['b', 145, 110, 110, 'market B', ''],
+      ['c', 280, 110, 110, 'test market', 'a'], ['l', 10, 185, 380, 'price · tax · payments · law · language', 'g']],
+      e: [['i', 'a'], ['i', 'b'], ['i', 'c', 1], ['a', 'l', 1], ['b', 'l', 1]] },
+    mna: { cap: 'A testable thesis, then integrate layer by layer', n: [
+      ['t', 10, 100, 90, 'thesis', 'a'], ['d', 130, 100, 100, 'diligence', 'b'], ['i', 270, 20, 120, 'integrate', ''],
+      ['c', 270, 100, 120, 'connect', 'b'], ['s', 270, 180, 120, 'standalone', 'g']],
+      e: [['t', 'd'], ['d', 'i'], ['d', 'c'], ['d', 's', 1]] },
+    api: { cap: 'A public contract: versioned, documented, predictable', n: [
+      ['v', 10, 30, 110, 'developers', 'g'], ['a', 150, 30, 100, 'API v2', 'b'], ['o', 150, 120, 100, 'API v1', ''],
+      ['d', 290, 30, 100, 'first call', 'b'], ['p', 290, 120, 100, 'deprecation', 'a'], ['t', 10, 185, 380, 'pricing · limits · notice', 'g']],
+      e: [['v', 'a'], ['a', 'd'], ['o', 'p'], ['o', 'a', 1], ['t', 'a', 1]] },
+    saleslead: { cap: 'Committed, planned, exploring', n: [
+      ['r', 10, 100, 90, 'deal request', 'g'], ['n', 130, 100, 100, 'real need', 'b'], ['c', 270, 20, 120, 'committed', 'b'],
+      ['p', 270, 100, 120, 'planned', ''], ['e', 270, 180, 120, 'exploring', 'a']],
+      e: [['r', 'n'], ['n', 'c'], ['n', 'p'], ['n', 'e', 1]] },
+    pricetest: { cap: 'Revenue per visitor and retention, not conversion alone', n: [
+      ['r', 10, 30, 120, 'research', 'g'], ['k', 10, 110, 120, 'packaging test', ''], ['n', 10, 185, 120, 'new-buyer test', 'b'],
+      ['v', 165, 110, 115, 'revenue/visitor', 'b'], ['t', 300, 110, 90, 'retention', 'a']],
+      e: [['r', 'k'], ['k', 'n'], ['n', 'v'], ['v', 't']] },
+    boardmap: { cap: 'One roadmap, several altitudes', n: [
+      ['o', 150, 15, 100, 'objectives', 'a'], ['w', 10, 100, 110, 'now', 'b'], ['x', 145, 100, 110, 'next', ''],
+      ['l', 280, 100, 110, 'later', 'g'], ['b', 80, 185, 240, 'board · exec · teams', 'g']],
+      e: [['o', 'w'], ['o', 'x'], ['o', 'l'], ['w', 'b', 1], ['x', 'b', 1]] },
+    scale: { cap: 'Operations, AI, markets and acquisitions on one platform', n: [
+      ['p', 150, 100, 100, 'platform', 'b'], ['o', 10, 20, 110, 'product ops', ''], ['a', 280, 20, 110, 'AI-native', ''],
+      ['g', 10, 180, 110, 'new markets', 'a'], ['m', 280, 180, 110, 'acquisitions', 'a']],
+      e: [['o', 'p'], ['a', 'p'], ['g', 'p', 1], ['m', 'p', 1]] },
+    commercial: { cap: 'Product decisions that land on revenue and trust', n: [
+      ['c', 150, 100, 100, 'customer trust', 'a'], ['a', 10, 20, 110, 'API products', ''], ['s', 280, 20, 110, 'sales-led', ''],
+      ['p', 10, 180, 110, 'pricing', 'b'], ['b', 280, 180, 110, 'board roadmap', 'b']],
+      e: [['a', 'c'], ['s', 'c'], ['p', 'c'], ['b', 'c']] },
     director: { cap: 'Strategy, evidence, organisation and influence, measured by outcomes', n: [
       ['s', 10, 30, 100, 'strategy', 'b'], ['e', 10, 110, 100, 'evidence', 'b'], ['o', 290, 30, 100, 'organisation', 'b'],
       ['i', 290, 110, 100, 'influence', 'b'], ['d', 150, 70, 100, 'director', 'a'], ['x', 100, 185, 200, 'customer + business outcomes', 'g']],

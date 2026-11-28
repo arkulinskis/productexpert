@@ -7,6 +7,15 @@
           <article>
             <h2 class="md-h">The briefing</h2>
             <anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="Product_Expert.Items.Para" prop:role='["md-brief"]'></anvil-component>
+            <section class="md-sec" anvil:name="worked_sec">
+              <h2>Worked example</h2>
+              <div class="md-wk">
+                <h3 anvil:dom-node="wk_title"></h3>
+                <p class="muted" anvil:dom-node="wk_setup"></p>
+                <anvil-component type="RepeatingPanel" name="worked_panel" prop:item_template="Product_Expert.Items.WorkedStep" prop:role='["md-wk-steps"]'></anvil-component>
+                <p class="md-wk-result"><b>Result.</b> <span anvil:dom-node="wk_result"></span></p>
+              </div>
+            </section>
             <section class="md-sec">
               <h2>What strong directors do, and what they avoid</h2>
               <div class="px-dd">

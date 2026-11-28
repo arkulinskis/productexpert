@@ -1,6 +1,6 @@
 ---
 name: productexpert
-description: Context, workflow and recipes for Product Expert (folder productexpert), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). Product Expert is a free, senior-level Director of Product training and certification site (8 programs, drills, labs, case files, exams, verifiable certificates, study plans). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
+description: Context, workflow and recipes for Product Expert (folder productexpert), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). Product Expert is a free, senior-level Director of Product training and certification site (10 programs, 40 modules with worked examples, drills, labs, case files, exams, verifiable certificates, study plans). Load this before any feature request, bug fix, restyle, content change or deploy for this app.
 ---
 
 # Product Expert: working on the app
@@ -8,10 +8,10 @@ description: Context, workflow and recipes for Product Expert (folder productexp
 **What it is:** free training + certification that gets product managers ready to be a Director of Product. The user's
 brief (2026-11-08): "deep research", "senior focused, not just what is scrum: all basics should fit neatly into a module,
 the rest as advanced as you can get it". So Foundations module 1 (`core-toolkit`) holds every basic with the senior
-critique; the other 31 modules are director-level. Core loop per module: read a sourced briefing -> drill (recall cards +
+critique; the other 39 modules are director-level. Core loop per module: read a sourced briefing -> drill (recall cards +
 "Director's call?" judgements, Leitner boxes) -> leadership challenge with a rubric -> module complete; a program's final
 exam issues a `PXP-...` certificate; Foundations + 4 specialist certificates = Director of Product (track id "fellow",
-code DIR). Around it: 5 in-browser labs, the Library (~100 resources), 22 case files, week-by-week study plans. The
+code DIR). Around it: 5 in-browser labs, the Library (~130 resources), 29 case files, week-by-week study plans. The
 engine was ported from AI Expert (aiexpert, itself from C-Suite Coach); content, look, hero, labs, cases and Library are new.
 
 **Where it lives:**
@@ -127,10 +127,14 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 ## App recipes
 
 - **Content** lives in server_code/content_*.py (one file per program; content_core.py = track id "core", the others
-  export PACK). Module shape: id, title, minutes, fig, lab (optional), summary, briefing[], do[], dont[], cases[],
-  cards[(q, a, note)] (6), calls[(statement, is_director, why)] (exactly 3; True = a director would do this),
-  challenge{id, title, fig, situation, ask, model, rubric[5]}, sources[]. Program ids: core, str, dsc, grw, biz, org,
-  inf, frn. test_server.py checks counts (32 modules x 9 items, 40 challenges), case ids, lab ids and sources.
+  export PACK). Module shape: id, title, minutes, fig, lab (optional), summary, briefing[], worked{title, setup,
+  steps[], result}, do[], dont[], cases[], cards[(q, a, note)] (6), calls[(statement, is_director, why)] (4; True = a
+  director would do this), challenge{id, title, fig, situation, ask, model, rubric[5]}, sources[]. Program ids: core,
+  str, dsc, grw, biz, org, inf, frn, scl (content_scale.py), com (content_commercial.py). The original 32 modules get
+  their worked example, 4th call (a4, appended so a1-a3 ids stay stable) and extra case files from
+  content_worked.py (WORKED, EXTRA_CALLS, EXTRA_CASES), merged in Curriculum._add_track; the 8 new modules carry them
+  inline. test_server.py checks counts (40 modules x 10 items, 50 challenges, a worked example everywhere), case ids,
+  lab ids and sources. Course expansion round 2026-11-28: programs 9-10, worked examples, +112 drills, 7 cases.
 - **Senior bar**: basics belong only in `core-toolkit`. New modules must be director-level: portfolio, org, money,
   evidence, influence. Challenges use concrete numbers and a model answer a VP would sign.
 - **Case files**: content_cases.py (role = leadership area tag; tone exemplary/cautionary/mixed). Keep claims modest and
@@ -145,7 +149,8 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   `fig` must exist there. TRACK_FIG in client_code/px.py maps programs to diagrams.
 - **Plans**: Plan.py (ORDER per goal, WARMUP per background, MODULE_EXTRA minutes); stored on users.plan.
 - **Director rule**: Curriculum.FELLOW_NEED (4) + Exams.maybe_fellow. Ranks: Learning.RANKS (Associate PM -> VP of Product).
-- **Readiness Check** (2026-11-20): server_code/Check.py (ITEM_IDS = the 16 call items, BANDS), Pages/Check,
+- **Readiness Check** (2026-11-20): server_code/Check.py (ITEM_IDS = the 20 call items, two per program; 4 appended
+  2026-11-28; BANDS floors written for 16 and scaled by _floor; old results show out of 2 x their programs), Pages/Check,
   Components/Radar (PX.radar in px-kit.js), Items/CheckTrack, table `checks`. get_check deals statements without
   verdicts and starts a run in the server session; reveal_check records the FIRST answer then returns the verdict;
   save_check scores only the recorded answers. Guests' codes sit in UI.store `check_code`; Home claims it once

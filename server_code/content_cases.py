@@ -249,6 +249,89 @@ CASES = [
         "lesson": "Underinvestment in core systems is a business risk that compounds silently until a stress event. Treat critical technical health as a funded, owned product priority.",
         "sources": [("US Department of Transportation: Southwest Airlines penalised $140 million for 2022 holiday meltdown", "https://www.transportation.gov/briefing-room/dot-penalizes-southwest-airlines-140-million-2022-holiday-meltdown")],
     },
+    {
+        "id": "redditapi", "company": "Reddit", "year": "2023", "role": "Platforms", "tone": "cautionary",
+        "title": "The API bill that closed the apps",
+        "summary": "Reddit's new API pricing would have cost the popular Apollo app about $20 million a year by its developer's estimate. Apollo and other third-party apps shut down and thousands of communities went dark in protest.",
+        "story": [
+            "In 2023 Reddit announced it would charge for access to its API, which third-party apps had used for years. Christian Selig, developer of the popular iPhone client Apollo, said Reddit's pricing of about $12,000 per 50 million requests would cost roughly $20 million a year at Apollo's volume of about 7 billion requests a month, far more than the app earned. He reported no flexibility on the price or the timeline.",
+            "Apollo shut down on 30 June 2023, along with other third-party clients such as Sync and Reddit is Fun. Thousands of subreddits went dark in protest. Reddit's leadership held its position, arguing that the API was costly to support and should be paid for.",
+        ],
+        "lesson": "A platform can charge for its API, but sudden economics with a short runway destroy the builders who made the platform better. Price changes for an ecosystem need long notice, consultation and a path for the apps you depend on.",
+        "sources": [("TechCrunch: Apollo is shutting down as a result of Reddit's new API pricing (Jun 2023)", "https://techcrunch.com/2023/06/08/popular-third-party-reddit-app-apollo-is-shutting-down-as-a-result-of-reddits-new-api-pricing/"),
+                    ("TechTarget: Reddit API pricing explained", "https://www.techtarget.com/whatis/feature/Reddit-pricing-API-charge-explained")],
+    },
+    {
+        "id": "nokia", "company": "Microsoft (Nokia devices)", "year": "2014-15", "role": "M&A", "tone": "cautionary",
+        "title": "Buying a phone business, then writing it off",
+        "summary": "Microsoft bought Nokia's phone business for about $7.2 billion. About a year later it took a $7.6 billion impairment and announced up to 7,800 job cuts.",
+        "story": [
+            "In 2014 Microsoft completed its purchase of Nokia's devices and services business for about $7.2 billion, aiming to strengthen Windows Phone by owning its leading hardware maker. Lumia phones stayed at a small share of a market dominated by iOS and Android.",
+            "In July 2015 Microsoft announced a $7.6 billion impairment charge related to the acquisition and up to 7,800 job cuts, mostly in the phone business, as CEO Satya Nadella refocused on a broader Windows ecosystem instead of a standalone phone business.",
+        ],
+        "lesson": "An acquisition can't fix a losing market position on its own. Test the market thesis (will customers choose this?) as hard as the integration plan.",
+        "sources": [("TechCrunch: Microsoft writes down $7.6B of its Nokia acquisition, announces 7,800 layoffs (Jul 2015)", "https://techcrunch.com/2015/07/08/microsoft-writes-down-7-6b-of-its-nokia-acquisition-announces-7800-layoffs")],
+    },
+    {
+        "id": "figma", "company": "Adobe and Figma", "year": "2022-23", "role": "M&A", "tone": "cautionary",
+        "title": "The $20 billion deal that never closed",
+        "summary": "Adobe agreed to buy Figma for $20 billion in 2022. Fifteen months later the companies walked away over regulatory opposition, and Adobe paid a $1 billion termination fee.",
+        "story": [
+            "In September 2022 Adobe agreed to acquire Figma, the fast-growing collaborative design tool, for about $20 billion. Competition regulators in the UK and the EU examined whether the deal would remove a competitor in design software; the UK's Competition and Markets Authority considered blocking it or requiring Adobe to sell products.",
+            "In December 2023 Adobe and Figma terminated the agreement, saying there was no clear path to regulatory approval from the European Commission and the UK CMA. Under the agreement Adobe paid Figma a $1 billion termination fee, and Figma continued as an independent company.",
+        ],
+        "lesson": "Regulatory risk is part of the deal thesis. When the target competes with you, plan for long reviews, remedies and the possibility the deal never closes.",
+        "sources": [("Engadget: Adobe terminates its $20 billion Figma acquisition amid regulatory scrutiny (Dec 2023)", "https://www.engadget.com/adobe-walks-away-from-its-20-billion-figma-acquisition-amid-regulatory-scrutiny-132203336.html"),
+                    ("Fortune: Adobe to pay Figma a $1B breakup fee (Dec 2023)", "https://fortune.com/2023/12/18/adobe-figma-breakup-european-regulators-merger/")],
+    },
+    {
+        "id": "airbnbchina", "company": "Airbnb", "year": "2022", "role": "International", "tone": "mixed",
+        "title": "Leaving the domestic market in China",
+        "summary": "Airbnb ended stays and experiences hosted in mainland China in 2022, keeping outbound travel for Chinese guests. China stays had reportedly been about 1% of revenue.",
+        "story": [
+            "In May 2022 Airbnb told users in a WeChat post that it would suspend homes and experiences hosted in mainland China from 30 July 2022 and refocus on outbound travel by Chinese guests. Reports said China stays had made up about 1% of revenue in recent years and that around 150,000 listings would be removed.",
+            "Airbnb did not give an official reason. Reporting pointed to the cost and complexity of operating the domestic business, Covid lockdowns, and strong local competitors such as Tujia and Xiaozhu.",
+        ],
+        "lesson": "International markets need a clear thesis and exit criteria. Local competitors, regulation and operating cost can make a market not worth it; serving that market's travellers abroad can still be.",
+        "sources": [("NBC News: Airbnb to close its domestic business in mainland China (May 2022)", "https://www.nbcnews.com/news/world/airbnb-close-domestic-business-mainland-china-rcna30231"),
+                    ("Euronews: Airbnb to shut down its business in China (May 2022)", "https://www.euronews.com/2022/05/24/airbnb-china-company")],
+    },
+    {
+        "id": "amazondvd", "company": "Amazon", "year": "2000", "role": "Pricing", "tone": "cautionary",
+        "title": "The random price test",
+        "summary": "Amazon varied DVD discounts between customers in a five-day test. Customers noticed, Amazon apologised and refunded the difference.",
+        "story": [
+            "In September 2000 customers discovered they had been offered different prices for the same DVDs. Amazon said it had run a random test of discounts from 20% to 40% on 68 titles over five days to see how price affected sales, and denied that prices were based on customer demographics.",
+            "Jeff Bezos called the test a mistake that created uncertainty for customers. Amazon refunded the difference between the price paid and the lowest test price to 6,896 customers, an average of $3.10 each, and said that if it ever tested prices again, buyers would get the lowest test price.",
+        ],
+        "lesson": "Price tests must survive being discovered. Test on new customers, by period or market, show each person the price they'll pay, and give testers the best price if in doubt.",
+        "sources": [("Amazon: statement regarding random price testing (Sep 2000)", "https://press.aboutamazon.com/2000/9/amazon-com-issues-statement-regarding-random-price-testing"),
+                    ("Computerworld: Amazon apologizes for price-testing program that angered customers (2000)", "https://www.computerworld.com/article/1356061/amazon-apologizes-for-price-testing-program-that-angered-customers.html")],
+    },
+    {
+        "id": "netflixsharing", "company": "Netflix", "year": "2022-23", "role": "Pricing", "tone": "exemplary",
+        "title": "Testing paid sharing before the rollout",
+        "summary": "Netflix tested paid sharing in three countries for more than a year before launching it widely. The quarter after the broad launch it added 5.9 million paid memberships.",
+        "story": [
+            "In March 2022 Netflix began testing ways to charge for sharing accounts outside a household in Chile, Costa Rica and Peru, including an 'extra member' option ($2.99 in Costa Rica), saying it wanted to learn before deciding whether to expand.",
+            "In May 2023 Netflix rolled out paid sharing in more than 100 countries, representing over 80% of its revenue base (an extra member cost $8 a month in the US). In the second quarter of 2023 it added 5.9 million paid memberships and said sign-ups already exceeded cancellations in the launched markets.",
+        ],
+        "lesson": "Big pricing changes can be tested market by market. Learn the cancellation reaction and the conversion of borrowers in a few countries before betting the whole base.",
+        "sources": [("TechCrunch: Netflix tests a new feature that will raise prices for account sharing (Mar 2022)", "https://techcrunch.com/2022/03/16/netflix-tests-a-new-feature-that-will-raise-prices-for-account-sharing"),
+                    ("TechCrunch: Netflix gains nearly 6M subscribers as paid sharing soars (Jul 2023)", "https://techcrunch.com/2023/07/19/netflix-gains-nearly-6m-subscribers-as-paid-sharing-soars")],
+    },
+    {
+        "id": "shopifyai", "company": "Shopify", "year": "2025", "role": "AI-native org", "tone": "mixed",
+        "title": "AI as a baseline expectation",
+        "summary": "Shopify's CEO told staff that reflexive AI use was a baseline expectation and that teams must show why AI can't do the work before asking for more headcount.",
+        "story": [
+            "In April 2025 CEO Tobi Lutke publicly posted an internal memo saying 'reflexive AI usage is now a baseline expectation at Shopify'. Teams asking for more headcount or resources would have to show why they couldn't get the work done with AI, and questions about AI use would be added to performance and peer reviews.",
+            "The memo was widely read as a template for AI-first companies. Critics, including analysts at Forrester, warned that proving a financial business case for generative AI is hard and that mandates can push usage without improving outcomes.",
+        ],
+        "lesson": "An AI mandate is a policy, not a result. Pair expectations with approved tools, data rules, quality review and outcome measures, or usage becomes the goal.",
+        "sources": [("TechCrunch: Shopify CEO tells teams to consider using AI before growing headcount (Apr 2025)", "https://techcrunch.com/2025/04/07/shopify-ceo-tells-teams-to-consider-using-ai-before-growing-headcount"),
+                    ("Forrester: What you can learn from Shopify's CEO's memo on workforce AI (2025)", "https://www.forrester.com/blogs/what-you-can-learn-from-shopifys-ceos-memo-on-workforce-ai/")],
+    },
 ]
 
 CASE_BY_ID = {c["id"]: c for c in CASES}

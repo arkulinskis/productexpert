@@ -12,6 +12,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import content_core, content_strategy, content_discovery, content_growth, content_business, content_org, content_influence, content_frontier
+from . import content_scale, content_commercial, content_worked
 from . import content_library as LIB
 from .content_cases import CASES, CASE_BY_ID
 
@@ -40,6 +41,13 @@ def _add_track(track, modules, capstone):
     CHALLENGES[t["capstone"]["id"]] = t["capstone"]
     for n, m in enumerate(modules, 1):
         m: dict = dict(m, track=t["id"], n=n)
+        # content_worked.py: worked examples, a 4th "Director's call?" and extra case files for the original modules
+        if "worked" not in m and m["id"] in content_worked.WORKED:
+            m["worked"] = content_worked.WORKED[m["id"]]
+        if m["id"] in content_worked.EXTRA_CALLS:
+            m["calls"] = list(m["calls"]) + [content_worked.EXTRA_CALLS[m["id"]]]
+        if m["id"] in content_worked.EXTRA_CASES:
+            m["cases"] = list(m["cases"]) + [c for c in content_worked.EXTRA_CASES[m["id"]] if c not in m["cases"]]
         MODULES[m["id"]] = m
         for i, (q, a, note) in enumerate(m["cards"], 1):
             ITEMS["%s:c%d" % (m["id"], i)] = {"id": "%s:c%d" % (m["id"], i), "kind": "card", "module": m["id"], "track": t["id"],
@@ -53,7 +61,7 @@ def _add_track(track, modules, capstone):
 
 _add_track(content_core.TRACK, content_core.MODULES, content_core.CAPSTONE)
 for _pack in [content_strategy.PACK, content_discovery.PACK, content_growth.PACK, content_business.PACK, content_org.PACK,
-              content_influence.PACK, content_frontier.PACK]:
+              content_influence.PACK, content_frontier.PACK, content_scale.PACK, content_commercial.PACK]:
     _add_track(_pack["track"], _pack["modules"], _pack["capstone"])
 TRACKS.sort(key=lambda t: t["order"])
 
@@ -115,7 +123,7 @@ def module_full(m):
     idx = t["modules"].index(m["id"])
     nxt = t["modules"][idx + 1] if idx + 1 < len(t["modules"]) else None
     return {"id": m["id"], "n": m["n"], "title": m["title"], "minutes": m["minutes"], "fig": m["fig"], "summary": m["summary"],
-            "briefing": m["briefing"], "do": m["do"], "dont": m["dont"], "sources": [{"label": s[0], "url": s[1]} for s in m["sources"]],
+            "briefing": m["briefing"], "worked": m.get("worked"), "do": m["do"], "dont": m["dont"], "sources": [{"label": s[0], "url": s[1]} for s in m["sources"]],
             "cases": [case_brief(CASE_BY_ID[c]) for c in m["cases"] if c in CASE_BY_ID],
             "track": {"id": t["id"], "title": t["title"], "code": t["code"], "count": len(t["modules"])},
             "next": {"id": nxt, "title": MODULES[nxt]["title"]} if nxt else None,
@@ -178,7 +186,8 @@ def get_catalog():
         for t in out:
             t["status"] = track_status(t["id"], states, prog, creds)
     return {"tracks": out, "cases": len(CASES), "signed_in": me is not None,
-            "totals": {"modules": len(MODULES), "items": len(ITEMS), "challenges": len(CHALLENGES)}}
+            "totals": {"modules": len(MODULES), "items": len(ITEMS), "challenges": len(CHALLENGES),
+                       "examples": sum(1 for m in MODULES.values() if m.get("worked"))}}
 
 
 @anvil.server.callable

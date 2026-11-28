@@ -29,9 +29,9 @@ GOALS = {
 HOURS = [3, 5, 8, 12]
 
 ORDER = {
-    "director": ["core", "str", "org", "inf", "grw", "dsc", "biz", "frn"],
-    "lead": ["core", "org", "inf", "str", "dsc", "grw", "frn", "biz"],
-    "interview": ["core", "str", "grw", "dsc", "biz", "inf", "org", "frn"],
+    "director": ["core", "str", "org", "inf", "grw", "dsc", "biz", "frn", "com", "scl"],
+    "lead": ["core", "org", "inf", "scl", "str", "dsc", "grw", "frn", "biz", "com"],
+    "interview": ["core", "str", "grw", "dsc", "biz", "com", "inf", "org", "frn", "scl"],
 }
 WARMUP = {
     "pm": ["inspired", "rumelt", "hom"],
