@@ -48,7 +48,7 @@
     await until(() => hd.getAttribute('aria-valuenow') === '0', 'handle moves with the keyboard');
     ok(true, 'landing: the before/after handle works from the keyboard');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
-    ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 8 programs, 5 labs and 3 case files from the server');
+    ok($$('.px-pcard').length === 10 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 10 programs, 5 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: senior PM vs director table and Privacy & Terms link');
     ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#labs,#library,#cases', 'header: visitors get Programs, Labs, Library, Cases');
 
@@ -76,7 +76,7 @@
     // ---- dashboard
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
-    ok($$('.hm-track').length === 8, 'dashboard lists the 8 programs');
+    ok($$('.hm-track').length === 10, 'dashboard lists the 10 programs');
     ok($('.hm-next a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
     ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
@@ -85,6 +85,7 @@
     await page('#module/core-toolkit', () => $$('.px-para').length && $$('.px-src').length >= 2, 'module');
     ok($$('.md .px-case').length >= 1 && $$('.px-dd-li').length >= 4, 'module shows the briefing, Do / Avoid, case files and sources');
     ok(!vis($('.md-lab')) && $$('.md .lib-row').length >= 3, 'a module without a lab hides the lab card and lists further reading');
+    ok($$('.md-wk-step').length >= 4 && vis($('.md-wk')), 'module shows its numbered worked example');
     await click('.md-read .anvil-role-btn button', 'Mark as read and drill');
     await until(() => location.hash === '#study/core-toolkit' && window.UI_READY && vis($('.px-card')), 'drill opens', 30000);
     ok(true, 'marking the briefing read opens the drill');
@@ -132,7 +133,7 @@
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.px-card')), 'review');
     ok(/Nothing due/.test(text()), 'nothing due right after learning');
     await page('#tracks', () => $$('.px-pcard').length >= 7, 'programs');
-    ok($$('.px-pcard').length === 8 && $('.tr-fellow'), 'programs catalogue shows 8 programs and Director of Product');
+    ok($$('.px-pcard').length === 10 && $('.tr-fellow'), 'programs catalogue shows 10 programs and Director of Product');
     await page('#tracks/core', () => $$('.tr-mod').length >= 5, 'one program');
     ok($$('.tr-mod').length === 5 && /Complete/.test($('.tr-mods').textContent), 'program page lists 4 modules + the examination, with progress');
     await page('#exam/core', () => $$('.ex-paper').some(vis), 'examination');

@@ -71,7 +71,7 @@ def load():
     return counts()
 
 
-# Readiness Check results for the demo cohort: how many of the 16 statements each one missed (every other item).
+# Readiness Check results for the demo cohort: how many of the statements each one missed (every other item).
 DEMO_MISSED = {"Priya": 3, "Tomás": 1, "Grace": 7, "Lukas": 4, "Hannah": 3, "Wei": 9}
 
 

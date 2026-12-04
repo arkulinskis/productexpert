@@ -11,7 +11,7 @@ STORE_KEY = "check_code"
 
 
 class Check(CheckTemplate):
-    """#check: the Director Readiness Check, open to anyone. 16 "would a director do this?" statements (two per
+    """#check: the Director Readiness Check, open to anyone. 20 "would a director do this?" statements (two per
     program, get_check); each answer is recorded on the server first and then reveals the verdict and the why
     (reveal_check); save_check scores the recorded answers and returns a code. #check/<code> shows a result to anyone
     (get_check_result, no names): score, band, radar (Components/Radar), gap modules, Build my plan and Share.
@@ -42,9 +42,9 @@ class Check(CheckTemplate):
 
     def _intro(self):
         self.hero.set(fig="judgement", title="Director Readiness Check",
-                      lead="Sixteen calls product directors make every week. Decide what a strong director would do, see "
+                      lead="Twenty calls product directors make every week. Decide what a strong director would do, see "
                            "why straight away, and find out where your judgement is already director-level.",
-                      meta=[["clock", "About 3 minutes"], ["target", "16 statements, 2 per program"],
+                      meta=[["clock", "About 3 minutes"], ["target", "20 statements, 2 per program"],
                             ["lock", "No account needed"]])
         last = state.store_get(STORE_KEY)
         self.last_card.visible = bool(last)
@@ -62,7 +62,7 @@ class Check(CheckTemplate):
         self._i, self._answers, self._right, self._revealed = 0, {}, 0, False
         px.title("Readiness check in progress")
         self.hero.set(lead="Make each call before you reveal the why. Be honest with yourself: the result is only useful if it's yours.",
-                      meta=[["clock", "About 3 minutes"], ["target", "16 statements"]])
+                      meta=[["clock", "About 3 minutes"], ["target", "20 statements"]])
         self._show("run")
         self._listen(True)
         self._draw_item()

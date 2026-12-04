@@ -147,27 +147,37 @@ assert len(T.credentials.search()) == n_creds, "reloading replaces the demo inst
 assert call("get_credential", M["DemoData"].FELLOW_CODE)["title"] == "Director of Product"
 
 # ---------------------------------------------------------------------------------- curriculum (public)
-assert len(K.TRACKS) == 8 and len(K.MODULES) == 32
+assert len(K.TRACKS) == 10 and len(K.MODULES) == 40
+W = M["content_worked"]
+assert set(W.WORKED) | set(W.EXTRA_CALLS) | set(W.EXTRA_CASES) <= set(K.MODULES), "worked/extra ids are real modules"
 for mid, m in K.MODULES.items():
-    assert len(m["cards"]) >= 5 and len(m["calls"]) == 3 and len(m["challenge"]["rubric"]) >= 4, mid
+    assert len(m["cards"]) >= 5 and len(m["calls"]) == 4 and len(m["challenge"]["rubric"]) >= 4, mid
+    wk = m.get("worked")
+    assert wk and wk["title"] and wk["setup"] and len(wk["steps"]) >= 4 and wk["result"], "worked example: " + mid
+    assert len(set(m["cases"])) == len(m["cases"]), mid
     assert all(c in M["content_cases"].CASE_BY_ID for c in m["cases"]), mid
     assert m["fig"] and m["challenge"]["fig"] and len(m["sources"]) >= 2, mid
     assert not m.get("lab") or m["lab"] in M["Labs"].LAB_BY_ID, mid
 for t in K.TRACKS:
     assert len(t["capstone"]["rubric"]) >= 4 and t["fig"]
-assert len(set(K.CHALLENGES)) == 32 + 8
-assert len(K.ITEMS) == 32 * 9
+assert len(set(K.CHALLENGES)) == 40 + 10
+assert len(K.ITEMS) == 40 * 10
+assert all("%s:a3" % mid in K.ITEMS and "%s:a4" % mid in K.ITEMS for mid in K.MODULES), "a1-a3 ids stay stable, a4 appended"
 as_user(None)
 cat = call("get_catalog")
-assert len(cat["tracks"]) == 8 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
+assert len(cat["tracks"]) == 10 and "status" not in cat["tracks"][0] and cat["totals"]["items"] == len(K.ITEMS)
+assert cat["totals"]["examples"] == 40 and cat["tracks"][-1]["id"] == "com"
 tr = ok(call("get_track", "dsc"))["track"]
 assert tr["code"] == "DSC" and len(tr["modules"]) == 4 and "status" not in tr
 bad(call("get_track", "nope"))
 mod = ok(call("get_module", "dsc-experiments"))["module"]
 assert mod["briefing"] and mod["sources"] and mod["next"]["id"] == "dsc-pmf" and mod["lab"] == "peek" and mod["reading"] and "status" not in mod
+assert mod["worked"]["steps"] and mod["advice"] == 4 and any(c["id"] == "amazondvd" for c in mod["cases"])
+nm = ok(call("get_module", "com-pricetest"))["module"]
+assert nm["track"]["id"] == "com" and nm["worked"]["title"] and nm["lab"] == "price" and nm["reading"]
 bad(call("get_module", "nope"))
 cs = call("get_cases")["cases"]
-assert len(cs) >= 20 and any(c["modules"] for c in cs)
+assert len(cs) >= 29 and any(c["modules"] for c in cs)
 assert all(c["sources"] for c in M["content_cases"].CASES)
 case = ok(call("get_case", "sonos"))["case"]
 assert case["story"] and case["sources"] and case["next"]
@@ -185,7 +195,7 @@ assert nf["found"] is False
 as_user(ana)
 today = dt.date.today().isoformat()
 d = call("get_dashboard", today)
-assert d["due"] == 0 and d["next"]["id"] == "core-toolkit" and d["me"]["rank"]["rank"] == "Associate PM" and len(d["tracks"]) == 8
+assert d["due"] == 0 and d["next"]["id"] == "core-toolkit" and d["me"]["rank"]["rank"] == "Associate PM" and len(d["tracks"]) == 10
 assert len(d["honour"]) >= 1 and d["case"]["id"]
 st = ok(call("get_study", "core-toolkit", today))
 assert len(st["items"]) == len(K.module_items("core-toolkit")) and all(i["box"] is None for i in st["items"])
@@ -305,7 +315,7 @@ for t in K.TRACKS:
     assert any(t["id"] in r[6] for r in LIB.RESOURCES), "every program has reading: " + t["id"]
 as_user(None)
 lib = call("get_library")
-assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 8
+assert lib["items"] and lib["saved"] == [] and not lib["signed_in"] and len(lib["tracks"]) == 10
 as_user(ana)
 assert ok(call("toggle_bookmark", "inspired"))["saved"] is True
 assert call("get_library")["saved"] == ["inspired"]
@@ -338,7 +348,7 @@ bad(call("save_plan", "pm", 7, "director"))
 bad(call("save_plan", "pm", 5, "fame"))
 pl = ok(call("save_plan", "pm", 5, "director", today))
 sch = pl["schedule"]
-assert pl["plan"]["goal"] == "director" and sch["total_steps"] == 32 + 8 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
+assert pl["plan"]["goal"] == "director" and sch["total_steps"] == 40 + 10 and sch["done_steps"] == 0 and sch["weeks"][0]["current"]
 assert sch["weeks"][0]["steps"][0]["id"] == "core-toolkit" and sch["next"]["id"] == "core-toolkit"
 assert all(w["minutes"] <= 5 * 60 or len(w["steps"]) == 1 for w in sch["weeks"]), "weeks fit the hours"
 assert sch["warmup"], "warm-up resources for the background"
@@ -363,6 +373,25 @@ if "legal_server" in M:
     assert st["signedIn"] and st["accepted_version"] is None
     ok(call("legal_accept", st["version"], "signup"))
     assert ana["legal_source"] == "signup" and call("legal_state")["accepted_version"] == st["version"]
+
+# ---------------------------------------------------------------------------------- readiness check: 20 statements, old results still read out of 16
+CK = M["Check"]
+assert len(CK.ITEM_IDS) == 20 and len(set(CK.ITEM_IDS)) == 20 and all(i in K.ITEMS for i in CK.ITEM_IDS)
+assert {K.ITEMS[i]["track"] for i in CK.ITEM_IDS} == {t["id"] for t in K.TRACKS}, "two statements per program"
+assert CK.band_for(19)["title"].startswith("Ready") and not CK.band_for(18)["title"].startswith("Ready")
+assert CK.band_for(15, 16)["title"].startswith("Ready"), "old 16-statement results keep their band"
+as_user(None)
+run = call("get_check")
+assert len(run["items"]) == 20 and "sound" not in run["items"][0]
+for it in run["items"]:
+    ok(call("reveal_check", run["run"], it["id"], K.ITEMS[it["id"]]["sound"]))
+res = ok(call("save_check", run["run"]))["result"]
+assert res["score"] == 20 and res["of"] == 20 and len(res["tracks"]) == 10 and res["band"]["title"].startswith("Ready")
+old = T.checks.add_row(code="OLDCODE8", user=None, score=15, by_track={t["id"]: 2 for t in K.TRACKS[:8]}, missed=[],
+                       created=now, is_demo=False)
+oldr = ok(call("get_check_result", "OLDCODE8"))["result"]
+assert oldr["of"] == 16 and len(oldr["tracks"]) == 8 and oldr["band"]["title"].startswith("Ready")
+old.delete()
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.

@@ -19,7 +19,8 @@ APP_NAME = "Product Expert"
 INSTITUTE = "Product Expert"
 
 TRACK_FIG = {"core": "judgement", "str": "strategy", "dsc": "discovery", "grw": "metrics", "biz": "gtm", "org": "org",
-             "inf": "influence", "frn": "frontier", "fellow": "director"}
+             "inf": "influence", "frn": "frontier", "scl": "scale", "com": "commercial",
+             "fellow": "director"}
 
 
 def today():

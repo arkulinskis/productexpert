@@ -2,10 +2,12 @@
 
 **Product Expert** is a free, senior-level training and certification site for product managers preparing to become a
 **Director of Product**. Every basic (Scrum, Kanban, stories, specs, roadmaps, scoring models, funnels, MVPs) is packed
-into one module; the other 31 modules go deep on what directors are judged on: strategy and moats, continuous discovery
+into one module; the other 39 modules go deep on what directors are judged on: strategy and moats, continuous discovery
 and trustworthy experiments, metric trees, retention and growth accounting, pricing, positioning and launches, enterprise
 and unit economics, org design, hiring and coaching managers, operating cadence, boards and CEOs, conflict and
-transformation, AI products, platforms, regulation and technical trade-offs. It teaches through short sourced briefings,
+transformation, AI products, platforms, regulation and technical trade-offs, product operations, AI-native teams,
+international expansion, acquisitions, API products, sales-led product, price experiments and board roadmaps. It
+teaches through short sourced briefings, step-by-step worked examples (one per module),
 spaced-repetition drills, "Director's call?" judgement calls, written leadership scenarios, in-browser labs, real case
 files and self-assessed final exams with verifiable certificates. Built on [Anvil](https://anvil.works) as native Anvil
 Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
@@ -20,10 +22,11 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 **For everyone (no account needed):**
 - **Landing page** (`#landing`): the hero is a before/after board (drag handle, keyboard too): the same quarter planned as
   a feature roadmap (eleven features with due dates across four teams) and as an outcome tree (one outcome, three customer
-  opportunities, three tested bets). Then a "strong senior PM vs director of product" table, how learning works, the 8
+  opportunities, three tested bets). Then a "strong senior PM vs director of product" table, how learning works, the 10
   programs, the 5 labs, 3 case files, the sample certificate with a credential lookup, the Honour Roll and an honest FAQ
   (free, not accredited, no promotion promise).
-- **Programs** (`#tracks`, `#tracks/<id>`): 8 programs x 4 modules + a capstone each:
+- **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills,
+  50 challenges; programs 9 and 10 added 2026-11-28):
   1. *Product Leadership Foundations* (core): the whole PM toolkit in one sitting; judgement and leverage; decision
      quality under uncertainty; writing that drives decisions.
   2. *Product Strategy* (str): good vs bad strategy; moats (7 Powers, network effects); disruption, jobs and aggregation;
@@ -41,9 +44,16 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
   8. *Frontier Product Leadership* (frn): leading AI products (evals, error analysis, human control); platforms, APIs and
      marketplaces; trust, ethics and regulation (GDPR, EU AI Act, dark patterns, accessibility); technical leverage
      (debt, DORA, SLOs).
+  9. *Product at Scale* (scl): product operations; the AI-native product team (policy, prototypes, outcome measures);
+     going international (i18n vs l10n, market entry, localisation beyond translation); acquisitions and product
+     integration (build/buy/partner, diligence, integrate/connect/standalone).
+  10. *Commercial Product Leadership* (com): API products and developer platforms (versioning, deprecation, API
+     pricing); product in a sales-led company (commitment policy, deal desk, win/loss); pricing experiments and price
+     changes; roadmaps for boards and investors (Now / Next / Later at several altitudes).
   Foundations + any four specialist certificates earns the **Director of Product** credential.
-- **Module briefings** (`#module/<id>`): the briefing, Do / Avoid, case files, sources, further reading from the
-  Library, and a link to the module's lab where there is one.
+- **Module briefings** (`#module/<id>`): the briefing, a numbered worked example (a fictional scenario walked through
+  step by step, `worked` in the content; Items/WorkedStep), Do / Avoid, case files, sources, further reading from the
+  Library, and a link to the module's lab where there is one. Each module drills 6 recall cards + 4 Director's calls.
 - **Labs** (`#labs`, `#labs/<id>`), all in the browser (theme/assets/px-labs.js):
   - *Peeking simulator*: 200 A/A tests; daily peeking gives about 23% false winners, a fixed horizon or a sequential
     boundary brings it back near 5%.
@@ -55,17 +65,19 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
     range (about $7-21), pick a price.
   - *Unit economics lab*: a self-serve segment vs mid-market; LTV, LTV:CAC, payback; reach 3:1 and payback under 12
     months.
-- **The Library** (`#library`, `#library/<program>`): about 100 hand-picked resources (books, articles, papers, courses,
+- **The Library** (`#library`, `#library/<program>`): about 130 hand-picked resources (books, articles, papers, courses,
   talks, tools, standards and laws), each linking to the original, filterable by program, kind, free only, and searchable.
-- **Case files** (`#cases`, `#cases/<id>`): 22 sourced cases (Sonos app relaunch, Unity Runtime Fee, Netflix Qwikster,
+- **Case files** (`#cases`, `#cases/<id>`): 29 sourced cases (Sonos app relaunch, Unity Runtime Fee, Netflix Qwikster,
   Amazon Fire Phone, Google+, Quibi, Windows 8, Tropicana, New Coke, Slack, Superhuman, Bing's headline test,
   Booking.com, Threads, Adobe Creative Cloud, Shape Up, the "Spotify model", Airbnb and founder mode, Facebook News Feed,
-  Klarna, CrowdStrike, Southwest), filterable by kind.
+  Klarna, CrowdStrike, Southwest, and since 2026-11-28 Reddit's API pricing, Microsoft-Nokia, Adobe-Figma, Airbnb
+  leaving China, Amazon's 2000 price test, Netflix paid sharing, Shopify's AI memo), filterable by kind.
 - **Verify a credential** (`#verify/<code>`) and **certificate pages** (`#certificate/<code>`), plus the Honour Roll.
-- **Director Readiness Check** (`#check`, 2026-11-20): 16 "would a director do this?" statements, two per program, keys
-  1 / 2; each answer reveals the verdict and the why. Result: score, band, an 8-spoke radar (weak programs in saffron),
+- **Director Readiness Check** (`#check`, 2026-11-20): 20 "would a director do this?" statements, two per program, keys
+  1 / 2; each answer reveals the verdict and the why. Result: score, band, a 10-spoke radar (weak programs in saffron),
   the modules that close the gaps, Build my plan and Share. `#check/<code>` shows a result to anyone, without names.
-  Answers are recorded on the server before each reveal and rescored there, so a tampered request can't fake 16/16.
+  Answers are recorded on the server before each reveal and rescored there, so a tampered request can't fake a perfect score.
+  Results saved before 2026-11-28 (16 statements, 8 programs) still show out of 16 with their 8 spokes.
 - **Red Pen Studio** (`#studio`, 2026-11-20): rule-based margin notes (no AI) on a strategy one-pager (diagnosis,
   policy, actions, will not, measures, risks) or an outcome roadmap (Now / Next / Later: problem, bet, evidence,
   measure), a 0-100 score and an A-D grade, every note sourced (Rumelt, Porter, Roger Martin, outcome roadmaps).
@@ -122,11 +134,12 @@ What this project uses besides its own code. Generated by `APP_MAKER/tools/libra
 
 | Name | How it gets in | Used here for |
 |---|---|---|
+| [YouTube embeds](https://developers.google.com/youtube/player_parameters) | Outside web service | Plays a YouTube video inside the page (the privacy-friendlier youtube-nocookie address). |
 | [Google Fonts](https://fonts.google.com) | Loaded from a CDN | JetBrains Mono, Newsreader, Onest |
 
 **Built into the browser:** localStorage, Clipboard.
 
-**Anvil platform:** Anvil, Anvil Data Tables, Anvil Email, Anvil JS bridge (anvil.js), Anvil Secrets, Anvil Users, Anvil Google service, Anvil HTTP, Anvil timezones (anvil.tz), Anvil Media.
+**Anvil platform:** Anvil, Anvil Data Tables, Anvil JS bridge (anvil.js), Anvil Secrets, Anvil Users, Anvil Email, Anvil Google service, Anvil HTTP, Anvil timezones (anvil.tz), Anvil Media.
 
 **Build and test tools (not shipped):** axe-core, Node.js, Headless Chrome (DevTools Protocol), PyYAML.
 
