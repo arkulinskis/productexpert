@@ -16,7 +16,7 @@ engine was ported from AI Expert (aiexpert, itself from C-Suite Coach); content,
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\productexpert\` = the git clone of **github.com/arkulinskis/productexpert**,
-  branch `master`. "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://productexpert.anvil.app.
+  branch `master`. "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://productexpert.yourupskill.com.
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026). Anvil's own agent
   skills describe the same model: `client-forms`, `data-models`, `server-code`, `client-modules`, `anvil-yaml`
   (github.com/anvil-works/anvil-agent-references; see APP_MAKER/ANVIL_NOTES.md, "Native Anvil Forms").

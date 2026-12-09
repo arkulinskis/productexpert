@@ -475,5 +475,5 @@ def to_markdown(kind, title, doc, result, brief=None):
             if n.get("source"):
                 line += " Source: [%s](%s)" % (n["source"]["label"], n["source"]["url"])
             out.append(line)
-        out += ["", "Marked by Product Expert's Red Pen Studio (rule-based, no AI): https://productexpert.anvil.app/#studio"]
+        out += ["", "Marked by Product Expert's Red Pen Studio (rule-based, no AI): https://productexpert.yourupskill.com/#studio"]
     return "\n".join(out) + "\n"

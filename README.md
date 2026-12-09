@@ -13,7 +13,7 @@ files and self-assessed final exams with verifiable certificates. Built on [Anvi
 Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/productexpert (branch `master`). Anvil pulls `master`.
-- **Live:** https://productexpert.anvil.app
+- **Live:** https://productexpert.yourupskill.com
 - **Sibling:** AI Expert (aiexpert). The learning engine (Learning/Exams/Credentials, Drill/Rubric components, labs
   frame, plans) was ported from it; content, look, hero, labs, cases and Library are new.
 

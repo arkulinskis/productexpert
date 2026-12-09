@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free director of product training and certificates: strategy, experiments, metrics, pricing, the P&L, org design, executive influence and AI products.
-**Live:** https://productexpert.anvil.app · **Repo:** github.com/arkulinskis/productexpert · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://productexpert.yourupskill.com · **Repo:** github.com/arkulinskis/productexpert · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/productexpert/SKILL.md`
 
 ## How to change it

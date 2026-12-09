@@ -63,7 +63,7 @@ SEO = {
    "Yes. Programs, briefings, labs, case files and the Library are open to everyone."
   ]
  ],
- "site": "https://productexpert.anvil.app",
+ "site": "https://productexpert.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {
