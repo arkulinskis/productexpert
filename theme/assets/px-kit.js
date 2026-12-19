@@ -49,14 +49,14 @@
     };
     return '<svg class="px-seal" width="' + s + '" height="' + s + '" viewBox="0 0 100 100" role="img" aria-label="Product Expert verification stamp">' +
       '<defs><path id="' + id + '" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs>' +
-      '<polygon points="' + hex(48) + '" fill="var(--seal-bg, #2340A8)"/>' +
+      '<polygon points="' + hex(48) + '" fill="var(--seal-bg, #E30613)"/>' +
       '<polygon points="' + hex(43.5) + '" fill="none" stroke="var(--seal-ink, #fff)" stroke-width=".9" opacity=".75"/>' +
-      '<text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="700" font-size="6.4" letter-spacing="1.2" fill="var(--seal-ink, #fff)"><textPath href="#' + id + '" startOffset="0">' +
+      '<text font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="1.2" fill="var(--seal-ink, #fff)"><textPath href="#' + id + '" startOffset="0">' +
       esc(label || 'PRODUCT EXPERT · VERIFIED · DIRECTOR READY ·') + '</textPath></text>' +
       '<g fill="none" stroke="var(--seal-ink, #fff)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M50 41v7M50 48 39 56M50 48l11 8"/></g>' +
       '<g fill="var(--seal-ink, #fff)"><circle cx="50" cy="38" r="4.2"/><circle cx="38" cy="59" r="3.6"/><circle cx="62" cy="59" r="3.6"/></g>' +
-      '<circle cx="50" cy="72" r="1.8" fill="var(--seal-accent, #D9822B)"/></svg>';
+      '<circle cx="50" cy="72" r="1.8" fill="var(--seal-accent, #111111)"/></svg>';
   };
 
   PX.ring = function (pct, size, label) {
@@ -70,7 +70,7 @@
   PX.confetti = function () {
     if (reduced()) return;
     var box = document.createElement('div'); box.className = 'px-confetti'; box.setAttribute('aria-hidden', 'true');
-    var cols = ['#2340A8', '#D9822B', '#171B24', '#9FB1F5', '#F3C99A'];
+    var cols = ['#E30613', '#111111', '#6B7280', '#D1D5DB', '#E30613'];
     for (var i = 0; i < 64; i++) {
       var p = document.createElement('i');
       p.style.left = Math.random() * 100 + 'vw';
@@ -457,7 +457,7 @@
       var weak = (r.score || 0) < (r.of || 1), p = pt(i, Math.max(0.06, (r.score || 0) / (r.of || 1))), l = pt(i, 1.18);
       s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (weak ? 5.5 : 4.5) + '" fill="' + (weak ? 'var(--c-accent)' : 'var(--c-brand)') + '" stroke="var(--c-surface)" stroke-width="2"/>';
       var anchor = Math.abs(l[0] - cx) < 8 ? 'middle' : (l[0] > cx ? 'start' : 'end');
-      s += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="' +
+      s += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="' +
         (weak ? 'var(--c-accent-text)' : 'var(--c-muted)') + '">' + esc(r.code) + ' ' + (r.score || 0) + '/' + (r.of || 1) + '</text>';
     });
     return s + '</svg>';

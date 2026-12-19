@@ -742,8 +742,8 @@ native_deps:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700;6..72,800&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=37fcb933aa">
-    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=3cda72047a">
+    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=4a655a915b">
+    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=2a2dce9893">
     <script>
     /* Keep our tab icon: Anvil adds its own <link rel="icon">, so drop any other icon link. */
     (function () {
@@ -761,9 +761,9 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="au7urjq" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=25e96e2ad8">
+    <link rel="stylesheet" href="_/theme/app.css?v=224805e719">
     <script src="_/theme/app-kit.js?v=9dc3d7189a"></script>
-    <script src="_/theme/px-kit.js?v=d5daedf94e"></script>
+    <script src="_/theme/px-kit.js?v=8de2aaffa4"></script>
     <script src="_/theme/px-labs.js?v=15112eddec"></script>
 package_name: Product_Expert
 runtime_options:
