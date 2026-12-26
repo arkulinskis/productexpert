@@ -246,13 +246,13 @@ class Portfolio(PortfolioTemplate):
         s = d["starved"]
         top, idle = s[0], min(s, key=lambda x: x["less"])
         if top["more"] >= 1:
-            px.set_text(n["e_starve"], "You starved %s" % top["name"].lower())
+            px.set_text(n["e_starve"], "What you starved most: %s" % top["name"])
             sub = "Four more people there every quarter would have added %s." % P.money(top["more"])
         else:
             px.set_text(n["e_starve"], "Nothing was left short")
             sub = "Four more people would not have helped anywhere."
         if idle["spent"] and idle["id"] != top["id"]:
-            sub += " The people you would have missed least were on %s." % idle["name"].lower()
+            sub += " The people you would have missed least were on: %s." % idle["name"]
         px.set_text(n["e_starve_sub"], sub)
         self.starve_panel.items = s
         facts = ["%s changed teams. Getting started cost %s person-quarters." % (state.plural(d["moved"], "person", "people"), P.num(d["lost_moving"]))]

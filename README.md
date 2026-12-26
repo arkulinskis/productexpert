@@ -20,10 +20,10 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 ## What it does
 
 **For everyone (no account needed):**
-- **Landing page** (`#landing`): the hero is a before/after board (drag handle, keyboard too): the same quarter planned as
-  a feature roadmap (eleven features with due dates across four teams) and as an outcome tree (one outcome, three customer
-  opportunities, three tested bets). Then a "strong senior PM vs director of product" table, how learning works, the 10
-  programs, the 5 labs, 3 case files, the sample certificate with a credential lookup, the Honour Roll and an honest FAQ
+- **Landing page** (`#landing`): the hero is the Portfolio's invoicing company in 3D, a labelled example: pick one of three simple
+  plans and play it quarter by quarter. Then the ways to practise, a before/after board (drag handle, keyboard too: the same
+  quarter as a feature roadmap and as an outcome tree), a "strong senior PM vs director of product" table, how learning
+  works, the 10 programs, the 5 labs, 3 case files, the sample certificate with a credential lookup, the Honour Roll and an honest FAQ
   (free, not accredited, no promotion promise).
 - **Programs** (`#tracks`, `#tracks/<id>`): 10 programs x 4 modules + a capstone each (40 modules, 400 drills,
   50 challenges; programs 9 and 10 added 2026-11-28):
@@ -73,6 +73,15 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
   Klarna, CrowdStrike, Southwest, and since 2026-11-28 Reddit's API pricing, Microsoft-Nokia, Adobe-Figma, Airbnb
   leaving China, Amazon's 2000 price test, Netflix paid sharing, Shopify's AI memo), filterable by kind.
 - **Verify a credential** (`#verify/<code>`) and **certificate pages** (`#certificate/<code>`), plus the Honour Roll.
+- **The Portfolio** (`#portfolio`, `#portfolio/try`, `#portfolio/<id>`, 2026-12-26): you direct an invented company for 6 to
+  10 quarters. Move people between upkeep, today's product, three untested bets and a platform; write who gets less and
+  why; play the quarter. The 3D landscape (PX.landscape in theme/assets/px-nd.js) shows people as figures, work as floors
+  and debt as broken ground; every number is also in plain text beside it. The debrief plays the same world with three
+  simple plans, and again with four people more or fewer on each piece of work, so you see what you starved and what it
+  cost; then you mark your own notes. The rules are one module, client_code/pfmodel.py, used by browser and server. It is
+  a simplified model and says so. Visitors play the first company without an account (kept in their browser, and saved to
+  the account after sign-up). The second and third company belong to Lifetime access.
+- **Case files as plain pages** (`/casebook`, `/case/<id>`, 2026-12-26): server_code/CasePages.py, in the sitemap.
 - **Director Readiness Check** (`#check`, 2026-11-20): 20 "would a director do this?" statements, two per program, keys
   1 / 2; each answer reveals the verdict and the why. Result: score, band, a 10-spoke radar (weak programs in saffron),
   the modules that close the gaps, Build my plan and Share. `#check/<code>` shows a result to anyone, without names.
@@ -86,29 +95,42 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
   and print.
 
 **For members:**
-- **Dashboard** (`#home`): rank (Associate PM → VP of Product) and XP, streak, drills due, this week of the study plan,
+- **Story Bank** (`#stories`, 2026-12-26): your own work as short stories (what was going on, what you did, what happened,
+  what you do differently), a map of eight interview themes with no story yet, notes on what a listener would notice
+  (client_code/storykit.py, plain rules, no AI), a spoken practice clock and a .md download. Four stories are free.
+- **Second Reader** (`#second`, `#second/<code>`, 2026-12-26): send one written answer through a link. The reader needs no
+  account and sees the case, the answer and the criteria; not your marks, the model answer or your email, and your name only
+  if you tick it. Links can be switched off or deleted. One open link is free.
+- **Dashboard** (`#home`): one next step beside your latest portfolio run, then rank (Associate PM → VP of Product) and XP, streak, drills due, this week of the study plan,
   exams ready, continue where you left off, every program's progress, credentials, case of the day, Honour Roll.
 - **Study plan** (`#plan`): background (PM 3+ years, senior/group PM, design/eng/data leader, founder/GM), goal (become
   a director, lead my org better, prepare for senior interviews) and hours a week (3/5/8/12); every module and final exam
   scheduled week by week with dates; warm-up reading per background.
 - **Drills** (`#study/review`, `#study/<module>`): recall cards and "Director's call?" judgements, Leitner boxes 0-6;
   keys Space / 1 / 2.
-- **Challenges** (`#challenge/<id>`): a leadership scenario per module with real numbers; write your decision, compare
-  with the model answer, tick the rubric (70% to pass).
+- **Challenges** (`#challenge/<id>`): a leadership scenario per module with real numbers; write your decision and hand it in; only then does the server send
+  the model answer and the rubric. Compare, tick the rubric (70% to pass).
 - **Module completion** = briefing read + every drill learned + challenge ≥ 70%.
-- **Final examination** (`#exam/<program>`): honour code, 12 recall items (80%) + the capstone (70%); pass → certificate
+- **Final examination** (`#exam/<program>`): honour code, a typed name, 12 recall items (80%) + the capstone (70%; the first answer
+  handed in counts); pass → certificate
   `PXP-<CODE>-<YEAR>-<6 chars>`; Director of Product is issued automatically with Foundations + 4 specialist certificates.
 - **Labs** record a member's first completion (+15 XP). **Reading list**: Save any Library resource.
 - **Credentials** (`#credentials`), **Profile** (name on certificates, job title, Honour Roll opt-in, theme, password).
 - **Interview Day** (`#loop`, 2026-11-20): a timed four-round mock director loop in three formats (scale-up, startup,
   enterprise): strategy case 20 min, metrics 12, people 12, CEO 8, each asked by a fictional interviewer, with a soft
-  timer that turns saffron near the end. The debrief shows each model answer with its rubric; the verdict runs from
+  timer that turns saffron near the end. The debrief shows the model answer and rubric of each round you answered; the verdict runs from
   Strong hire to No hire yet with per-round scores and minutes and the weakest round's module. Each written round is
   saved as an attempt under its challenge. The dashboard shows the latest readiness score and loop verdict.
 
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes admin on first sign-in): overview, credentials (search,
 revoke/reinstate), feedback inbox (older messages), users, demo data (six fictional product leaders with progress and
 certificates, marked as sample records).
+
+**Lifetime access** ($39 once; off until the App Secret `stripe_secret_key` is set, see server_code/lifetime_config.py): the
+second and third Portfolio company, a full Story Bank and more open Second Reader links. Programs, drills, labs, cases,
+exams and certificates stay free, and accounts made before the sale starts keep everything.
+
+**Names**: a name others can see is always one the person typed, never made from an email address (common.typed_name).
 
 ## Setting it up in Anvil (once)
 
@@ -151,13 +173,14 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py, px.py (helpers over the JS engines)
                 Layouts/Shell; Pages: Landing, Auth, Home, Tracks, Module, Study, Challenge, Exam, Credentials, Certificate,
-                Verify, Cases, Library, Labs, Plan, Profile, Admin; Components: Hero, BetBoard, LabStage, Drill, Rubric,
+                Verify, Cases, Library, Labs, Plan, Portfolio, Stories, Second, Profile, Admin; Components: Hero, Landscape, BetBoard, LabStage, Drill, Rubric,
                 Certificate, Seal, Ring, Bar; Items/* (cards and rows); Dialogs/LinkBox
 server_code/    content_core.py (Foundations), content_strategy/discovery/growth/business/org/influence/frontier.py
                 (the programs), content_cases.py (case files), content_library.py (the Library), Curriculum.py,
                 Learning.py, Exams.py, Credentials.py, Labs.py, Plan.py, Accounts.py, Admin.py, DemoData.py, Feedback.py,
                 common.py, SchemaCheck.py
-theme/assets/   app.css (tokens + pages + role layer), px-kit.js (diagrams, bet board hero, stamp, certificate, ring,
+                Portfolio.py, Stories.py, SecondReader.py, CasePages.py, Lifetime.py
+theme/assets/   app.css (tokens + pages + role layer), px-nd.css + px-nd.js (Portfolio, Story Bank, Second Reader, Home; the 3D), px-kit.js (diagrams, bet board hero, stamp, certificate, ring,
                 confetti), px-labs.js (the five labs), app-kit.js, icons.css (generated), theme.css (spinner), icon.svg + PNGs
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/ (flow, phone, admin, exam, a11y, design, seed)
 ```

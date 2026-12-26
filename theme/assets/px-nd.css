@@ -88,8 +88,8 @@ button.pf-tag:hover { border-color: var(--c-brand); }
 
 /* the debrief */
 .pf-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 44px; align-items: center; }
-.pf-big { font: 900 clamp(3.4rem, 9vw, 7rem)/.9 var(--font-display); letter-spacing: -.055em; margin: 0 0 8px; font-variant-numeric: lining-nums; }
-.pf-verdict { font-size: 1.25rem; font-weight: 700; margin: 0 0 22px; }
+.ui .pf-big { font: 900 clamp(3.4rem, 9vw, 7rem)/.9 var(--font-display); letter-spacing: -.055em; margin: 0 0 8px; font-variant-numeric: lining-nums; }
+.ui .pf-verdict { font-size: 1.25rem; font-weight: 700; margin: 0 0 22px; }
 .pf-sec { padding: 44px 0 0; }
 .ui .pf-sec > h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); margin: 0 0 10px; }
 .pf-sec > p { max-width: 60ch; }
@@ -136,8 +136,8 @@ button.pf-tag:hover { border-color: var(--c-brand); }
 .ck-line .ic { flex: none; margin-top: 2px; color: var(--c-good); }
 .ck-line.todo .ic { color: var(--c-brand-text); }
 .sy-prac { max-width: 760px; padding-top: 12px; }
-.sy-ask { font: 900 clamp(1.7rem, 4.4vw, 3rem)/1.05 var(--font-display); letter-spacing: -.035em; margin: 4px 0 20px; text-wrap: balance; }
-.sy-clock { font: 900 clamp(4rem, 14vw, 8rem)/1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin: 0 0 10px; }
+.ui .sy-ask { font: 900 clamp(1.7rem, 4.4vw, 3rem)/1.05 var(--font-display); letter-spacing: -.035em; margin: 4px 0 20px; text-wrap: balance; }
+.ui .sy-clock { font: 900 clamp(4rem, 14vw, 8rem)/1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin: 0 0 10px; }
 .sy-notes { border-left: 6px solid var(--c-ink); padding: 2px 0 2px 18px; margin: 20px 0; }
 .sy-notes p { white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -204,3 +204,10 @@ button.pf-tag:hover { border-color: var(--c-brand); }
   .hm-first, .hm .hm-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hm-review { grid-template-columns: auto minmax(0, 1fr); }
 }
+
+/* the plain confirm dialogs: square buttons like the rest of the app */
+.anvil-modal-footer .btn { border-radius: 0; min-height: 44px; padding: 10px 18px; font-weight: 700; border: 1px solid var(--c-ink); background: var(--c-bg); color: var(--c-ink); text-shadow: none; box-shadow: none; }
+.anvil-modal-footer .btn:hover, .anvil-modal-footer .btn:focus { background: var(--c-ink); color: var(--c-bg); }
+.anvil-modal-footer .btn:last-child:not(:only-child) { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
+.anvil-modal-footer .btn:last-child:not(:only-child):hover { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
+.sy-flow .checkbox label, .sy-edit .anvil-checkbox label { gap: 8px; }

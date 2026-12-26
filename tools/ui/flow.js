@@ -41,16 +41,16 @@
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero h1') && $$('.px-pcard').length >= 7, 'landing');
     ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $('.lp-hero .pl-handle') && $('.lp-hero .pl-prod svg'), 'pipeline hero');
-    ok($$('.lp-hero .px-fig').length === 2, 'landing: the feature roadmap and the outcome tree are drawn');
-    const hd = $('.lp-hero .pl-handle');
+    await until(() => $('#vs .pl-handle') && $('#vs .pl-prod svg'), 'pipeline hero');
+    ok($$('#vs .px-fig').length === 2, 'landing: the feature roadmap and the outcome tree are drawn');
+    const hd = $('#vs .pl-handle');
     hd.focus(); hd.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     await until(() => hd.getAttribute('aria-valuenow') === '0', 'handle moves with the keyboard');
     ok(true, 'landing: the before/after handle works from the keyboard');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 10 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length === 5, 'landing: 10 programs, 5 labs and 3 case files from the server');
     ok($$('.lp-vs-row').length === 6 && $('[data-lk-open]'), 'landing: senior PM vs director table and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#tracks,#labs,#library,#cases', 'header: visitors get Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#portfolio,#check,#tracks,#labs,#library,#cases', 'header: visitors get the Portfolio, the check, Programs, Labs, Library, Cases');
 
     // ---- members-only page sends visitors to sign in, then back
     await page('#credentials', () => true);
@@ -77,8 +77,8 @@
     await page('#home', () => $$('.hm-track').length >= 7, 'home');
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
     ok($$('.hm-track').length === 10, 'dashboard lists the 10 programs');
-    ok($('.hm-next a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
-    ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
+    ok($('.hm-now a[href="#module/core-toolkit"]'), 'dashboard suggests the first module');
+    ok($$('.ui-nav a').length === 7 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 7 header links; the week strip has 7 days');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill
@@ -100,7 +100,7 @@
       await until(() => vis($('.st-done')) || ($('.px-drill .count').textContent !== before && vis($('.px-card .anvil-role-btn-lg button'))), 'next card', 15000);
     }
     await until(() => vis($('.st-done')), 'session summary');
-    ok(rated === 9, 'drilled all 9 items of the module (' + rated + ')');
+    ok(rated === 10, 'drilled all 10 items of the module (' + rated + ')');
     ok(/100%/.test($('.st-done').textContent), 'session summary shows the score');
 
     // ---- keyboard: Space reveals, 2 rates (a second module, one card)
@@ -126,8 +126,8 @@
     ok($('.ch-result.pass') && /100%/.test($('.ch-result').textContent), 'challenge passed at 100%');
     ok(/Module complete/.test($('.ch-result').textContent), 'briefing + drills + challenge completes the module');
     ok($$('.px-rub input').every((b) => b.disabled), 'the rubric is locked once the score is recorded');
-    await page('#home', () => $('.hm-next a[href]'), 'home again');
-    ok($('.hm-next a[href="#module/core-judgement"]'), 'dashboard moves on to module 2');
+    await page('#home', () => $('.hm-now a[href]'), 'home again');
+    ok($('.hm-now a[href="#module/core-judgement"]'), 'dashboard moves on to module 2');
 
     // ---- review, programs, examination, casebook
     await page('#study/review', () => vis($('.ui-empty')) || vis($('.px-card')), 'review');

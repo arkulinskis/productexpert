@@ -22,12 +22,11 @@ engine was ported from AI Expert (aiexpert, itself from C-Suite Coach); content,
   (github.com/anvil-works/anvil-agent-references; see APP_MAKER/ANVIL_NOTES.md, "Native Anvil Forms").
 - **README.md** lists every feature. Keep it up to date.
 
-**What the user wants:** "Strategy Memo" (chosen 2026-11-08): calm, senior, editorial, like a board memo. Cool paper
-#F4F5F7, ink #171B24, deep cobalt #2340A8 (actions/progress), saffron #D9822B (bets, risk, gates: the one accent; as
-text use --c-accent-text #96500D); dark #0F1219 with cobalt #8FA6FF and saffron #F0A75A. Newsreader (serif) headings,
-Onest body, JetBrains Mono only for codes and numbers. 8px radius, hairlines, soft offset shadows, thin-line diagrams
-(PX.fig) instead of photos. The landing's one authored moment is the feature-roadmap vs outcome-tree before/after board
-(Components/BetBoard, PX.betboard). Loader preset "page". Free for now. Facts must be source-checked (same rule as
+**The look (live since December 2026):** Swiss / International Modernist. White, black #111111 and one red #E30613, Inter
+Tight, 0 radius, no shadows, ruled lines instead of boxes, a real dark mode (#0E0E0E). No second accent colour. (The first
+look, "Strategy Memo" in cobalt and saffron, is gone; ignore it in old notes.) The landing is pinned to the light palette
+through `.lpc-root`. The landing's authored moment is the Portfolio in 3D; the roadmap vs outcome tree board
+(Components/BetBoard) sits in the comparison section. Loader preset "page". Free for now. Facts must be source-checked (same rule as
 Marguru and AI Expert). Claude assumes details and builds; Claude deploys. Mobile-first (390 px). Light and dark.
 
 ## Workflow for any change
@@ -125,6 +124,16 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   `design-ok: <rule>` comment on the line.
 
 ## App recipes
+
+- **New Dawn features (2026-12-26)**: Portfolio (rules in client_code/pfmodel.py, shared by browser and server: change them
+  only there, then run the hand-worked quarters in test_server.py; server Portfolio.py plays members' runs and never sends
+  the hidden truth of an untested bet), Landscape component (px-nd.js; label buttons are the keyboard way in), Story Bank
+  (storykit.py rules, Stories.py), Second Reader (SecondReader.py; get_second_read must never send the owner's marks, the
+  model answer or an email), CasePages.py (/casebook, /case/<id>). CSS for all of it, and for Home, is px-nd.css.
+- **Answers after writing**: Curriculum.challenge_public sends no model answer or rubric. reveal_challenge / reveal_exam
+  send them after an answer is handed in; reveal_exam stores that answer and it is the one that counts; an Interview Day
+  round left empty gets none. Keep it so in anything new.
+- **Names**: C.typed_name / C.holder_name only. Never build a name from an email address.
 
 - **Content** lives in server_code/content_*.py (one file per program; content_core.py = track id "core", the others
   export PACK). Module shape: id, title, minutes, fig, lab (optional), summary, briefing[], worked{title, setup,

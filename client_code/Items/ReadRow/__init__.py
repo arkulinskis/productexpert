@@ -15,7 +15,7 @@ class ReadRow(ReadRowTemplate):
         x, n = self.item, self.dom_nodes
         n["title"].textContent = x["title"]
         got = len(x["marks"])
-        n["sub"].textContent = "%s. %s, %s" % ("Open" if x["active"] else "Switched off", "No one has marked it yet" if not got else state.plural(got, "reader"), px.date(x["created"], "short"))
+        n["sub"].textContent = "%s %s. %s." % ("Open, made" if x["active"] else "Switched off, made", px.date(x["created"], "short"), "No one has marked it yet" if not got else "Marked by %s" % state.plural(got, "reader"))
         self.switch_button.text = "Switch off" if x["active"] else "Switch on"
         self.copy_button.visible = x["active"]
         state.set_control_attr(self.delete_button, "aria-label", "Delete the link for " + x["title"])

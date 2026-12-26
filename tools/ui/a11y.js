@@ -10,9 +10,9 @@
 (async function () {
   /*AXE*/
   const PUBLIC = ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/dsc', '#module/dsc-experiments', '#cases', '#cases/sonos',
-                  '#verify/PXP-DSC-2026-T4WX9N', '#certificate/PXP-DIR-2026-D9RV3C', '#library', '#labs', '#labs/peek', '#labs/tree', '#labs/cohort', '#labs/price', '#labs/unit', '#check', '#studio', '#studio/practice/slogan', '#studio/own/roadmap'];
+                  '#verify/PXP-DSC-2026-T4WX9N', '#certificate/PXP-DIR-2026-D9RV3C', '#library', '#labs', '#labs/peek', '#labs/tree', '#labs/cohort', '#labs/price', '#labs/unit', '#check', '#studio', '#studio/practice/slogan', '#studio/own/roadmap', '#portfolio', '#portfolio/try', '#second'];
   const MEMBER = ['#home', '#loop', '#tracks/core', '#module/core-decisions', '#study/core-writing', '#challenge/ch-dsc-experiments', '#exam/core',
-                  '#credentials', '#profile', '#plan'];
+                  '#credentials', '#profile', '#plan', '#portfolio', '#stories', '#second'];
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(fn, what, ms) {

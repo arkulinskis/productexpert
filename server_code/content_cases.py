@@ -1,6 +1,6 @@
 """Case files: real, publicly reported product decisions that went wrong (or right), with the leadership lesson.
 
-Facts were checked against public reporting (see `sources`) in Nov 2026. Keep claims modest: where reports disagree
+Facts were checked against public reporting (see `sources`) in Nov 2026; sonos, figma, threads and klarna brought up to date 2026-12-26. Keep claims modest: where reports disagree
 (numbers, motives), say "about", "reported" or leave the detail out. tone: exemplary | cautionary | mixed.
 "role" is the product-leadership area the case teaches (shown as a tag).
 """
@@ -12,10 +12,11 @@ CASES = [
         "summary": "Sonos shipped a rebuilt app to every customer at once, with familiar features missing. The fallout cost revenue, delayed new products and preceded the CEO's departure.",
         "story": [
             "In May 2024 Sonos replaced its mobile app with a rebuilt version for all users. Customers immediately reported missing features (such as sleep timers and parts of local music library support), accessibility gaps and reliability problems, and the old app could not simply be reinstalled. Reporting later said employees had raised concerns before launch.",
-            "CEO Patrick Spence apologised publicly, the company said fixing the app would cost $20-30 million and delayed new hardware launches while it repaired the software. The Wall Street Journal reported the company put the revenue cost at at least $100 million. In January 2025 Spence stepped down and board member Tom Conrad became interim CEO.",
+            "CEO Patrick Spence apologised publicly, the company said fixing the app would cost $20-30 million and delayed new hardware launches while it repaired the software. The Wall Street Journal reported the company put the revenue cost at at least $100 million. In January 2025 Spence stepped down and board member Tom Conrad became interim CEO. In July 2025 the board gave Conrad the job for good.",
         ],
         "lesson": "Never force a big-bang replacement of a core experience without feature parity, accessibility, a staged rollout and a way back. Warnings from the team are evidence.",
         "sources": [("MacRumors: Sonos CEO steps down following disastrous app redesign (Jan 2025)", "https://www.macrumors.com/2025/01/13/sonos-ceo-steps-down-after-app-redesign/"),
+                    ("Sonos: Tom Conrad appointed Chief Executive Officer (Jul 2025)", "https://newsroom.sonos.com/256488-sonos-appoints-tom-conrad-as-chief-executive-officer"),
                     ("MacRumors: Sonos execs launched ill-received app despite employee protests (Sep 2024)", "https://www.macrumors.com/2024/09/23/sonos-app-development-insight/")],
     },
     {
@@ -156,10 +157,11 @@ CASES = [
         "summary": "Threads used Instagram accounts to reach 100 million sign-ups in about five days. Engagement fell sharply soon after; Meta then rebuilt habits feature by feature.",
         "story": [
             "Meta launched Threads in July 2023. Because people could sign up with their Instagram account and follow the same people in one tap, it passed 100 million sign-ups in about five days, a record for an app.",
-            "Reported usage then dropped steeply over the following weeks as many users found little reason to return. Meta added missing features (a web version, search, a following feed) and later reported Threads growing to hundreds of millions of monthly users.",
+            "Reported usage then dropped steeply over the following weeks as many users found little reason to return. Meta added missing features (a web version, search, a following feed) and in June 2026 it reported 500 million monthly users.",
         ],
         "lesson": "Borrowed distribution solves the cold start, not retention. Sign-ups measure reach; a lasting habit needs a core use that brings people back.",
-        "sources": [("Wikipedia: Threads (social network)", "https://en.wikipedia.org/wiki/Threads_(social_network)")],
+        "sources": [("Wikipedia: Threads (social network)", "https://en.wikipedia.org/wiki/Threads_(social_network)"),
+                    ("Engadget: Threads has half a billion monthly users (Jun 2026)", "https://engadget.com/2194963/threads-hit-half-billion-monthly-users")],
     },
     {
         "id": "adobecc", "company": "Adobe", "year": "2013", "role": "Business model", "tone": "exemplary",
@@ -222,10 +224,11 @@ CASES = [
         "summary": "Klarna's AI assistant handled two-thirds of customer-service chats in its first month. A year later the CEO said cost focus had hurt quality and brought humans back into reach.",
         "story": [
             "In February 2024 Klarna announced its AI assistant had handled 2.3 million conversations in its first month, two-thirds of its customer-service chats, doing work it equated to 700 full-time agents, resolving issues in under two minutes instead of eleven, with a 25% drop in repeat inquiries.",
-            "In 2025 CEO Sebastian Siemiatkowski said the focus on cost had led to lower quality in places and the company would make sure customers could always reach a human, recruiting people for customer service again.",
+            "In 2025 CEO Sebastian Siemiatkowski said the focus on cost had led to lower quality in places and the company would make sure customers could always reach a human, recruiting people for customer service again. That June he described help from a human as 'always going to be a VIP thing', with AI doing the repetitive work.",
         ],
         "lesson": "Automation rates and cost savings are not the whole story. Measure resolution quality and customer outcomes, and keep a good path to humans.",
-        "sources": [("Klarna: AI assistant handles two-thirds of customer service chats in its first month (2024)", "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/")],
+        "sources": [("Klarna: AI assistant handles two-thirds of customer service chats in its first month (2024)", "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/"),
+                    ("TechCrunch: Klarna will use humans to offer VIP customer service (Jun 2025)", "https://techcrunch.com/2025/06/04/klarna-ceo-says-company-will-use-humans-to-offer-vip-customer-service")],
     },
     {
         "id": "crowdstrike", "company": "CrowdStrike", "year": "2024", "role": "Reliability", "tone": "cautionary",
@@ -278,11 +281,12 @@ CASES = [
         "summary": "Adobe agreed to buy Figma for $20 billion in 2022. Fifteen months later the companies walked away over regulatory opposition, and Adobe paid a $1 billion termination fee.",
         "story": [
             "In September 2022 Adobe agreed to acquire Figma, the fast-growing collaborative design tool, for about $20 billion. Competition regulators in the UK and the EU examined whether the deal would remove a competitor in design software; the UK's Competition and Markets Authority considered blocking it or requiring Adobe to sell products.",
-            "In December 2023 Adobe and Figma terminated the agreement, saying there was no clear path to regulatory approval from the European Commission and the UK CMA. Under the agreement Adobe paid Figma a $1 billion termination fee, and Figma continued as an independent company.",
+            "In December 2023 Adobe and Figma terminated the agreement, saying there was no clear path to regulatory approval from the European Commission and the UK CMA. Under the agreement Adobe paid Figma a $1 billion termination fee, and Figma continued as an independent company. It went public on the New York Stock Exchange in July 2025 at $33 a share.",
         ],
         "lesson": "Regulatory risk is part of the deal thesis. When the target competes with you, plan for long reviews, remedies and the possibility the deal never closes.",
         "sources": [("Engadget: Adobe terminates its $20 billion Figma acquisition amid regulatory scrutiny (Dec 2023)", "https://www.engadget.com/adobe-walks-away-from-its-20-billion-figma-acquisition-amid-regulatory-scrutiny-132203336.html"),
-                    ("Fortune: Adobe to pay Figma a $1B breakup fee (Dec 2023)", "https://fortune.com/2023/12/18/adobe-figma-breakup-european-regulators-merger/")],
+                    ("Fortune: Adobe to pay Figma a $1B breakup fee (Dec 2023)", "https://fortune.com/2023/12/18/adobe-figma-breakup-european-regulators-merger/"),
+                    ("Figma: pricing of the initial public offering (Jul 2025)", "https://www.figma.com/blog/ipo-pricing/")],
     },
     {
         "id": "airbnbchina", "company": "Airbnb", "year": "2022", "role": "International", "tone": "mixed",

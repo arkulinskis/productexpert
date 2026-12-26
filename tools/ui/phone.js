@@ -26,7 +26,7 @@
   }
   try {
     for (const h of ['#landing', '#auth', '#auth/signup', '#tracks', '#tracks/dsc', '#module/dsc-experiments', '#cases', '#cases/sonos',
-                     '#verify/PXP-DSC-2026-T4WX9N', '#certificate/PXP-DIR-2026-D9RV3C', '#library', '#labs', '#labs/peek', '#labs/tree', '#labs/cohort', '#labs/price', '#labs/unit', '#certificate/NOPE', '#check', '#studio', '#studio/practice/slogan', '#studio/own/roadmap']) await check(h);
+                     '#verify/PXP-DSC-2026-T4WX9N', '#certificate/PXP-DIR-2026-D9RV3C', '#library', '#labs', '#labs/peek', '#labs/tree', '#labs/cohort', '#labs/price', '#labs/unit', '#certificate/NOPE', '#check', '#studio', '#studio/practice/slogan', '#studio/own/roadmap', '#portfolio', '#portfolio/try', '#second']) await check(h);
     // sign up so the member pages can be checked too
     location.hash = '#auth/signup';
     await until(() => window.UI_READY && $$('.au-card input').length >= 3, 'sign-up form');
@@ -36,7 +36,7 @@
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
     await until(() => location.hash === '#home' && window.UI_READY, 'signed in', 30000);
     for (const h of ['#home', '#tracks/core', '#module/core-decisions', '#study/core-writing', '#study/review', '#challenge/ch-dsc-experiments',
-                     '#exam/core', '#credentials', '#profile', '#plan', '#landing']) await check(h);
+                     '#exam/core', '#credentials', '#profile', '#plan', '#portfolio', '#stories', '#second', '#landing']) await check(h);
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };
   } catch (e) {
