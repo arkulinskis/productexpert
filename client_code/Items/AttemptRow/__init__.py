@@ -15,3 +15,8 @@ class AttemptRow(AttemptRowTemplate):
         n["score"].textContent = "%d%%" % a["score"]
         n["score"].className = "good" if a["score"] >= a.get("pass_mark", 70) else "warn"
         n["answer"].textContent = a.get("answer") or ""
+        self.reader_button.visible = bool(a.get("id"))
+
+    @handle("reader_button", "click")
+    def reader_button_click(self, **event_args):
+        self.parent.raise_event("x-reader", attempt_id=self.item["id"])

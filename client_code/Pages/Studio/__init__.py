@@ -30,8 +30,9 @@ class Studio(StudioTemplate):
         for name in ("now", "next", "later"):
             getattr(self, name + "_panel").add_event_handler("x-remove", self._remove_card)
         self.docs_panel.add_event_handler("x-delete", self._delete_doc)
+        nodes = getattr(self, "dom_nodes")
         for key, _label, hint in redpen.STRATEGY_FIELDS:
-            px.set_text(self.dom_nodes["h_" + key], hint)
+            px.set_text(nodes["h_" + key], hint)
             state.set_control_attr(getattr(self, "f_" + key), "maxlength", str(redpen.FIELD_MAX))
         state.set_control_attr(self.title_box, "maxlength", "120")
         state.set_control_attr(self.title_box, "aria-label", "Title")

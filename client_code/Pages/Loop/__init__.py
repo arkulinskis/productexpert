@@ -24,7 +24,8 @@ class Loop(LoopTemplate):
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
-        self._loop = None
+        self._loop: dict = {}
+        self._nodes = getattr(self, "dom_nodes")  # looked up by built names (st0 ...)
         self._started_ms = 0
         self._minutes = 0
         self._warned = False
@@ -94,7 +95,7 @@ class Loop(LoopTemplate):
                       meta=[["clock", "%d minutes" % rd["minutes"]], ["users", "%s, %s" % (p["name"], p["role"])]])
         for j in range(4):
             r = lp["rounds"][j]
-            node = n["st%d" % j]
+            node = self._nodes["st%d" % j]
             node.textContent = "%d. %s" % (j + 1, r["title"])
             node.className = "done" if j < i else ("on" if j == i else "")
             if j == i:
@@ -192,7 +193,7 @@ class Loop(LoopTemplate):
 
     @handle("finish_button", "click")
     def finish_button_click(self, **event_args):
-        points = [form.value() for form in self.debrief_panel.get_components()]
+        points = [getattr(form, "value")() for form in self.debrief_panel.get_components()]
         self.finish_button.enabled = False
         r = state.call("finish_loop", self._loop["id"], points, px.today())
         if not r:

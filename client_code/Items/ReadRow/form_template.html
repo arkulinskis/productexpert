@@ -1,0 +1,10 @@
+<div class="rd-row">
+  <div class="rd-h"><div class="grow"><h3 anvil:dom-node="title"></h3><small class="muted" anvil:dom-node="sub"></small></div>
+    <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+    <anvil-component type="Button" name="switch_button" prop:text="Switch off" prop:role='["btn", "btn-sm"]'></anvil-component>
+    <anvil-component type="Button" name="delete_button" prop:text="" prop:tooltip="Delete" prop:role='["btn", "btn-ghost", "btn-icon", "ic-trash"]'></anvil-component></div>
+  <div anvil:name="marks_box">
+    <div class="rd-grid" anvil:dom-node="grid"></div>
+    <anvil-component type="RepeatingPanel" name="marks_panel" prop:item_template="Product_Expert.Items.MarkRow"></anvil-component>
+  </div>
+</div>

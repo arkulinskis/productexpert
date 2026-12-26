@@ -27,9 +27,12 @@ layout_metadata:
             </div>
             <a href="#profile"><i class="ic ic-user"></i>Your profile</a>
             <a href="#credentials"><i class="ic ic-award"></i>Your credentials</a>
+            <a href="#plan"><i class="ic ic-calendar"></i>Study plan</a>
             <a href="#check"><i class="ic ic-target"></i>Readiness check</a>
             <a href="#studio"><i class="ic ic-pen"></i>Red Pen Studio</a>
             <a href="#loop"><i class="ic ic-clock"></i>Interview Day</a>
+            <a href="#stories"><i class="ic ic-quote"></i>Story Bank</a>
+            <a href="#second"><i class="ic ic-users"></i>Second Reader</a>
             <a href="#cases"><i class="ic ic-alert"></i>Case files</a>
             <a href="#verify"><i class="ic ic-shield"></i>Verify a credential</a>
             <a href="#admin" anvil:name="admin_link"><i class="ic ic-sliders"></i>Admin</a>
@@ -40,6 +43,7 @@ layout_metadata:
                 <button type="button" data-theme-set="dark" anvil:name="theme_dark" anvil:on-dom:click="self.theme_click">Dark</button>
               </div>
             </div>
+            <button type="button" anvil:name="life_link" anvil:on-dom:click="self.life_click"><i class="ic ic-star"></i>Lifetime access</button>
             <button type="button" anvil:on-dom:click="self.feedback_click"><i class="ic ic-chat"></i>Submit feedback</button>
             <button type="button" data-lk-open="overview"><i class="ic ic-lock"></i>Privacy &amp; Terms</button>
             <button type="button" anvil:on-dom:click="self.sign_out_click"><i class="ic ic-logout"></i>Sign out</button>
@@ -64,6 +68,7 @@ layout_metadata:
         <h2 class="ft-h">Programs</h2>
         <a href="#tracks">All programs</a>
         <a href="#tracks/core">Foundations</a>
+        <a href="#portfolio">The Portfolio</a>
         <a href="#labs">Labs</a>
         <a href="#library">The Library</a>
         <a href="#cases">Case files</a>

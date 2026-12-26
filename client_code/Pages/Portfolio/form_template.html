@@ -1,0 +1,115 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pf">
+      <header class="pf-top">
+        <div class="ui-wrap">
+          <nav class="pf-crumb" aria-label="Breadcrumb" anvil:name="crumb"><a href="#portfolio">The Portfolio</a></nav>
+          <h1 anvil:dom-node="title">The Portfolio</h1>
+          <p class="pf-lead" anvil:dom-node="lead"></p>
+        </div>
+      </header>
+
+      <div class="ui-wrap">
+        <!-- the companies, and your runs -->
+        <div anvil:name="index_part">
+          <div class="pf-ix">
+            <div class="pf-ix-scene">
+              <anvil-component type="Product_Expert.Components.Landscape" name="index_scene"></anvil-component>
+              <p class="small muted" anvil:dom-node="scene_note"></p>
+            </div>
+            <div class="pf-ix-list">
+              <div class="pf-keep" anvil:name="keep_box">
+                <p>You started a run in this browser before signing in.</p>
+                <anvil-component type="Button" name="keep_button" prop:text="Save it to my account" prop:role='["btn", "btn-primary"]'></anvil-component>
+              </div>
+              <anvil-component type="RepeatingPanel" name="companies_panel" prop:item_template="Product_Expert.Items.CompanyRow" prop:role='["pf-list"]'></anvil-component>
+              <div anvil:name="runs_box">
+                <h2 class="pf-h">Your runs</h2>
+                <anvil-component type="RepeatingPanel" name="runs_panel" prop:item_template="Product_Expert.Items.RunRow" prop:role='["pf-list"]'></anvil-component>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- a quarter -->
+        <div anvil:name="play_part">
+          <div class="pf-play">
+            <div class="pf-left">
+              <dl class="pf-nums">
+                <div><dt>Quarter</dt><dd anvil:dom-node="n_q"></dd></div>
+                <div><dt>Revenue a quarter</dt><dd anvil:dom-node="n_rate"></dd></div>
+                <div><dt>Debt</dt><dd anvil:dom-node="n_debt"></dd></div>
+                <div><dt>People free</dt><dd anvil:dom-node="n_free"></dd></div>
+              </dl>
+              <anvil-component type="Product_Expert.Components.Landscape" name="scene"></anvil-component>
+              <p class="pf-key small muted">Each figure is a person; grey ones have just moved and give half. Floors are work done, the outline is what is left. A red flag means the test said yes. Broken ground is debt.</p>
+              <div class="pf-last" anvil:name="last_box">
+                <h2 class="pf-h" anvil:dom-node="last_head"></h2>
+                <anvil-component type="RepeatingPanel" name="last_panel" prop:item_template="Product_Expert.Items.WhatRow"></anvil-component>
+                <p class="pf-mine" anvil:dom-node="last_why"></p>
+              </div>
+            </div>
+            <div class="pf-right">
+              <div class="pf-event" anvil:name="event_box"><b anvil:dom-node="event_from"></b><p anvil:dom-node="event_text"></p></div>
+              <div anvil:name="brief_box" class="pf-brief"><p anvil:dom-node="brief1"></p><p anvil:dom-node="brief2"></p></div>
+              <h2 class="pf-h" anvil:dom-node="plan_head"></h2>
+              <anvil-component type="RepeatingPanel" name="bets_panel" prop:item_template="Product_Expert.Items.BetRow" prop:role='["pf-list"]'></anvil-component>
+              <label class="ui-field pf-why"><span>Your note before the quarter plays</span>
+                <anvil-component type="TextArea" name="why_box" prop:placeholder="Who gets less this quarter, and why? What would make you change it?"></anvil-component>
+              </label>
+              <anvil-component type="Button" name="play_button" prop:text="Play the quarter" prop:role='["btn", "btn-primary", "btn-lg", "btn-block", "ic-arrow"]'></anvil-component>
+              <p class="small muted" anvil:dom-node="play_note"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- after the last quarter -->
+        <div anvil:name="end_part">
+          <div class="pf-end">
+            <div>
+              <p class="pf-big" anvil:dom-node="e_value"></p>
+              <p class="pf-verdict" anvil:dom-node="e_verdict"></p>
+              <anvil-component type="RepeatingPanel" name="compare_panel" prop:item_template="Product_Expert.Items.PlanBar" prop:role='["pb-list"]'></anvil-component>
+              <p class="small muted">All four plans were played in the same world, by the same rules. The result is all revenue in the run plus one more year at the final rate.</p>
+            </div>
+            <anvil-component type="Product_Expert.Components.Landscape" name="end_scene"></anvil-component>
+          </div>
+          <section class="pf-sec">
+            <h2 anvil:dom-node="e_starve"></h2>
+            <p class="muted" anvil:dom-node="e_starve_sub"></p>
+            <div class="sv-head" aria-hidden="true"><span></span><span>4 people fewer</span><span>4 people more</span></div>
+            <anvil-component type="RepeatingPanel" name="starve_panel" prop:item_template="Product_Expert.Items.StarveRow" prop:role='["pf-list"]'></anvil-component>
+            <p class="small muted">The model played your run again with four experienced people more, or fewer, on that one piece of work in every quarter. Nothing else changed.</p>
+          </section>
+          <section class="pf-sec">
+            <h2>Where work went missing</h2>
+            <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="Product_Expert.Items.Bullet" prop:role='["pf-facts"]'></anvil-component>
+          </section>
+          <section class="pf-sec">
+            <h2>What you wrote, and what followed</h2>
+            <anvil-component type="RepeatingPanel" name="quarters_panel" prop:item_template="Product_Expert.Items.QuarterRow" prop:role='["pf-list"]'></anvil-component>
+          </section>
+          <section class="pf-sec pf-rate">
+            <h2>Mark your notes</h2>
+            <p class="muted">The result had luck in it. The notes didn&rsquo;t. Read them again and tick only what is true.</p>
+            <anvil-component type="Product_Expert.Components.Rubric" name="rubric"></anvil-component>
+            <div class="ui-row pf-actions">
+              <anvil-component type="Button" name="rate_button" prop:text="Save my marks" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Button" name="again_button" prop:text="Play again with new luck" prop:role='["btn", "ic-refresh"]'></anvil-component>
+              <a class="ui-btn" href="#module/str-portfolio"><i class="ic ic-book"></i>Read the module</a>
+            </div>
+            <p class="pf-signup" anvil:name="signup_box"><a href="#auth/signup">Make a free account</a> to keep this run and play it again later.</p>
+          </section>
+        </div>
+
+        <div class="ui-empty" anvil:name="missing_part"><i class="ic ic-alert"></i><h2>That run doesn&rsquo;t exist</h2><p>It was deleted, or it belongs to someone else.</p><a class="ui-btn primary" href="#portfolio">The Portfolio</a></div>
+
+        <details class="pf-rules" anvil:name="rules_box">
+          <summary>How the model works</summary>
+          <p>It is a simplified model made for practice, not a forecast. The companies are invented and every number is ours. The chances are set near one in three because that is what Microsoft reported for its own tested ideas: <a href="https://ai.stanford.edu/~ronnyk/2012-09ACMRecSysNR.pdf" target="_blank" rel="noopener">Kohavi, 2012, slide 18</a> (read 26 December 2026).</p>
+          <dl><anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="Product_Expert.Items.RuleRow" prop:role='["contents"]'></anvil-component></dl>
+        </details>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

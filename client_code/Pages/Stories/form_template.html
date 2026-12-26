@@ -1,0 +1,72 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="sy">
+      <header class="pf-top"><div class="ui-wrap"><h1>Story Bank</h1>
+        <p class="pf-lead">Panels ask about eight things. Keep five to ten true stories that answer them, and tell them aloud before the day.</p></div></header>
+      <div class="ui-wrap">
+        <div class="sy-main" anvil:name="bank_part">
+          <section>
+            <h2 class="pf-h" anvil:dom-node="gap_head"></h2>
+            <anvil-component type="RepeatingPanel" name="themes_panel" prop:item_template="Product_Expert.Items.ThemeRow" prop:role='["pf-list"]'></anvil-component>
+          </section>
+          <section>
+            <h2 class="pf-h">Your stories</h2>
+            <anvil-component type="RepeatingPanel" name="stories_panel" prop:item_template="Product_Expert.Items.StoryRow" prop:role='["pf-list"]'></anvil-component>
+            <p class="muted" anvil:name="empty_note">None yet. Start with a piece of work you stopped: directors are asked about it, and most people have no answer ready.</p>
+            <div class="ui-row pf-actions">
+              <anvil-component type="Button" name="new_button" prop:text="Write a story" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+              <anvil-component type="Button" name="export_button" prop:text="Download all" prop:role='["btn", "ic-download"]'></anvil-component>
+            </div>
+            <p class="small muted">Only you can see your stories. Leave out anything your employer would not want written down.</p>
+          </section>
+        </div>
+
+        <div class="sy-edit" anvil:name="edit_part">
+          <div class="ui-stack">
+            <h2 class="pf-h" anvil:dom-node="edit_head"></h2>
+            <label class="ui-field"><span>Title, so you find it in the room</span><anvil-component type="TextBox" name="title_box" prop:placeholder="The migration we stopped"></anvil-component></label>
+            <label class="ui-field"><span>What was going on</span><anvil-component type="TextArea" name="situation_box"></anvil-component></label>
+            <label class="ui-field"><span>What you did</span><anvil-component type="TextArea" name="action_box"></anvil-component></label>
+            <label class="ui-field"><span>What happened</span><anvil-component type="TextArea" name="result_box"></anvil-component></label>
+            <label class="ui-field"><span>What you do differently now</span><anvil-component type="TextArea" name="learned_box"></anvil-component></label>
+          </div>
+          <aside class="sy-side">
+            <h2 class="pf-h">It answers</h2>
+            <div class="sy-themes" anvil:name="themes_box">
+              <anvil-component type="FlowPanel" name="theme_flow" prop:role='["sy-flow"]'></anvil-component>
+            </div>
+            <h2 class="pf-h">What a listener would notice</h2>
+            <anvil-component type="RepeatingPanel" name="checks_panel" prop:item_template="Product_Expert.Items.CheckRow"></anvil-component>
+            <div class="ui-row pf-actions">
+              <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Button" name="back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component>
+              <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component>
+            </div>
+          </aside>
+        </div>
+
+        <div class="sy-prac" anvil:name="practise_part">
+          <p class="muted" anvil:dom-node="p_theme"></p>
+          <p class="sy-ask" anvil:dom-node="p_ask"></p>
+          <p class="sy-clock" anvil:dom-node="p_clock" role="timer">0:00</p>
+          <p class="muted" anvil:dom-node="p_hint"></p>
+          <div class="ui-row pf-actions" anvil:name="talk_actions">
+            <anvil-component type="Button" name="start_button" prop:text="Start talking" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+            <anvil-component type="Button" name="stop_button" prop:text="I have finished" prop:role='["btn", "btn-primary", "btn-lg", "ic-check"]'></anvil-component>
+            <anvil-component type="Button" name="leave_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component>
+          </div>
+          <div anvil:name="review_box">
+            <label class="ui-field sy-which"><span>Which story did you tell?</span><anvil-component type="DropDown" name="which_box"></anvil-component></label>
+            <div class="sy-notes"><h3 anvil:dom-node="r_title"></h3><p anvil:dom-node="r_action"></p><p anvil:dom-node="r_result"></p></div>
+            <anvil-component type="Product_Expert.Components.Rubric" name="rubric"></anvil-component>
+            <div class="ui-row pf-actions">
+              <anvil-component type="Button" name="rate_button" prop:text="Save this practice" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Button" name="skip_button" prop:text="Back without saving" prop:role='["btn", "btn-ghost"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+        <anvil-component type="Timer" name="clock" prop:interval="0"></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -21,7 +21,7 @@ XP_FIRST_B = 10
 
 # Practice briefs: a challenge situation, the company's current (weak) draft to red-pen, and the model answer
 # (shown only after a member saves their version). Model answers follow the challenge's model answer.
-BRIEFS = [
+BRIEFS: list = [
     {
         "id": "slogan", "kind": "strategy", "challenge": "ch-str-kernel",
         "ask": "Rewrite the HR software company's strategy as a one-pager: diagnosis, guiding policy, coherent actions, "

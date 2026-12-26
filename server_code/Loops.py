@@ -22,7 +22,7 @@ from . import Curriculum as K
 
 ROUNDS = [("strategy", "Strategy case", 20), ("metrics", "Metrics and evidence", 12), ("people", "People leadership", 12),
           ("ceo", "The CEO conversation", 8)]
-LOOPS = {
+LOOPS: dict = {
     "scaleup": {
         "title": "Scale-up loop", "company": "Series C B2B software company, 400 people, growth slowing",
         "blurb": "The classic director loop: a defended strategy case, a metrics deep dive, a people round and 8 minutes with the CEO.",

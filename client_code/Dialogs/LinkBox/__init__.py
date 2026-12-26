@@ -7,9 +7,13 @@ from ... import state
 class LinkBox(LinkBoxTemplate):
     """Shows a link to copy by hand (when the browser doesn't allow copying to the clipboard)."""
 
-    def __init__(self, link="", **properties):
+    def __init__(self, link="", head="", text="", **properties):
         super().__init__(**properties)
         self.link_box.text = link
+        if head:
+            self.dom_nodes["head"].textContent = head
+        if text:
+            self.dom_nodes["text"].textContent, self.dom_nodes["text"].hidden = text, False
 
     @handle("", "show")
     def form_show(self, **event_args):

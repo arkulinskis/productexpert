@@ -1,0 +1,18 @@
+---
+custom_component: true
+events:
+  - name: pick
+    description: "A piece of work was chosen in the scene"
+    parameters:
+      - name: bet
+        description: its id
+toolbox_item:
+  title: Portfolio landscape
+  group: Product Expert
+help_text: |
+  The portfolio in 3D (PX.landscape in theme/assets/px-nd.js): people are pawns, work done is floors, debt breaks up the
+  ground. show_view(view, alloc, sel, forecast) draws a view from pfmodel.view(). Without WebGL a flat plan stays.
+---
+<div class="pf-scene-host">
+  <div class="pf-scene" anvil:dom-node="box"><div class="nd-still pf-still" anvil:dom-node="still"></div></div>
+</div>

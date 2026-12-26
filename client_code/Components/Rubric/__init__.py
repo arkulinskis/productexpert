@@ -30,6 +30,11 @@ class Rubric(RubricTemplate):
             if form is not None:
                 form.lock()
 
+    def set_value(self, points):
+        """Show saved ticks (locked)."""
+        self._rows = [{"text": t, "i": i, "on": bool(points[i]) if i < len(points) else False, "locked": True} for i, t in enumerate(self._items)]
+        self.panel.items = self._rows
+
     @property
     def items(self):
         return self._items

@@ -1,0 +1,20 @@
+<div class="ui rl-dlg">
+  <h2 class="dlg-h">Ask a second reader</h2>
+  <div anvil:name="ask_part" class="ui-stack">
+    <p>Whoever opens the link sees the case, your answer and the criteria, and marks them without an account. They don&rsquo;t see your own marks, the model answer or your email.</p>
+    <anvil-component type="CheckBox" name="name_box" prop:text="Show my name on it" prop:role='["px-check"]'></anvil-component>
+    <p class="ui-error" anvil:name="error_box" role="alert"><span anvil:dom-node="error"></span></p>
+    <div class="ui-row end">
+      <anvil-component type="Button" name="cancel_button" prop:text="Not now" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="make_button" prop:text="Make the link" prop:role='["btn", "btn-primary", "ic-link"]'></anvil-component>
+    </div>
+  </div>
+  <div anvil:name="link_part" class="ui-stack">
+    <label class="ui-field"><span>Send this address to one person you trust</span><anvil-component type="TextBox" name="link_box"></anvil-component></label>
+    <p class="small muted">You can switch it off at any time under Second Reader.</p>
+    <div class="ui-row end">
+      <anvil-component type="Button" name="copy_button" prop:text="Copy" prop:role='["btn", "ic-copy"]'></anvil-component>
+      <anvil-component type="Button" name="done_button" prop:text="Done" prop:role='["btn", "btn-primary"]'></anvil-component>
+    </div>
+  </div>
+</div>

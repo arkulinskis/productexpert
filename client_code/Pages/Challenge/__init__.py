@@ -2,7 +2,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import ChallengeTemplate
-from ... import px, state
+from ... import px, router, state
 
 
 class Challenge(ChallengeTemplate):
@@ -13,7 +13,14 @@ class Challenge(ChallengeTemplate):
         super().__init__(**properties)
         self.id = args[0] if args else ""
         self.answer = ""
+        self.attempts_panel.add_event_handler("x-reader", self._reader)
         self._load()
+
+    def _reader(self, attempt_id, **event_args):
+        from ...Dialogs.ReaderLink import ReaderLink
+        code = alert(ReaderLink(attempt_id=attempt_id), buttons=[], role="app-dialog")
+        if code:
+            router.go("second")
 
     def _load(self):
         r = anvil.server.call("get_challenge", self.id)
@@ -37,7 +44,7 @@ class Challenge(ChallengeTemplate):
                     "answer genuinely covered. Be strict: the drill is for you." % c["criteria"])
         self.attempts_panel.items = [dict(a, pass_mark=r["pass_mark"]) for a in r["attempts"]]
         self.no_attempts.visible = not r["attempts"]
-        self.attempts_panel.visible = bool(r["attempts"])
+        self.attempts_panel.visible = self.reader_note.visible = bool(r["attempts"])
         state.set_control_attr(self.answer_box, "maxlength", "6000")
         self.answer_box.text = self.answer
         self.write_part.visible, self.model_part.visible = True, False
@@ -84,6 +91,11 @@ class Challenge(ChallengeTemplate):
         px.set_text(n["res_text"], "%s +%d XP" % (text, r["xp_gained"]))
         n["res_back"].setAttribute("href", "#module/" + d["module"]["id"])
         self.retry_button.visible = not r["passed"]
+        fresh = anvil.server.call_s("get_challenge", self.id)  # the new attempt joins the list, so it can go to a second reader
+        if fresh.get("ok"):
+            self.attempts_panel.items = [dict(a, pass_mark=d["pass_mark"]) for a in fresh["attempts"]]
+            self.attempts_panel.visible = self.reader_note.visible = True
+            self.no_attempts.visible = False
         if r["passed"]:
             px.confetti()
 

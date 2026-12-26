@@ -33,13 +33,16 @@ PAGES = {
     "check": (None, "Director Readiness Check"),
     "studio": (None, "Red Pen Studio"),
     "loop": ("user", "Interview Day"),
+    "portfolio": (None, "The Portfolio"),
+    "stories": ("user", "Story Bank"),
+    "second": (None, "Second Reader"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
-       ("plan", "Plan", "calendar")]
-NAV_MORE = [("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Readiness check", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
+       ("portfolio", "Portfolio", "layers")]
+NAV_MORE = [("plan", "Plan", "calendar"), ("labs", "Labs", "flask"), ("library", "Library", "book")]
+GUEST_NAV = [("portfolio", "Portfolio", "layers"), ("check", "Readiness check", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
 APP_NAME = "Product Expert"
 _r: dict = {"after": "", "listening": False}
@@ -104,6 +107,15 @@ def _form(name):
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop
+    if name == "portfolio":
+        from .Pages.Portfolio import Portfolio
+        return Portfolio
+    if name == "stories":
+        from .Pages.Stories import Stories
+        return Stories
+    if name == "second":
+        from .Pages.Second import Second
+        return Second
     from .Pages.Admin import Admin
     return Admin
 

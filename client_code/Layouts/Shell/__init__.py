@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 LEGAL_LINE = ("© %d Product Expert. A free, independent training program: its credentials are issued on its own authority and "
@@ -50,6 +50,7 @@ class Shell(ShellTemplate):
             self.menu_email.text = me.get("email") or ""
             self.menu_rank.text = "%s · %d XP" % (me.get("rank"), me.get("xp") or 0) if me.get("rank") else ""
             self.menu_rank.visible = bool(me.get("rank"))
+            self.life_link.visible = lifetime.gate_on() and not lifetime.unlocked(was_free=True)
             self.admin_link.visible = bool(me.get("is_admin"))
         self._show_theme()
 
@@ -87,6 +88,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def life_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

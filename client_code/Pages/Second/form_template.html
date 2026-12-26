@@ -1,0 +1,33 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="sr">
+      <header class="pf-top"><div class="ui-wrap"><h1 anvil:dom-node="title">Second Reader</h1><p class="pf-lead" anvil:dom-node="lead"></p></div></header>
+      <div class="ui-wrap">
+        <div anvil:name="mine_part">
+          <anvil-component type="RepeatingPanel" name="reads_panel" prop:item_template="Product_Expert.Items.ReadRow" prop:role='["pf-list"]'></anvil-component>
+          <div anvil:name="empty_box" class="sr-empty">
+            <h2>Marking your own work only goes so far</h2>
+            <ol><li>Write an answer to any module&rsquo;s challenge and mark it.</li><li>Open that attempt and choose &ldquo;Ask a second reader&rdquo;.</li><li>Send the link to someone whose judgement you trust. They need no account.</li></ol>
+            <a class="ui-btn primary" anvil:dom-node="empty_link" href="#tracks">Choose a challenge</a>
+          </div>
+        </div>
+        <div class="sr-read" anvil:name="read_part">
+          <div class="sr-case">
+            <h2 class="pf-h">The case</h2><p anvil:dom-node="situation"></p><p class="ask" anvil:dom-node="ask"></p>
+            <h2 class="pf-h" anvil:dom-node="ans_head"></h2><p class="sr-answer" anvil:dom-node="answer"></p>
+          </div>
+          <div class="sr-mark ui-stack" anvil:name="mark_part">
+            <h2 class="pf-h">Tick only what the answer really does</h2>
+            <anvil-component type="Product_Expert.Components.Rubric" name="rubric"></anvil-component>
+            <label class="ui-field"><span>What is missing or unclear?</span><anvil-component type="TextArea" name="missing_box"></anvil-component></label>
+            <label class="ui-field"><span>What is strongest? <em>(optional)</em></span><anvil-component type="TextArea" name="strong_box"></anvil-component></label>
+            <label class="ui-field"><span>Your name <em>(optional, only they will see it)</em></span><anvil-component type="TextBox" name="reader_box"></anvil-component></label>
+            <anvil-component type="Button" name="send_button" prop:text="Send my marks" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+            <p class="small muted">No account needed. Your marks go to the person who sent you the link and to nobody else.</p>
+          </div>
+        </div>
+        <div class="ui-empty" anvil:name="note_part"><i class="ic ic-info"></i><h2 anvil:dom-node="note_head"></h2><p anvil:dom-node="note_text"></p><a class="ui-btn primary" anvil:dom-node="note_link" href="#portfolio">Try the Portfolio</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

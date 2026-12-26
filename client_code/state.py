@@ -70,6 +70,22 @@ def set_attr(component, name, value):
         node.setAttribute(name, str(value))
 
 
+def copy(text, done="Copied"):
+    """Copy to the clipboard; says so only once the browser has done it."""
+    def yes(*a):
+        toast(done, "ok")
+
+    def no(*a):
+        toast("Your browser didn't allow copying. Select the text and copy it by hand.", "error")
+    try:
+        clip = window.navigator.get("clipboard")
+        if not clip:
+            return no()
+        clip.writeText(str(text)).then(anvil.js.report_exceptions(yes), anvil.js.report_exceptions(no))
+    except Exception:  # no clipboard on this page (plain http, or an old browser)
+        no()
+
+
 def store_get(key, default=None):
     v = window.UI.store.get(key, None)
     return default if v is None else v

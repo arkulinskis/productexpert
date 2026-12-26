@@ -183,7 +183,7 @@ def clean(kind, doc):
     if kind == "roadmap":
         out = {}
         for col, _label in ROADMAP_COLS:
-            cards = doc.get(col) if isinstance(doc.get(col), (list, tuple)) else []
+            cards: list = list(doc.get(col) or []) if isinstance(doc.get(col), (list, tuple)) else []
             kept = []
             for card in cards[:MAX_CARDS]:
                 card = card if isinstance(card, dict) else {}
