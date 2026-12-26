@@ -111,7 +111,7 @@ class Portfolio(PortfolioTemplate):
             else:
                 router.go("portfolio", "try")
             return
-        if locked and not lifetime.gate("The longer companies", was_free=True):
+        if locked and not lifetime.gate("This longer company", was_free=True):
             return
         r = state.call("start_portfolio", scn)
         if r:
@@ -255,7 +255,7 @@ class Portfolio(PortfolioTemplate):
             sub += " The people you would have missed least were on: %s." % idle["name"]
         px.set_text(n["e_starve_sub"], sub)
         self.starve_panel.items = s
-        facts = ["%s changed teams. Getting started cost %s person-quarters." % (state.plural(d["moved"], "person", "people"), P.num(d["lost_moving"]))]
+        facts = ["%s changed teams. Getting started cost %s person-quarters." % (state.plural(d["moved"], "person", "people"), P.num(d["lost_moving"])) if d["moved"] else "Nobody changed teams: the plan you inherited stayed as it was."]
         for x in d["after_no"]:
             facts.append("%s got %s person-quarters after its test had said no." % (x["name"], P.num(x["work"])))
         facts.append("Debt went from %s to %s." % (P.num(d["debt0"]), P.num(d["debt"])))

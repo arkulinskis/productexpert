@@ -40,7 +40,7 @@ class Second(SecondTemplate):
 
     def _switch(self, code, active, **event_args):
         others = [x for x in self.reads_panel.items if x["active"] and x["code"] != code]
-        if active and others and not lifetime.gate("More open links", was_free=True):
+        if active and others and not lifetime.gate("A second open link", was_free=True):
             return
         if state.call("set_second_read", code, active):
             self._load()
