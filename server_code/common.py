@@ -71,10 +71,27 @@ def require_admin():
     return u
 
 
+NO_NAME = "Product Expert member"
+
+
+def typed_name(user):
+    """The name the person typed, or "". Never made from their email address."""
+    return ((user["display_name"] or "").strip()) if user is not None else ""
+
+
 def name_of(user):
-    if user is None:
-        return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    """The name others may see: the typed one, else a neutral word."""
+    return typed_name(user) or NO_NAME
+
+
+def holder_name(user, holder):
+    """The name on an issued certificate, as it was when issued. One exception: before 2026-12-26 a missing name was made
+    from the email address. Those show the name typed since, or the neutral word. ("Ana" from ana@... stays when the
+    person has typed a name: it can't be told from a name they typed themselves.)"""
+    local = ((user["email"] or "") if user is not None else "").split("@")[0]
+    if holder and local and holder == local.capitalize() and (not typed_name(user) or any(not ch.isalpha() for ch in local)):
+        return name_of(user)
+    return holder or name_of(user)
 
 
 def live_user(user):

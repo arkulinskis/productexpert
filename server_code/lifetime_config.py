@@ -10,14 +10,16 @@ Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; ed
 """
 APP_NAME = "Product Expert"
 FREE = [
-    "All 8 programs",
-    "Labs",
-    "Cases",
+    "All ten programs, exams and certificates",
+    "Every lab, case file, the Readiness Check, Red Pen Studio and Interview Day",
+    "The Portfolio: the invoicing company, as often as you like",
+    "Four stories in your Story Bank and one open Second Reader link",
 ]
 PAID = [
-    "The final exam",
-    "The certificate",
+    "Two longer Portfolio companies: a cut of eight people, and twelve new hires to place",
+    "A Story Bank as big as you need",
+    "Up to twenty Second Reader links open at once",
 ]
-PRICE = 34
+PRICE = 39
 CAPS = {}
 FREE_CAPS = {}

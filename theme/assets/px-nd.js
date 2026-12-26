@@ -2,7 +2,7 @@
    PX.landscape(el, onPick) -> { set(data), dispose() }
    data = { bets: [{id, kind: 'keep'|'core'|'bet'|'plat'|'deal', short, people, fresh, test: 0..1, build: 0..1, size: 0..1,
                     known: true|false|null, shipped, low}], bench, debt, rate: 0..1, sel, names }
-   Every number comes from client_code/portfolio.py: a pawn is one person (half-tone = moved this quarter), floors are work
+   Every number comes from client_code/pfmodel.py: a pawn is one person (half-tone = moved this quarter), floors are work
    done, the outline is work left, the flag is the test's answer, and raised, darkened tiles are upkeep debt.
    el holds the still version (.nd-still) and gets one label button per plot (.pf-tag). */
 (function () {

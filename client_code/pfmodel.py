@@ -40,15 +40,15 @@ def _bet(bid, name, short, line, test, build, pay, chance, by):
     return {"id": bid, "kind": "bet", "name": name, "short": short, "line": line, "test": test, "build": build, "pay": pay, "chance": chance, "by": by}
 
 
-KEEP = {"id": "keep", "kind": "keep", "name": "Keep it running", "short": "Keep running", "line": "Support, security, reliability, old code."}
-CORE = {"id": "core", "kind": "core", "name": "Today's product", "short": "Today's product", "line": "Better for the customers who already pay."}
+KEEP: dict = {"id": "keep", "kind": "keep", "name": "Keep it running", "short": "Keep running", "line": "Support, security, reliability, old code."}
+CORE: dict = {"id": "core", "kind": "core", "name": "Today's product", "short": "Today's product", "line": "Better for the customers who already pay."}
 
 
 def _plat(build):
     return {"id": "plat", "kind": "plat", "name": "Shared platform", "short": "Platform", "line": "Parts that every new bet can reuse.", "build": build}
 
 
-SCENARIOS = [
+SCENARIOS: list = [
     {"id": "invoice", "title": "The invoicing company", "paid": False, "quarters": 6, "people": 32, "base": 4200, "need": 8, "debt": 3,
      "blurb": "32 people, six quarters, and a plan that gives everyone a little. One request from the CEO.",
      "brief": ["You have just been made Director of Product at a company that sells invoicing software to small firms. It earns $4.2 million a quarter, and that slips a little every quarter.",
@@ -89,7 +89,7 @@ SCENARIOS = [
                 8: {"kind": "deal", "need": 9, "cash": 800, "upkeep": 3, "from": "The head of sales",
                     "text": "Remember the retailer? Their rival wants the same, with changes. Nine people this time."}}},
 ]
-SCN = {s["id"]: s for s in SCENARIOS}
+SCN: dict = {s["id"]: s for s in SCENARIOS}
 
 
 def plots(scn):
@@ -114,7 +114,7 @@ def headcount(scn, q):
 def clean_alloc(scn, q, alloc):
     """(alloc with whole numbers for every open piece of work, problem or None)."""
     ids = [p["id"] for p in plots(scn)] + (["deal"] if deal_of(scn, q) else [])
-    out = {}
+    out: dict = {}
     for i in ids:
         try:
             v = int((alloc or {}).get(i) or 0)
@@ -151,9 +151,10 @@ def replay(run, extra=None):
     extra = extra or {}
     base, debt, need = float(scn["base"]), float(scn["debt"]), scn["need"]
     before = dict(scn["start"])
-    bets = {p["id"]: {"tested": 0.0, "built": 0.0, "known": None, "known_q": None, "shipped": None, "earn": 0.0, "after_no": 0.0}
+    bets: dict = {p["id"]: {"tested": 0.0, "built": 0.0, "known": None, "known_q": None, "shipped": None, "earn": 0.0, "after_no": 0.0}
             for p in scn["bets"]}
-    total, quarters = 0.0, []
+    total = 0.0
+    quarters: list = []
     for i, entry in enumerate(run["log"]):
         q, alloc = i + 1, entry["alloc"]
         deal = deal_of(scn, q)
@@ -161,7 +162,7 @@ def replay(run, extra=None):
         platform = bets["plat"]["shipped"] is not None
         cash, notes = 0.0, []
         moved = sum(max(0, alloc.get(k, 0) - before.get(k, 0)) for k in alloc)
-        eff = {}
+        eff: dict = {}
         for k in alloc:
             e = effort(alloc[k], before.get(k, 0), k not in ("keep", "core", "deal"))
             eff[k] = max(0.0, e + extra.get(k, 0))
@@ -240,7 +241,7 @@ def view(run):
     shown_q = min(q, scn["quarters"])
     out = []
     for p in plots(scn):
-        x = {"id": p["id"], "kind": p["kind"], "name": p["name"], "short": p["short"], "line": p["line"], "people": r["before"].get(p["id"], 0)}
+        x: dict = {"id": p["id"], "kind": p["kind"], "name": p["name"], "short": p["short"], "line": p["line"], "people": r["before"].get(p["id"], 0)}
         if p["id"] in r["bets"]:
             b = r["bets"][p["id"]]
             x.update({"test": p.get("test", 0), "build": p["build"], "pay": p.get("pay", 0), "chance": p.get("chance", 1), "by": p.get("by"),
@@ -258,7 +259,7 @@ def view(run):
 
 def forecast(v, alloc):
     """What this quarter's plan would do, from what the learner knows: {id: {eff, text, low}}. v = view(run)."""
-    out = {}
+    out: dict = {}
     for x in v["bets"]:
         n = int(alloc.get(x["id"]) or 0)
         e = effort(n, x["people"], x["kind"] in ("bet", "plat"))
@@ -303,7 +304,7 @@ def rule_plan(run_log_view):
     best chances, build what passed, stop what failed, the rest to today's product. Says no to every request."""
     v = run_log_view
     left = v["people"]
-    a = {x["id"]: 0 for x in v["bets"]}
+    a: dict = {x["id"]: 0 for x in v["bets"]}
     want = int(v["need"] + (3 if v["debt"] > 4 else 1 if v["debt"] > 0 else 0) + 0.99)
     a["keep"] = min(left, want)
     left -= a["keep"]
@@ -330,7 +331,7 @@ def rule_plan(run_log_view):
 def even_plan(v):
     ids = [x["id"] for x in v["bets"] if x["kind"] != "deal" and not x.get("shipped")]
     n, over = v["people"] // len(ids), v["people"] % len(ids)
-    a = {x["id"]: 0 for x in v["bets"]}
+    a: dict = {x["id"]: 0 for x in v["bets"]}
     for i, k in enumerate(ids):
         a[k] = n + (1 if i < over else 0)
     return a
@@ -338,7 +339,7 @@ def even_plan(v):
 
 def held_plan(v):
     """The plan you inherited, never changed (a cut comes off every team in turn; newcomers go to today's product)."""
-    a = {x["id"]: x["people"] for x in v["bets"]}
+    a: dict = {x["id"]: x["people"] for x in v["bets"]}
     diff = v["people"] - sum(a.values())
     ids = [x["id"] for x in v["bets"] if x["kind"] != "deal"]
     i = 0
@@ -352,12 +353,12 @@ def held_plan(v):
     return a
 
 
-PLANS = {"held": held_plan, "even": even_plan, "rule": rule_plan}
+PLANS: dict = {"held": held_plan, "even": even_plan, "rule": rule_plan}
 
 
 def auto_run(scn_id, truth, plan, quarters=None):
     """A whole run played by one of PLANS in the same world."""
-    run = {"scn": scn_id, "truth": truth, "log": []}
+    run: dict = {"scn": scn_id, "truth": truth, "log": []}
     for _ in range(quarters or SCN[scn_id]["quarters"]):
         v = view(run)
         run["log"].append({"alloc": PLANS[plan](v), "why": ""})
@@ -368,10 +369,10 @@ def debrief(run):
     """After the last quarter: the result, the same world played by three simple plans, what four more (or four fewer)
     people on each piece of work would have changed, and where work was lost. All of it computed by replay()."""
     scn, r = SCN[run["scn"]], replay(run)
-    compare = [{"id": "you", "name": "You", "value": r["value"]}]
+    compare: list = [{"id": "you", "name": "You", "value": r["value"]}]
     for k, name in [("held", "The plan you inherited, never changed"), ("even", "Everyone spread evenly"), ("rule", "Upkeep first, test two, build what passed")]:
         compare.append({"id": k, "name": name, "value": replay(auto_run(run["scn"], run["truth"], k))["value"]})
-    starved = []
+    starved: list = []
     for p in plots(scn):
         more = replay(run, {p["id"]: 4})["value"] - r["value"]
         less = r["value"] - replay(run, {p["id"]: -4})["value"]

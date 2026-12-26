@@ -99,8 +99,10 @@ def item_public(item_id):
 
 
 def challenge_public(ch):
+    """The situation and the question. Never the model answer or the criteria: reveal_challenge / reveal_exam send those
+    after the learner has written."""
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "director", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of")}
 
 

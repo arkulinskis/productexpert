@@ -85,8 +85,21 @@ def get_exam(track_id):
         ex = app_tables.exams.add_row(user=me, track=track_id, started=C.now(), finished=None, card_score=0, scenario_score=0,
                                       passed=False, detail={"items": pick}, is_demo=False)
     pick = (ex["detail"] or {}).get("items") or []
-    return C.ok(state="ready", exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
+    return C.ok(state="ready", name=C.typed_name(me), exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
                 capstone=K.challenge_public(t["capstone"]), **out)
+
+
+@anvil.server.callable(require_user=True)
+def reveal_exam(exam_id, answer):
+    """The capstone's model answer and criteria, only once there is a written answer to compare."""
+    me = C.require_user()
+    ex = C.row_by_id(app_tables.exams, exam_id)
+    if ex is None or ex["user"] != me or ex["finished"]:
+        return C.fail("That examination isn't open.")
+    if len(C.text(answer, 8000, multiline=True)) < 80:
+        return C.fail("Write at least a short paragraph (80 characters).")
+    ch = K.TRACK_BY_ID[ex["track"]]["capstone"]
+    return C.ok(model=ch["model"], rubric=list(ch["rubric"]))
 
 
 @anvil.server.callable(require_user=True)
@@ -99,6 +112,8 @@ def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
         return C.fail("This examination was already submitted.")
     if not honour:
         return C.fail("Please confirm the honour code before submitting.")
+    if not C.typed_name(me):
+        return C.fail("Your certificate needs a name. Type your full name on the examination's first page or in your profile, then submit again.")
     track_id = ex["track"]
     t = K.TRACK_BY_ID[track_id]
     pick = (ex["detail"] or {}).get("items") or []

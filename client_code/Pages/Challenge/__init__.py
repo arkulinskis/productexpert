@@ -34,7 +34,7 @@ class Challenge(ChallengeTemplate):
         px.set_text(n["situation"], c["situation"])
         px.set_text(n["ask"], c["ask"])
         px.set_text(n["how"], "After you submit, you'll see the examiners' model answer and %d criteria. Tick each one your "
-                    "answer genuinely covered. Be strict: the drill is for you." % len(c["rubric"]))
+                    "answer genuinely covered. Be strict: the drill is for you." % c["criteria"])
         self.attempts_panel.items = [dict(a, pass_mark=r["pass_mark"]) for a in r["attempts"]]
         self.no_attempts.visible = not r["attempts"]
         self.attempts_panel.visible = bool(r["attempts"])
@@ -48,10 +48,12 @@ class Challenge(ChallengeTemplate):
         if len(self.answer) < 40:
             state.toast("Write a few sentences first (at least 40 characters).", "error")
             return
-        c = self.d["challenge"]
+        r = state.call("reveal_challenge", self.id, self.answer)  # the model answer isn't in the page before this
+        if not r:
+            return
         px.set_text(self.dom_nodes["mine"], self.answer)
-        px.set_text(self.dom_nodes["model"], c["model"])
-        self.rubric.items = c["rubric"]
+        px.set_text(self.dom_nodes["model"], r["model"])
+        self.rubric.items = r["rubric"]
         self.write_part.visible, self.model_part.visible = False, True
         self.score_actions.visible, self.result_box.visible = True, False
         self.record_button.enabled = True

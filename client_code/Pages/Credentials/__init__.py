@@ -30,6 +30,10 @@ class Credentials(CredentialsTemplate):
     @handle("honour_box", "change")
     def honour_box_change(self, **event_args):
         on = self.honour_box.checked
+        if not state.me().get("name"):
+            state.toast("Add your name in your profile first: the Honour Roll shows it.", "error")
+            self.honour_box.checked = not on
+            return
         r = state.call("update_profile", state.me()["name"], None, on)
         if r:
             state.set_me(r["me"])

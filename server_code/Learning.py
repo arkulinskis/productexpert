@@ -115,7 +115,8 @@ def get_dashboard(client_day=None):
             "credentials": [{"track": k, "title": K.track_title(k), "credential": K.credential_name(k), "code": v["code"], "issued": v["issued"]}
                             for k, v in sorted(creds.items(), key=lambda kv: kv[1]["issued"] or "")],
             "week": [{"day": d.isoformat(), "active": d in seen_days} for d in week],
-            "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me), "check": _check(me), "loop": _loop(me)}
+            "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me), "check": _check(me), "loop": _loop(me),
+            "portfolio": _portfolio(me), "second": _second(me)}
 
 
 def _check(me):
@@ -126,6 +127,16 @@ def _check(me):
 def _loop(me):
     from . import Loops
     return Loops.latest(me)
+
+
+def _portfolio(me):
+    from . import Portfolio
+    return Portfolio.latest(me)
+
+
+def _second(me):
+    from . import SecondReader
+    return SecondReader.new_marks(me)
 
 
 def _plan(me):
@@ -140,7 +151,7 @@ def _honour(limit):
         if r["revoked"] or u is None or not u["honour_roll"] or u.get_id() in seen:
             continue
         seen.add(u.get_id())  # one line per person: their latest credential
-        out.append({"name": r["holder"], "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
+        out.append({"name": C.holder_name(u, r["holder"]), "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
                     "track": r["track"], "code": r["code"], "issued": C.iso(r["issued"]), "demo": bool(r["is_demo"])})
         if len(out) >= limit:
             break
@@ -255,6 +266,18 @@ def get_challenge(challenge_id):
                                                           "track": K.TRACK_BY_ID[m["track"]]["title"], "track_id": m["track"]},
                 attempts=[_attempt(r) for r in rows[:10]], best=max([int(r["score"] or 0) for r in rows] or [0]),
                 pass_mark=K.PASS_CHALLENGE)
+
+
+@anvil.server.callable(require_user=True)
+def reveal_challenge(challenge_id, answer):
+    """The model answer and the criteria, only once there is a written answer to compare (nothing is stored yet)."""
+    C.require_user()
+    ch = K.CHALLENGES.get(challenge_id)
+    if ch is None or not ch.get("module"):
+        return C.fail("That challenge doesn't exist.")
+    if len(C.text(answer, 6000, multiline=True)) < 40:
+        return C.fail("Write a few sentences first (at least 40 characters).")
+    return C.ok(model=ch["model"], rubric=list(ch["rubric"]))
 
 
 def score_points(points, n):

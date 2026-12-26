@@ -19,6 +19,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
+for _name in ("pfmodel.py", "storykit.py"):
+    shutil.copy(PROJECT / "client_code" / _name, _tmp / "app" / _name)
 shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
@@ -81,7 +83,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name never comes from the email"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -213,7 +215,7 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "core-toolkit", today))["first"] is True
 assert ok(call("mark_read", "core-toolkit", today))["first"] is False
 ch = ok(call("get_challenge", "ch-core-toolkit"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
+assert ch["challenge"]["criteria"] and ch["best"] == 0 and ch["module"]["id"] == "core-toolkit"
 bad(call("get_challenge", "cap-core"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-core-toolkit", "too short", [True]))
 low = ok(call("submit_challenge", "ch-core-toolkit", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
@@ -246,7 +248,7 @@ for mid in K.TRACK_BY_ID["core"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "core"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["criteria"] and "model" not in ex["capstone"]
 assert ok(call("get_exam", "core"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -393,11 +395,145 @@ oldr = ok(call("get_check_result", "OLDCODE8"))["result"]
 assert oldr["of"] == 16 and len(oldr["tracks"]) == 8 and oldr["band"]["title"].startswith("Ready")
 old.delete()
 
+# ---------------------------------------------------------------------------------- model answers only after writing; names never from an email
+as_user(ana)
+c = ok(call("get_challenge", "ch-core-toolkit"))["challenge"]
+assert "model" not in c and "rubric" not in c and c["criteria"] >= 4, "no model answer before the learner has written"
+bad(call("reveal_challenge", "ch-core-toolkit", "too short"))
+assert ok(call("reveal_challenge", "ch-core-toolkit", "x" * 60))["model"]
+nameless = person("jane.doe@example.com")
+as_user(nameless)
+assert call("get_me")["name"] == "" and M["common"].name_of(nameless) == "Product Expert member"
+old_cert = T.credentials.add_row(user=nameless, track="core", code="PXP-FND-2026-TESTAA", holder="Jane.doe", issued=now, score=90, revoked=False, is_demo=False)
+assert call("get_credential", "PXP-FND-2026-TESTAA")["holder"] == "Product Expert member", "an old name made from an email isn't shown"
+ok(call("update_profile", "Jane Doe"))
+assert call("get_credential", "PXP-FND-2026-TESTAA")["holder"] == "Jane Doe" and old_cert["holder"] == "Jane.doe"
+old_cert.delete()
+
+# ---------------------------------------------------------------------------------- the Portfolio: the rules against a quarter worked out by hand
+P, PF = M["Portfolio"].P, M["Portfolio"]
+near = lambda a, b: abs(a - b) < 0.01
+inv = P.SCN["invoice"]
+yes = {"selfserve": True, "assist": False, "market": False}
+r1 = P.replay({"scn": "invoice", "truth": yes, "log": [{"alloc": dict(inv["start"]), "why": ""}]})
+# Debt starts at 3, so work runs at 94%. Upkeep needs 8 and has 5: debt 6. Today's product: 7 people x 0.94 = 6.58 x $14k = $92.12k won;
+# lost: 4200 x (1% + 6 x 0.2%) = $92.4k. New base 4199.72. Each bet: 5 people x 0.94 = 4.7 person-quarters.
+q1 = r1["quarters"][0]
+assert q1["revenue"] == 4200 and near(q1["debt"], 6) and near(q1["gain"], 92.12) and near(q1["lost"], 92.4) and near(q1["base"], 4199.72)
+assert near(r1["bets"]["selfserve"]["tested"], 4.7) and near(r1["bets"]["plat"]["built"], 4.7) and r1["bets"]["selfserve"]["known"] is None
+# Quarter 2 by hand: 12 on self-serve (5 stayed, 7 new = 8.5) at 88% = 7.48. 2.3 finish the test, 5.18 go into building.
+r2 = P.replay({"scn": "invoice", "truth": yes, "log": [{"alloc": dict(inv["start"])}, {"alloc": {"keep": 8, "core": 7, "selfserve": 12, "assist": 0, "market": 0, "plat": 5}}]})
+assert r2["bets"]["selfserve"]["known"] is True and near(r2["bets"]["selfserve"]["built"], 5.18) and near(r2["quarters"][1]["lost_moving"], 5)
+assert near(P.effort(3, 3, True), 1.5) and near(P.effort(3, 3, False), 3) and near(P.effort(6, 4, True), 5)
+assert near(P.pay_of(inv["bets"][0], True, 6), 620 * 0.8) and near(P.pay_of(inv["bets"][0], False, 3), 62)
+assert P.headcount(P.SCN["clinic"], 3) == 44 and P.headcount(P.SCN["clinic"], 4) == 36
+for s in P.SCENARIOS:
+    assert sum(s["start"].values()) == s["people"], s["id"]
+    truth = {b["id"]: True for b in s["bets"] if b["kind"] == "bet"}
+    for plan in P.PLANS:
+        full = P.auto_run(s["id"], truth, plan)
+        for i, e in enumerate(full["log"]):
+            assert P.clean_alloc(s, i + 1, e["alloc"])[1] is None, (s["id"], plan, i)
+    d = P.debrief(P.auto_run(s["id"], truth, "rule"))
+    assert near(d["compare"][0]["value"], d["compare"][3]["value"]) and d["score"] == 50
+    json.dumps(d)
+
+as_user(None)
+pub = call("get_portfolio")
+assert len(pub["scenarios"]) == 3 and not pub["runs"]
+as_user(ana)
+rid = ok(call("start_portfolio", "invoice"))["id"]
+got = ok(call("get_portfolio_run", rid))
+assert "truth" not in json.dumps(got) and got["view"]["q"] == 1 and not got["done"]
+note = "I starve the marketplace, because its chance is the lowest."
+bad(call("play_quarter", rid, 1, inv["start"], "short"), "the note comes first")
+bad(call("play_quarter", rid, 1, dict(inv["start"], core=40), note), "too many people")
+bad(call("play_quarter", rid, 1, dict(inv["start"], core=-1), note))
+bad(call("play_quarter", rid, 2, inv["start"], note), "not that quarter yet")
+ok(call("play_quarter", rid, 1, inv["start"], note))
+bad(call("play_quarter", rid, 1, inv["start"], note), "another tab already played it")
+bad(call("rate_portfolio", rid, [True]), "not over yet")
+as_user(bob)
+for fn, a in (("get_portfolio_run", (rid,)), ("play_quarter", (rid, 2, inv["start"], note)), ("rate_portfolio", (rid, [])), ("delete_portfolio_run", (rid,))):
+    bad(call(fn, *a), "someone else's run")
+as_user(ana)
+for q in range(2, 7):
+    last = ok(call("play_quarter", rid, q, dict(inv["start"], **({"deal": 0} if q == 3 else {})), note))
+assert last["done"] and last["debrief"]["compare"][0]["name"] == "You" and last["debrief"]["starved"][0]["more"] >= last["debrief"]["starved"][-1]["more"]
+assert near(last["debrief"]["compare"][0]["value"], last["debrief"]["compare"][1]["value"]), "never moving anyone = the inherited plan"
+assert ok(call("rate_portfolio", rid, [True, False, True, False], today))["xp_gained"] == 25
+assert ok(call("rate_portfolio", rid, [True] * 4, today))["xp_gained"] == 0
+assert ok(call("keep_portfolio", {"scn": "invoice", "truth": yes, "log": [{"alloc": inv["start"], "why": note}]}))["id"]
+bad(call("keep_portfolio", {"scn": "freight", "truth": {}, "log": []}), "a paid company can't come in that way")
+bad(call("keep_portfolio", {"scn": "invoice", "truth": {}, "log": [{"alloc": {"core": 99}}]}))
+assert call("get_dashboard")["portfolio"]["view"]["scn"] == "invoice" and len(call("get_portfolio")["runs"]) == 2
+ok(call("delete_portfolio_run", rid))
+
+# ---------------------------------------------------------------------------------- the Story Bank
+as_user(ana)
+SB = M["Stories"]
+bad(call("save_story", None, {"title": ""}))
+st = ok(call("save_story", None, {"title": "The migration we stopped", "themes": ["stop", "nonsense"], "action": "I stopped it. We told the team.", "result": "From 9 to 2"}))["story"]
+assert st["themes"] == ["stop"] and ok(call("practise_story", st["id"], [True, True, False, False], today))["score"] == 50
+as_user(bob)
+bad(call("save_story", st["id"], {"title": "Mine now"})); bad(call("delete_story", st["id"])); bad(call("practise_story", st["id"], []))
+assert not call("get_stories")["items"]
+kit = {c["text"]: c["ok"] for c in SB.S.checks({"action": "We did it and we were glad, I think.", "result": "It went well."})}
+assert not any(v for t, v in kit.items() if "Even" in t or "hiring you" in t) and "Nothing" not in SB.S.markdown([st])
+
+# ---------------------------------------------------------------------------------- Second Reader
+as_user(ana)
+secret = "ONLY-IN-MY-OTHER-ANSWER"
+ok(call("submit_challenge", "ch-core-toolkit", "I would stop two of the five projects and say so to the board this week.", [True, False], today))
+ok(call("submit_challenge", "ch-core-toolkit", secret + " " * 3 + "and some more words to make it long enough.", [True], today))
+att = [a for a in ok(call("get_challenge", "ch-core-toolkit"))["attempts"] if "stop two" in a["answer"]][0]
+as_user(bob)
+bad(call("start_second_read", att["id"], False), "someone else's answer")
+as_user(ana)
+link = ok(call("start_second_read", att["id"], False))["item"]
+as_user(None)
+seen = ok(call("get_second_read", link["code"]))
+blob = json.dumps(seen)
+assert "stop two" in seen["answer"] and seen["name"] == "" and "ana@" not in blob and secret not in blob and "model" not in seen and "own" not in seen
+bad(call("mark_second_read", link["code"], [True], "", "x"), "the missing part is needed")
+ok(call("mark_second_read", link["code"], [True, True], "Clear choice", "No word about the customers of the two projects.", "Sam"))
+as_user(ana)
+bad(call("mark_second_read", link["code"], [True], "", "a long enough remark"), "not your own answer")
+item = call("my_second_reads")["items"][0]
+assert item["marks"][0]["reader"] == "Sam" and item["marks"][0]["points"][:2] == [True, True] and item["own"][:2] == [True, False]
+assert call("get_dashboard")["second"] == 1
+ok(call("set_second_read", link["code"], False))
+as_user(None)
+bad(call("get_second_read", link["code"]), "switched off"); bad(call("mark_second_read", link["code"], [True], "", "a long enough remark"))
+as_user(bob)
+bad(call("set_second_read", link["code"], True)); bad(call("delete_second_read", link["code"]))
+as_user(ana)
+ok(call("delete_second_read", link["code"]))
+assert not len(T.reader_marks.search()) and not call("my_second_reads")["items"]
+
+# ---------------------------------------------------------------------------------- the sale: what stays free, what early accounts keep
+LT = M["Lifetime"]
+_gate, _early = LT.gate_on, LT.early
+LT.gate_on, LT.early = (lambda s=None: True), (lambda u: False)
+late = person("late@example.com", "Late Comer")
+as_user(late)
+if not LT.unlocked(late, was_free=True):
+    ok(call("start_portfolio", "invoice")); bad(call("start_portfolio", "clinic"), "paid company")
+    for n in range(4):
+        ok(call("save_story", None, {"title": "Story %d" % n}))
+    bad(call("save_story", None, {"title": "Story 5"}))
+    LT.early = lambda u: True
+    ok(call("start_portfolio", "clinic"), "accounts from before the sale keep everything")
+else:
+    raise AssertionError("the gate test did not lock anything")
+LT.gate_on, LT.early = _gate, _early
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
-          "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs", "lifetime_status", "lifetime_confirm",}
+          "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs", "lifetime_status", "lifetime_confirm",
+          "get_portfolio", "get_second_read", "mark_second_read"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

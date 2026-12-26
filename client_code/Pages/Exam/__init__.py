@@ -53,6 +53,9 @@ class Exam(ExamTemplate):
         px.set_text(n["r3n"], "%d\u2032" % d["retake_minutes"])
         px.set_text(n["r3"], "If you don't pass, you can sit it again after %d minutes." % d["retake_minutes"])
         n["not_now"].setAttribute("href", "#tracks/" + d["track"]["id"])
+        self.name_part.visible = not d.get("name")
+        state.set_control_attr(self.name_box, "autocomplete", "name")
+        state.set_control_attr(self.name_box, "maxlength", "60")
         self._show("intro_part", *(["hist_part"] if d["history"] else []))
 
     def _honour(self, event):
@@ -60,6 +63,12 @@ class Exam(ExamTemplate):
 
     @handle("begin_button", "click")
     def begin_button_click(self, **event_args):
+        if not self.d.get("name"):  # the certificate carries a typed name, never one made from an email address
+            r = state.call("update_profile", (self.name_box.text or "").strip())
+            if not r:
+                return
+            state.set_me(r["me"])
+            self.d["name"] = r["me"]["name"]
         self._head("Part I of II: recall")
         self._show("part1")
         anvil.js.window.scrollTo(0, 0)
@@ -86,10 +95,13 @@ class Exam(ExamTemplate):
         if len(self.answer) < 80:
             state.toast("Write at least a short paragraph (80 characters).", "error")
             return
-        c, n = self.d["capstone"], self.dom_nodes
+        r = state.call("reveal_exam", self.d["exam_id"], self.answer)
+        if not r:
+            return
+        n = self.dom_nodes
         px.set_text(n["mine"], self.answer)
-        px.set_text(n["model"], c["model"])
-        self.rubric.items = c["rubric"]
+        px.set_text(n["model"], r["model"])
+        self.rubric.items = r["rubric"]
         self.write_part.visible, self.mark_part.visible = False, True
         self.mark_part.scroll_into_view(smooth=True)
 
