@@ -84,7 +84,9 @@ class Exam(ExamTemplate):
         px.set_text(n["cap_sit"], c["situation"])
         px.set_text(n["cap_ask"], c["ask"])
         state.set_control_attr(self.answer_box, "maxlength", "8000")
-        self.answer_box.text = self.answer
+        written = self.d.get("written")  # handed in before a reload: that answer counts and can't change
+        self.answer_box.text = written or self.answer
+        self.answer_box.enabled = not written
         self.write_part.visible, self.mark_part.visible = True, False
         self._show("part2")
         anvil.js.window.scrollTo(0, 0)
@@ -99,6 +101,7 @@ class Exam(ExamTemplate):
         if not r:
             return
         n = self.dom_nodes
+        self.answer = r["answer"]
         px.set_text(n["mine"], self.answer)
         px.set_text(n["model"], r["model"])
         self.rubric.items = r["rubric"]

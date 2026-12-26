@@ -20,12 +20,14 @@ class LoopDebrief(LoopDebriefTemplate):
         n["ask"].textContent = ch.get("ask") or ""
         ans = (r.get("answer") or "").strip()
         n["mine"].textContent = ans or "(No answer handed in.)"
-        n["model"].textContent = ch.get("model") or ""
+        n["model"].textContent = ch.get("model") or "Shown once you have written an answer of your own. Open the challenge below to write one."
         review = r.get("mode") == "review"
-        self.rubric_part.visible = not review and bool(ans)
-        self.review_part.visible = review and len(ans) >= 40
-        if not review and ans:
+        has_model = bool(ch.get("model"))
+        self.rubric_part.visible = not review and has_model
+        self.review_part.visible = review or not has_model
+        if not review and has_model:
             self.rubric.items = ch.get("rubric") or []
+        n["ch_link"].textContent = "See it under the challenge" if has_model else "Open this challenge"
         n["ch_link"].setAttribute("href", "#challenge/" + (ch.get("id") or ""))
 
     def value(self):

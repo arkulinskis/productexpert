@@ -171,3 +171,35 @@ button.pf-tag:hover { border-color: var(--c-brand); }
   .ru-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .co-row { align-items: flex-start; flex-direction: column; gap: 12px; }
 }
+
+/* Home: one next step, the landscape beside it, then lists. No boxes: a rule on top and space do the work. */
+.hm-top .in { padding-top: 26px; padding-bottom: 18px; }
+.hm-top { border-bottom: 0; }
+.hm-rank { border: 0 !important; padding: 0; }
+.hm-first { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; border-top: 2px solid var(--c-ink); padding-top: 24px; }
+.hm-now p { max-width: 46ch; margin: 0 0 12px; line-height: 1.5; }
+.ui .hm-now .hm-next-title { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: 0 0 8px; text-wrap: balance; }
+.hm-now .hm-steps { margin: 0 0 18px; }
+.hm-now .hm-exam { border: 0; border-left: 6px solid var(--c-brand); margin-bottom: 20px; }
+.hm-review { border-top: 1px solid var(--c-rule); margin-top: 28px; padding-top: 18px; grid-template-columns: auto minmax(0, 1fr) auto; }
+.ui .hm-review h3 { font-size: 1.05rem; margin: 0 0 2px; }
+.hm-pf header { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.ui .hm-pf h2 { font-size: 1.3rem; margin: 0; }
+.hm-pf .pf-scene { height: clamp(290px, 32vw, 400px); }
+.hm-pf > p { margin: 8px 0 0; }
+.hm .hm-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; margin-top: 48px; }
+.hm .hm-col { gap: 40px; }
+.hm .px-panel { border: 0; background: none; }
+.hm .px-panel > header { padding: 0 0 8px; }
+.hm .px-panel > .body { padding: 8px 0 0 !important; }
+.hm .plan-steps > div, .hm .anvil-role-plan-steps > div, .hm .anvil-role-hm-tracks > div { gap: 0; }
+.hm .px-step, .hm .hm-track { border: 0; border-bottom: 1px solid var(--c-rule); padding: 12px 0; background: none; }
+.hm :is(.px-step, .hm-track, .hm-pr-row):hover b { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hm .hm-pr { gap: 0; }
+.hm .hm-pr-row { padding: 12px 0; border-bottom: 1px solid var(--c-rule); }
+.hm .hm-pr-row:hover { background: none; }
+.hm .hm-noplan { border-top: 2px solid var(--c-ink); padding-top: 18px; }
+@media (max-width: 900px) {
+  .hm-first, .hm .hm-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hm-review { grid-template-columns: auto minmax(0, 1fr); }
+}

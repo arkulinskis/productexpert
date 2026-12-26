@@ -40,10 +40,7 @@ body:has(.lpc-root) .lpc-root .ui-btn .ic-arrow { margin-left: 6px; }
 .lpc-root .lp-hero { background: #FFFFFF; border-bottom: 0; }
 .lpc-root .lp-hero > .ui-wrap { padding-top: 0; padding-bottom: 0; }
 .lpc-root .lpc-meta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; border-top: 6px solid var(--lpc-red); padding: 14px 0 0; margin-top: 40px;
-  font: 700 .7rem/1.4 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: #111111; }
-.lpc-root .lpc-meta > span:nth-child(1) { grid-column: 1 / span 4; }
-.lpc-root .lpc-meta > span:nth-child(2) { grid-column: 5 / span 5; color: #4B4B4B; }
-.lpc-root .lpc-meta > span:nth-child(3) { grid-column: 10 / -1; text-align: right; }
+  }
 .lpc-root .lp-hero-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; align-items: start; padding-top: 28px; padding-bottom: 0; }
 .lpc-root .lp-pitch { display: contents; }
 .ui .lpc-root .lp-pitch h1 { grid-column: 1 / -1; grid-row: 1; max-width: none; margin: 0 0 40px; font: 900 clamp(2.7rem, 7.6vw, 6.9rem)/.92 var(--font-display); letter-spacing: -.055em; }
@@ -52,8 +49,6 @@ body:has(.lpc-root) .lpc-root .ui-btn .ic-arrow { margin-left: 6px; }
 .lpc-root .lp-cta { grid-column: 1 / span 4; grid-row: 3; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
 .lpc-root .lp-cta .ui-btn { justify-content: space-between; width: 100%; }
 .lpc-root .lp-diagram { grid-column: 6 / -1; grid-row: 2 / span 3; border-top: 1px solid #111111; padding-top: 14px; }
-.lpc-root .lpc-fig { display: flex; justify-content: space-between; gap: 12px; font: 700 .7rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .14em; margin: 0 0 12px; }
-.lpc-root .lpc-fig span:last-child { color: #4B4B4B; }
 .lpc-root .lp-diagram .px-pipe { border: 1px solid #111111 !important; border-radius: 0 !important; box-shadow: none !important; background: #FFFFFF !important; }
 .lpc-root .bb-road .bb-grid { stroke: var(--lpc-soft); }
 .lpc-root .lp-drag { font: 500 .82rem/1.4 var(--font-body); color: #4B4B4B; margin-top: 10px; }
@@ -72,8 +67,6 @@ body:has(.lpc-root) .lpc-root .ui-btn .ic-arrow { margin-left: 6px; }
   border-top: 1px solid #111111; padding-top: 28px; padding-bottom: 96px; }
 .lpc-root .lp-section > .ui-wrap.lpc-sec > * { grid-column: 2; min-width: 0; }
 .lpc-root .lp-section > .ui-wrap.lpc-sec > .lpc-rail { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 10px; align-content: start; }
-.lpc-root .lpc-rail .lpc-n { font: 900 clamp(3rem, 5.4vw, 4.6rem)/.85 var(--font-display); letter-spacing: -.06em; color: var(--lpc-red); }
-.lpc-root .lpc-rail .lpc-l { font: 700 .7rem/1.35 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: #111111; }
 .ui .lpc-root .lp-h, .ui .lpc-root .ytf .ytf-copy h2, .ui .lpc-root #faq h2 { font: 800 clamp(2rem, 4.2vw, 3.5rem)/1 var(--font-display); letter-spacing: -.045em; margin: 0 0 18px; max-width: 17ch; }
 .lpc-root .lp-sub { color: #4B4B4B; font-size: 1.05rem; line-height: 1.55; max-width: 52ch; margin: 0 0 40px; }
 .lpc-root #certificate { background: var(--lpc-surface); }
@@ -89,16 +82,6 @@ body:has(.lpc-root) .lpc-root .ui-btn .ic-arrow { margin-left: 6px; }
 .lpc-root .ytf .ytf-note { color: #4B4B4B; }
 
 /* practice: three ruled columns, no boxes */
-.lpc-root .lp-pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: lpcpr; }
-.lpc-root .lp-pr { counter-increment: lpcpr; background: transparent; border: 0; border-top: 4px solid #111111; border-radius: 0; padding: 16px 0 0; gap: 12px; transform: none !important; box-shadow: none; transition: border-color 120ms linear; }
-.lpc-root .lp-pr::before { content: counter(lpcpr, decimal-leading-zero); font: 900 2.4rem/1 var(--font-display); letter-spacing: -.05em; color: #111111; }
-.lpc-root .lp-pr:hover { border-top-color: var(--lpc-red); background: transparent; }
-.lpc-root .lp-pr:hover::before { color: var(--lpc-red); }
-.lpc-root .lp-pr > .ic { display: none; }
-.lpc-root .lp-pr b { font: 800 1.3rem/1.15 var(--font-display); letter-spacing: -.02em; }
-.lpc-root .lp-pr span { color: #4B4B4B; font-size: .95rem; line-height: 1.5; }
-.lpc-root .lp-pr .go { color: #111111; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; margin-top: 6px; }
-.lpc-root .lp-pr .go .ic { color: var(--lpc-red); }
 
 /* senior PM vs director: a ruled table */
 .lpc-root .lp-vs { border: 0; border-radius: 0; background: transparent; border-top: 2px solid #111111; }
@@ -160,7 +143,6 @@ body:has(.lpc-root) .lpc-root .ui-btn .ic-arrow { margin-left: 6px; }
 /* close: one red field */
 .lpc-root .lp-section.lp-last { background: var(--lpc-red); padding: 0; }
 .lpc-root .lp-last .ui-wrap.lp-band { background: transparent; border-radius: 0; color: #FFFFFF; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding: 32px 24px 88px; max-width: var(--maxw); }
-.lpc-root .lp-band .lpc-band-label { grid-column: 1 / -1; font: 700 .7rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .14em; border-top: 2px solid #FFFFFF; padding-top: 14px; margin-bottom: 48px; }
 .lpc-root .lp-band > div:not(.lpc-band-label) { grid-column: 1 / span 9; }
 .ui .lpc-root .lp-band h2 { color: #FFFFFF; font: 900 clamp(2.4rem, 6.2vw, 5.6rem)/.92 var(--font-display); letter-spacing: -.055em; margin: 0 0 20px; max-width: 13ch; }
 .lpc-root .lp-band p { color: #FFFFFF; font-size: 1.1rem; margin: 0; }
@@ -177,7 +159,6 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
 @media (max-width: 900px) {
   .lpc-root .lpc-meta { grid-template-columns: minmax(0, 1fr); row-gap: 4px; margin-top: 20px; }
-  .lpc-root .lpc-meta > span:nth-child(n) { grid-column: 1; text-align: left; }
   .lpc-root .lp-hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 22px; }
   .ui .lpc-root .lp-pitch h1 { margin-bottom: 28px; }
   .lpc-root .lp-pitch .lead, .lpc-root .lp-cta, .lpc-root .lp-diagram { grid-column: 1; grid-row: auto; }
@@ -187,43 +168,111 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
   .lpc-root .lp-section > .ui-wrap.lpc-sec { grid-template-columns: minmax(0, 1fr); padding-bottom: 64px; }
   .lpc-root .lp-section > .ui-wrap.lpc-sec > * { grid-column: 1; }
   .lpc-root .lp-section > .ui-wrap.lpc-sec > .lpc-rail { grid-row: auto; position: static; display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
-  .lpc-root .lpc-rail .lpc-n { font-size: 2.6rem; }
   .lpc-root .lpc-split, .lpc-root .ytf .ytf-in { grid-template-columns: minmax(0, 1fr); }
-  .lpc-root .lp-pr-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .lpc-root .lp-vs-row { grid-template-columns: minmax(0, 1fr); }
   .lpc-root .lp-vs-row > span + span { padding-left: 0; padding-top: 0; }
   .lpc-root .lp-last .ui-wrap.lp-band { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 64px; row-gap: 24px; }
   .lpc-root .lp-band > div:not(.lpc-band-label), .lpc-root .lp-band .ui-btn.primary { grid-column: 1; }
-  .lpc-root .lp-band .lpc-band-label { margin-bottom: 20px; }
 }
 @media (max-width: 560px) {
   .lpc-root .lp-facts dd { font-size: 2.4rem; }
   .ui .lpc-root .lp-pitch h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+}
+/* New Dawn 2026-12-26: headings stand beside their section, lists instead of card grids, the portfolio in the hero */
+.lpc-root .lpc-meta { padding: 0; margin-top: 28px; }
+.ui .lpc-root .lp-pitch h1 { font-size: clamp(2.5rem, 6.1vw, 4.7rem); margin-bottom: 26px; line-height: .96; }
+.lpc-root .lp-hero-in { padding-top: 20px; grid-template-rows: auto auto 1fr; }
+.lpc-root .lp-cta p { margin: 0; }
+.lpc-root .lp-steer { grid-column: 5 / -1; grid-row: 2 / span 2; min-width: 0; border-top: 1px solid #111111; }
+.lpc-root .lp-steer .pf-scene { height: clamp(300px, 34vw, 430px); }
+.lpc-root .lp-steer > p { margin: 10px 0 0; }
+.st-bar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
+.st-plans { display: flex; flex-wrap: wrap; }
+.st-plans > * + * { margin-left: -1px; }
+.lpc-root .st-bar .anvil-role-btn > button { text-transform: none; letter-spacing: 0; font-size: .88rem; min-height: 44px; }
+.st-plans button[aria-pressed="true"] { background: #111111 !important; color: #FFFFFF !important; }
+.st-out { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+.st-out .pf-nums { grid-template-columns: repeat(3, auto); gap: 6px 26px; }
+.st-out > p { margin: 0; border-top: 2px solid #111111; padding-top: 10px; min-height: 4.6em; line-height: 1.45; }
+.lpc-root .lp-facts { margin-top: 48px; padding-bottom: 56px; }
+.lpc-root .lp-facts dt { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 500; }
+.lpc-root .lp-facts dd { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin-top: 4px; }
+.lpc-root .lp-section > .ui-wrap.lpc-sec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; padding-bottom: 88px; }
+.ui .lpc-root .lpc-rail .lp-h { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 0; }
+.lpc-root .lpc-rail .lp-sub { margin: 6px 0 0; font-size: 1rem; }
+.lp-do { border-top: 2px solid #111111; }
+.lp-do a { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 24px; padding: 18px 0; color: #111111; text-decoration: none; }
+.lp-do a + a { border-top: 1px solid #D1D5DB; }
+.lp-do b { font: 800 1.25rem/1.2 var(--font-display); letter-spacing: -.02em; }
+.lp-do span { color: #4B4B4B; line-height: 1.5; }
+.lp-do a:hover b { text-decoration: underline; text-decoration-color: var(--lpc-red); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.lpc-root .lp-vs { margin-top: 44px; }
+.lpc-root .lp-vs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 130px; }
+.lpc-root .lp-vs-row > span:last-child, .lpc-root .px-case .top, .lpc-root .lp-verify > span { text-transform: none; letter-spacing: 0; font-size: .88rem; }
+.lpc-root .lp-vs-row.head > span { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.lpc-root .anvil-role-lp-programs > div, .lpc-root .anvil-role-lb-grid > div { display: block; border-top: 2px solid #111111; }
+.lpc-root .anvil-role-lp-programs > div > * + *, .lpc-root .anvil-role-lb-grid > div > * + * { border-top: 1px solid #D1D5DB; }
+.lpc-root :is(.px-pcard, .lb-card) { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; border: 0; padding: 16px 0; height: auto; align-items: center; overflow: visible; }
+.lpc-root :is(.px-pcard .img, .lb-card .fig) { padding: 6px; }
+.lpc-root .px-pcard .code, .lpc-root .px-pcard .role, .lpc-root .lb-card .txt > .small { display: none; }
+.lpc-root :is(.px-pcard .txt, .lb-card .txt) { padding: 0; gap: 4px; }
+.lpc-root :is(.px-pcard, .lb-card) h3 { margin: 0; font-size: 1.2rem; }
+.lpc-root .px-pcard .foot { padding-top: 0; }
+.lpc-root :is(.px-pcard, .lb-card):hover h3 { text-decoration: underline; text-decoration-color: var(--lpc-red); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+@media (max-width: 900px) {
+  .lpc-root .lp-steer { grid-column: 1; grid-row: auto; margin-top: 28px; }
+  .lpc-root .lp-hero-in { grid-template-rows: none; }
+  .lpc-root .lp-section > .ui-wrap.lpc-sec { grid-template-columns: minmax(0, 1fr); padding-bottom: 60px; }
+  .lpc-root .lp-section > .ui-wrap.lpc-sec > .lpc-rail { display: block; }
+  .lpc-root .lp-vs-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .st-out { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .st-plans { width: 100%; display: grid; } .st-plans > * + * { margin: -1px 0 0; }
+  .st-bar > * { width: 100%; } .st-bar button { width: 100%; }
+  .lp-do a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .lpc-root :is(.px-pcard, .lb-card) { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { .lpc-root *, body:has(.lpc-root) .ui-header * { transition: none !important; } }
     </style>
     <div class="lp lpc-root">
       <section class="lp-hero">
         <div class="ui-wrap">
-          <div class="lpc-meta" aria-hidden="true"><span>01 / Director of Product training</span><span>Strategy / Evidence / Metrics / P&amp;L / Org / Influence / AI</span><span>Free course and certificate</span></div>
+          <div class="lpc-meta" aria-hidden="true"></div>
         </div>
         <div class="ui-wrap lp-hero-in">
           <div class="lp-pitch">
             <h1>Train for Director of Product, <span class="lpc-red">not for another sprint.</span></h1>
-            <p class="lead">Free, senior-level training and certification for product managers ready to lead: strategy, evidence and experimentation, metrics and pricing, the P&amp;L, org design, executive influence and AI products. Every basic fits in one module. The other 31 go deep.</p>
+            <p class="lead">One team, too many good ideas, and a quarter that starts on Monday. Practise the calls a director makes: ten free programs, written cases, and a portfolio you steer yourself.</p>
             <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Take the 3-minute check</a>
+              <a class="ui-btn primary lg" href="#portfolio/try">Steer it yourself <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#auth/signup">Make a free account</a>
+              <p class="small muted">Steering needs no account and stays in your browser.</p>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn primary lg" href="#home">Your dashboard <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i>Readiness check</a>
+              <a class="ui-btn lg" href="#portfolio">Your portfolio runs</a>
             </div>
           </div>
-          <div class="lp-diagram">
-            <p class="lpc-fig" aria-hidden="true"><span>Fig. 1 / The same quarter, twice</span><span>Roadmap vs outcome tree</span></p>
-            <anvil-component type="Product_Expert.Components.BetBoard" name="betboard"></anvil-component>
-            <p class="lp-drag small muted"><i class="ic ic-arrow"></i> Drag the handle: the same quarter, planned as features and planned as outcomes.</p>
+          <div class="lp-steer">
+            <anvil-component type="Product_Expert.Components.Landscape" name="scene"></anvil-component>
+            <div class="st-bar">
+              <div class="st-plans" role="group" aria-label="Which plan to follow">
+                <anvil-component type="Button" name="plan_held" prop:text="Keep the inherited plan" prop:role='["btn", "btn-sm"]'></anvil-component>
+                <anvil-component type="Button" name="plan_even" prop:text="Everyone gets some" prop:role='["btn", "btn-sm"]'></anvil-component>
+                <anvil-component type="Button" name="plan_rule" prop:text="Upkeep first, then test" prop:role='["btn", "btn-sm"]'></anvil-component>
+              </div>
+              <anvil-component type="Button" name="next_button" prop:text="Play the next quarter" prop:role='["btn", "btn-primary", "btn-sm"]'></anvil-component>
+            </div>
+            <div class="st-out" aria-live="polite">
+              <dl class="pf-nums">
+                <div><dt>Quarters played</dt><dd anvil:dom-node="st_q"></dd></div>
+                <div><dt>Revenue a quarter</dt><dd anvil:dom-node="st_rate"></dd></div>
+                <div><dt>Debt</dt><dd anvil:dom-node="st_debt"></dd></div>
+              </dl>
+              <p anvil:dom-node="st_say"></p>
+            </div>
+            <p class="small muted">An example from a simplified model, not a real company. Each figure is a person, floors are work done, broken ground is debt.</p>
           </div>
         </div>
         <div class="ui-wrap">
@@ -239,37 +288,27 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section lp-practice" id="practice">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">03</span><span class="lpc-l">Practice</span></div>
-          <h2 class="lp-h">Practise the director&rsquo;s job, not just the theory</h2>
-          <p class="lp-sub">Three ways to test yourself the way hiring panels and CEOs will.</p>
-          <div class="lp-pr-grid">
-            <a class="lp-pr" href="#check">
-              <i class="ic ic-target"></i>
-              <b>Director Readiness Check</b>
-              <span>20 judgement calls in about three minutes, no account needed. A score, a radar of your ten programs and the modules that close your gaps.</span>
-              <span class="go">Take the check <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#studio">
-              <i class="ic ic-pen"></i>
-              <b>Red Pen Studio</b>
-              <span>Write a strategy one-pager or an outcome roadmap and get sourced margin notes in a second: goals posing as policies, outputs posing as outcomes, dates nobody can keep.</span>
-              <span class="go">Open the studio <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#loop">
-              <i class="ic ic-clock"></i>
-              <b>Interview Day</b>
-              <span>A timed four-round mock director loop: strategy case, metrics, people and eight minutes with the CEO. Then the model answers and the panel&rsquo;s verdict.</span>
-              <span class="go">Plan your loop <i class="ic ic-arrow"></i></span>
-            </a>
+          <div class="lpc-rail"><h2 class="lp-h">Practise the director&rsquo;s job, not just the theory</h2>
+          <p class="lp-sub">Six ways to test yourself. In each one you write or decide before you see an answer.</p></div>
+          <div class="lp-do">
+            <a href="#portfolio"><b>The Portfolio</b><span>Three invented companies, six to ten quarters each. Move people between bets, write why, and see at the end what you starved and what it cost.</span></a>
+            <a href="#check"><b>Readiness Check</b><span>20 judgement calls in about three minutes, no account. You get a score, a radar of the ten programs and the modules that close your gaps.</span></a>
+            <a href="#studio"><b>Red Pen Studio</b><span>Write a strategy one-pager or an outcome roadmap and get sourced margin notes: goals posing as policies, outputs posing as outcomes, dates nobody can keep.</span></a>
+            <a href="#loop"><b>Interview Day</b><span>A timed mock director loop in four rounds, then the model answers and a verdict from your own marks.</span></a>
+            <a href="#stories"><b>Story Bank</b><span>Your own work, ready to tell. See which of eight themes you have no story for, then practise against the clock.</span></a>
+            <a href="#second"><b>Second Reader</b><span>Send one written answer to a colleague. They mark it before they see your marks, and you read where you disagree.</span></a>
           </div>
         </div>
       </section>
 
       <section class="lp-section" id="vs">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">04</span><span class="lpc-l">The step up</span></div>
-          <h2 class="lp-h">The step from senior PM to director</h2>
-          <p class="lp-sub">Strong PMs are promoted for the left column. Directors are judged on the right one.</p>
+          <div class="lpc-rail"><h2 class="lp-h">The step from senior PM to director</h2>
+          <p class="lp-sub">Strong PMs are promoted for the left column. Directors are judged on the right one.</p></div>
+          <div class="lp-diagram">
+            <anvil-component type="Product_Expert.Components.BetBoard" name="betboard"></anvil-component>
+            <p class="lp-drag small muted">Drag the handle: the same quarter, planned as features and planned as outcomes.</p>
+          </div>
           <div class="lp-vs" role="table" aria-label="What a senior PM does versus what a director does">
             <div class="lp-vs-row head" role="row"><span role="columnheader">A strong senior PM</span><span role="columnheader">A director of product</span><span role="columnheader" class="ui-sr">Where we teach it</span></div>
             <div class="lp-vs-row" role="row">
@@ -303,7 +342,6 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section alt" id="how">
         <div class="ui-wrap lp-how lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">05</span><span class="lpc-l">Method</span></div>
           <div class="lpc-split">
             <div>
               <h2 class="lp-h">Four steps in every module</h2>
@@ -320,7 +358,7 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
               <p class="cc-q">&ldquo;We approved all eleven requests from sales this quarter because each had a positive business case.&rdquo;</p>
               <div class="cc-a"><span class="ui-badge bad"><i class="ic ic-x"></i>Not a director&rsquo;s call</span>
                 <p>Positive ROI isn&rsquo;t the bar; opportunity cost is. Eleven small yeses usually cost one big outcome.</p></div>
-              <figcaption class="small muted">One of 96 judgement calls across the programs.</figcaption>
+              <figcaption class="small muted">One of 160 judgement calls across the programs.</figcaption>
             </figure>
           </div>
         </div>
@@ -328,27 +366,24 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section" id="programs">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">06</span><span class="lpc-l">Programs</span></div>
-          <h2 class="lp-h">Ten programs, one job</h2>
-          <p class="lp-sub">Start with Foundations: every basic in one module, then judgement, decisions and writing. Take the specialist programs in the order your next role needs. Foundations plus any four earns the Director of Product credential.</p>
+          <div class="lpc-rail"><h2 class="lp-h">Ten programs, one job</h2>
+          <p class="lp-sub">Start with Foundations: every basic in one module, then judgement, decisions and writing. Take the specialist programs in the order your next role needs. Foundations plus any four earns the Director of Product credential.</p></div>
           <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="Product_Expert.Items.TrackCard" prop:role='["lp-programs"]'></anvil-component>
         </div>
       </section>
 
       <section class="lp-section alt" id="labs">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">07</span><span class="lpc-l">Labs</span></div>
-          <h2 class="lp-h">Labs you can play with right now</h2>
-          <p class="lp-sub">No account, nothing to install. Peek at an experiment until it &ldquo;wins&rdquo;, pull the levers of a metric tree, shape a retention curve, read a price survey, stress-test unit economics.</p>
+          <div class="lpc-rail"><h2 class="lp-h">Labs you can play with right now</h2>
+          <p class="lp-sub">No account, nothing to install. Peek at an experiment until it &ldquo;wins&rdquo;, pull the levers of a metric tree, shape a retention curve, read a price survey, stress-test unit economics.</p></div>
           <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="Product_Expert.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
         </div>
       </section>
 
       <section class="lp-section" id="incidents">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">08</span><span class="lpc-l">Case files</span></div>
-          <h2 class="lp-h">Learn from other companies&rsquo; decisions</h2>
-          <p class="lp-sub">Publicly reported product decisions, good and bad, each with the leadership lesson, checked against the sources.</p>
+          <div class="lpc-rail"><h2 class="lp-h">Learn from other companies&rsquo; decisions</h2>
+          <p class="lp-sub">Publicly reported product decisions, good and bad, each with the leadership lesson, checked against the sources.</p></div>
           <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Product_Expert.Items.CaseCard" prop:role='["lp-cases"]'></anvil-component>
           <a class="ui-btn" href="#cases"><i class="ic ic-alert"></i>All case files</a>
         </div>
@@ -356,7 +391,6 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section alt" id="certificate">
         <div class="ui-wrap lp-cert lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">09</span><span class="lpc-l">Certificate</span></div>
           <div class="lpc-split">
             <div class="lp-cert-txt">
               <h2 class="lp-h">A certificate that says what you did</h2>
@@ -378,8 +412,8 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section" id="honour">
         <div class="ui-wrap lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">10</span><span class="lpc-l">Graduates</span></div>
-          <h2 class="lp-h">Recently certified</h2>
+          <div class="lpc-rail"><h2 class="lp-h">Recently certified</h2>
+          <p class="lp-sub">Members choose whether to appear here. Entries marked Sample are examples, not people.</p></div>
           <anvil-component type="RepeatingPanel" name="honour_panel" prop:item_template="Product_Expert.Items.HonourCard" prop:role='["lp-honour"]'></anvil-component>
           <p class="muted" anvil:name="no_honour">The first graduates will appear here.</p>
         </div>
@@ -387,12 +421,11 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow lpc-sec">
-          <div class="lpc-rail" aria-hidden="true"><span class="lpc-n">11</span><span class="lpc-l">Questions</span></div>
-          <h2 class="lp-h">Straight answers about Product Expert</h2>
-          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <div class="lpc-rail"><h2 class="lp-h">Straight answers about Product Expert</h2></div>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. There may be a one-time price for some extras later. The programs, exams and certificates stay free, and accounts made before that keep everything.</p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Product managers with a few years&rsquo; experience, senior and group PMs aiming at director, design, engineering and data leaders moving into product leadership, and founders who run product themselves.</p></details>
           <details class="lp-faq"><summary>I already know Scrum and roadmaps. Will this bore me?</summary><p>No. Every basic (Scrum, Kanban, stories, specs, roadmap formats, scoring models, funnels, MVPs) is packed into one module, with the senior critique of each. The other 39 modules cover what directors are judged on: strategy and moats, trustworthy experiments, growth accounting, pricing and price tests, unit economics, org design, hiring and coaching managers, product operations, boards and CEOs, transformations, AI products and AI-native teams, API platforms, international expansion and acquisitions. Every module has a step-by-step worked example.</p></details>
-          <details class="lp-faq"><summary>Will this make me a director?</summary><p>No course can promise a promotion, and you should be wary of any that does. What it can do is give you the judgement, vocabulary and practice that director interviews and director jobs test, and a certificate that shows you did the work. The capstones are written like the cases senior product interviews use.</p></details>
+          <details class="lp-faq"><summary>Will this make me a director?</summary><p>No course can promise a promotion, and you should be wary of any that does. What it can do is give you the judgement, vocabulary and practice that director interviews and director jobs test, and a certificate that shows you did the work.</p></details>
           <details class="lp-faq"><summary>How long does it take?</summary><p>Each module is about an hour with drills and the challenge; each program is a few evenings. With five hours a week, all ten programs take about three months. Make a plan after you sign up and it&rsquo;ll give you dates.</p></details>
           <details class="lp-faq"><summary>Where does the content come from?</summary><p>From primary sources and the practitioners who shaped the field: Cagan, Torres, Rumelt, Helmer, Kohavi, Grove, Dunford and many more, plus research, shareholder letters, regulators&rsquo; texts and public reporting for the case files. Every module lists its sources and the Library links to the originals.</p></details>
           <details class="lp-faq"><summary>Is the certificate accredited?</summary><p>No. It&rsquo;s issued by Product Expert on its own authority, says exactly what you completed, and can be verified by anyone with the link. Treat it as evidence of work, not a licence.</p></details>
@@ -401,7 +434,6 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section lp-last">
         <div class="ui-wrap lp-band">
-          <span class="lpc-band-label" aria-hidden="true">12 / Start with Foundations</span>
           <div><h2>Practise the director&rsquo;s job before you have it.</h2><p>Start with Foundations: four modules, a few evenings.</p></div>
           <a class="ui-btn primary lg" href="#auth/signup" anvil:name="band_guest">Start free</a>
           <a class="ui-btn primary lg" href="#tracks/core" anvil:name="band_member">Open Foundations</a>

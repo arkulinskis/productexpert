@@ -269,8 +269,12 @@ for r in T.exams.search(user=ana):  # pretend the cooldown has passed
     r["finished"] = r["finished"] - dt.timedelta(hours=1)
 ex2 = ok(call("get_exam", "core"))
 assert ex2["state"] == "ready" and ex2["exam_id"] != ex["exam_id"]
+first = ok(call("reveal_exam", ex2["exam_id"], "The first answer, written before seeing anything. " * 3))
+again = ok(call("reveal_exam", ex2["exam_id"], "A second answer copied from the model answer. " * 3))
+assert again["answer"] == first["answer"] and ok(call("get_exam", "core"))["written"] == first["answer"], "the first answer handed in counts"
 res = ok(call("submit_exam", ex2["exam_id"], {i["id"]: True for i in ex2["items"]}, "A complete answer to the capstone scenario with priorities and order." * 2, [True] * 5, True, today))
 assert res["passed"] and res["code"].startswith("PXP-FND-") and res["fellow"] is None
+assert T.exams.get_by_id(ex2["exam_id"])["detail"]["answer"] == first["answer"], "an answer changed after the reveal is ignored"
 assert ok(call("get_exam", "core"))["state"] == "certified"
 mine = call("my_credentials")
 assert len(mine["items"]) == 1 and mine["fellow"]["core"] and not mine["fellow"]["have"]
@@ -527,6 +531,19 @@ if not LT.unlocked(late, was_free=True):
 else:
     raise AssertionError("the gate test did not lock anything")
 LT.gate_on, LT.early = _gate, _early
+
+# ---------------------------------------------------------------------------------- Interview Day: no answers before the learner's own
+as_user(ana)
+lid = ok(call("start_loop", "scaleup"))["id"]
+assert "model" not in json.dumps(ok(call("get_loop", lid))["loop"]["rounds"][0]["challenge"])
+bad(call("loop_debrief", lid), "not before the last round")
+for i in range(4):
+    lp = ok(call("submit_loop_round", lid, i, "" if i == 2 else "I would do the first thing first and say plainly why.", 60))["loop"]
+    assert not any("model" in (r.get("challenge") or {}) for r in lp["rounds"])
+deb = ok(call("loop_debrief", lid))["loop"]["rounds"]
+assert [("model" in r["challenge"]) for r in deb] == [True, True, False, True], "an empty round shows no model answer"
+fin = ok(call("finish_loop", lid, [[True] * 9] * 4, today))["loop"]
+assert fin["rounds"][2]["score"] == 0 and "model" not in fin["rounds"][2]["challenge"]
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.

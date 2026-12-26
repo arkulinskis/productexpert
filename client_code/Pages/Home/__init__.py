@@ -2,6 +2,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import HomeTemplate
+from ... import pfmodel as P
 from ... import px, state
 
 
@@ -11,9 +12,9 @@ def _greeting():
 
 
 class Home(HomeTemplate):
-    """#home (Operate): the member's dashboard from get_dashboard: rank, XP and streak; today's review with the week
-    strip; this week's plan (or an invitation to make one); examinations ready; continue where you left off; programs;
-    credentials; case of the day; Honour Roll."""
+    """#home (Operate): one next step first (an exam that is ready, the module to go on with, the drills due), beside the
+    member's latest Portfolio run in 3D (or a labelled example). Below: this week's plan, programs, the ways to practise,
+    credentials, case of the day, Honour Roll. All from get_dashboard."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -58,7 +59,6 @@ class Home(HomeTemplate):
         self.next_card.visible, self.all_done.visible = bool(nx), not nx
         if nx:
             st = nx["status"]
-            n["next_img"].innerHTML = px.fig(nx.get("fig"))
             px.set_text(n["next_title"], nx["title"])
             px.set_text(n["next_where"], "%s · %s · Module %d" % ("Continue" if st["pct"] else "Up next", nx["track"], nx["n"]))
             px.set_text(n["next_summary"], nx["summary"])
@@ -67,6 +67,7 @@ class Home(HomeTemplate):
             self._step(n["st_ch"], st["challenge_passed"], "Challenge")
             go = n["next_go"]
             go.setAttribute("href", "#module/" + nx["id"])
+            go.className = "ui-btn lg" if due else "ui-btn primary lg"  # one main button: due drills come first
             go.innerHTML = '<i class="ic ic-arrow"></i>' + ("Continue" if st["pct"] else "Begin")
         self.tracks_panel.items = d["tracks"]
         self.creds_panel.items = d["credentials"]
@@ -79,9 +80,33 @@ class Home(HomeTemplate):
         px.set_text(n["case_summary"], c["summary"])
         n["case_link"].setAttribute("href", "#cases/" + c["id"])
         self._practice(d.get("check"), d.get("loop"))
+        self._portfolio(d.get("portfolio"))
+        self._second(d.get("second"))
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
+
+    def _portfolio(self, r):
+        n = self.dom_nodes
+        if r:
+            v = r["view"]
+            px.set_text(n["pf_title"], v["title"])
+            px.set_text(n["pf_text"], "Your run is over: revenue is %s a quarter, debt %s." % (P.money(v["rate"]), P.num(v["debt"])) if v["done"] else
+                        "Quarter %d of %d is yours to plan. Revenue is %s a quarter, debt %s." % (v["q"], v["quarters"], P.money(v["rate"]), P.num(v["debt"])))
+            n["pf_go"].setAttribute("href", "#portfolio/" + r["id"])
+            px.set_text(n["pf_go"], "See the debrief" if v["done"] else "Go on")
+        else:
+            v = P.view(P.auto_run("invoice", {"selfserve": True, "assist": False, "market": True}, "held", 3))
+            px.set_text(n["pf_text"], "An example, not a real company: 32 people after three quarters of a plan nobody questioned. What would you starve?")
+            px.set_text(n["pf_go"], "Steer it")
+        self.scene.show_view(v)
+
+    def _second(self, x):
+        n = self.dom_nodes
+        n["second_val"].hidden = not (x and x["new"])
+        if x and x["new"]:
+            px.set_text(n["second_sub"], "New marks on an answer you shared.")
+            px.set_text(n["second_val"], "%d new" % x["new"])
 
     def _practice(self, c, lp):
         n = self.dom_nodes

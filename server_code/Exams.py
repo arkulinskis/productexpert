@@ -86,20 +86,26 @@ def get_exam(track_id):
                                       passed=False, detail={"items": pick}, is_demo=False)
     pick = (ex["detail"] or {}).get("items") or []
     return C.ok(state="ready", name=C.typed_name(me), exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
-                capstone=K.challenge_public(t["capstone"]), **out)
+                capstone=K.challenge_public(t["capstone"]), written=(ex["detail"] or {}).get("answer") or "", **out)
 
 
 @anvil.server.callable(require_user=True)
 def reveal_exam(exam_id, answer):
-    """The capstone's model answer and criteria, only once there is a written answer to compare."""
+    """Hand in the capstone answer. Only then come the model answer and the criteria, and the first answer handed in is
+    the one that counts: it is stored here and submit_exam marks that one."""
     me = C.require_user()
     ex = C.row_by_id(app_tables.exams, exam_id)
     if ex is None or ex["user"] != me or ex["finished"]:
         return C.fail("That examination isn't open.")
-    if len(C.text(answer, 8000, multiline=True)) < 80:
-        return C.fail("Write at least a short paragraph (80 characters).")
+    detail = dict(ex["detail"] or {})
+    if not detail.get("answer"):
+        answer = C.text(answer, 8000, multiline=True)
+        if len(answer) < 80:
+            return C.fail("Write at least a short paragraph (80 characters).")
+        detail["answer"] = answer
+        ex["detail"] = detail
     ch = K.TRACK_BY_ID[ex["track"]]["capstone"]
-    return C.ok(model=ch["model"], rubric=list(ch["rubric"]))
+    return C.ok(answer=detail["answer"], model=ch["model"], rubric=list(ch["rubric"]))
 
 
 @anvil.server.callable(require_user=True)
@@ -119,7 +125,7 @@ def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
     pick = (ex["detail"] or {}).get("items") or []
     if not isinstance(ratings, dict) or any(i not in ratings for i in pick):
         return C.fail("Rate every recall item before submitting.")
-    answer = C.text(answer, 8000, multiline=True)
+    answer = (ex["detail"] or {}).get("answer") or C.text(answer, 8000, multiline=True)  # what was handed in counts
     if len(answer) < 80:
         return C.fail("Write your answer to the scenario: at least a short paragraph (80 characters).")
     got = sum(1 for i in pick if ratings.get(i) is True)

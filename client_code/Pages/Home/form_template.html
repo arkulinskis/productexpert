@@ -2,7 +2,6 @@
   <anvil-block slot="content">
     <div class="hm">
       <section class="hm-top">
-        <div class="ph" aria-hidden="true"></div>
         <div class="in">
           <div>
             <h1 anvil:dom-node="greeting"></h1>
@@ -16,18 +15,44 @@
         </div>
       </section>
       <div class="ui-wrap hm-body">
-        <div class="hm-grid">
-          <div class="hm-col">
-            <div class="ui-card hm-review">
+        <div class="hm-first">
+          <div class="hm-now">
+            <anvil-component type="RepeatingPanel" name="exams_panel" prop:item_template="Product_Expert.Items.ExamReady" prop:role='["hm-exams"]'></anvil-component>
+            <div anvil:name="next_card">
+              <h2 class="hm-next-title" anvil:dom-node="next_title"></h2>
+              <p class="hm-where" anvil:dom-node="next_where"></p>
+              <p anvil:dom-node="next_summary"></p>
+              <div class="hm-steps">
+                <span class="ui-badge" anvil:dom-node="st_read"></span>
+                <span class="ui-badge" anvil:dom-node="st_drill"></span>
+                <span class="ui-badge" anvil:dom-node="st_ch"></span>
+              </div>
+              <a class="ui-btn primary lg" anvil:dom-node="next_go"></a>
+            </div>
+            <div anvil:name="all_done">
+              <h2 class="hm-next-title">Every started program is complete</h2>
+              <p class="muted">Choose your next program and keep building toward the Director of Product credential.</p>
+              <a class="ui-btn primary lg" href="#tracks">Browse programs</a>
+            </div>
+            <div class="hm-review">
               <div class="big" anvil:dom-node="due"></div>
-              <div>
-                <h2 class="px-ph" anvil:dom-node="due_title"></h2>
+              <div class="grow">
+                <h3 anvil:dom-node="due_title"></h3>
                 <p class="muted small" anvil:dom-node="due_text"></p>
                 <anvil-component type="RepeatingPanel" name="week_panel" prop:item_template="Product_Expert.Items.WeekDay" prop:role='["hm-week"]'></anvil-component>
               </div>
-              <a class="ui-btn primary lg" href="#study/review" anvil:name="review_link"><i class="ic ic-cards"></i>Start review</a>
-              <a class="ui-btn lg" href="#tracks" anvil:name="programs_link"><i class="ic ic-columns"></i>Programs</a>
+              <a class="ui-btn primary" href="#study/review" anvil:name="review_link"><i class="ic ic-cards"></i>Start review</a>
+              <a class="ui-btn" href="#tracks" anvil:name="programs_link"><i class="ic ic-columns"></i>Programs</a>
             </div>
+          </div>
+          <section class="hm-pf" aria-labelledby="hm-pf-h">
+            <header><h2 id="hm-pf-h" anvil:dom-node="pf_title">The Portfolio</h2><a class="ui-btn sm" href="#portfolio" anvil:dom-node="pf_go">Open</a></header>
+            <anvil-component type="Product_Expert.Components.Landscape" name="scene"></anvil-component>
+            <p class="small muted" anvil:dom-node="pf_text"></p>
+          </section>
+        </div>
+        <div class="hm-grid">
+          <div class="hm-col">
             <section class="px-panel hm-plan" anvil:name="plan_card">
               <header><h2>This week&rsquo;s plan</h2><a class="small" href="#plan">Full plan</a></header>
               <div class="body">
@@ -35,30 +60,10 @@
                 <anvil-component type="RepeatingPanel" name="plan_panel" prop:item_template="Product_Expert.Items.PlanStep" prop:role='["plan-steps"]'></anvil-component>
               </div>
             </section>
-            <div class="ui-card hm-noplan" anvil:name="noplan_card">
+            <div class="hm-noplan" anvil:name="noplan_card">
               <div><h2 class="px-ph">Get a week-by-week plan</h2>
                 <p class="muted small">Tell us your background, goal and hours a week. We&rsquo;ll lay out every module and exam in order, with dates.</p></div>
               <a class="ui-btn primary" href="#plan"><i class="ic ic-calendar"></i>Make my plan</a>
-            </div>
-            <anvil-component type="RepeatingPanel" name="exams_panel" prop:item_template="Product_Expert.Items.ExamReady" prop:role='["hm-exams"]'></anvil-component>
-            <div class="ui-card hm-next" anvil:name="next_card">
-              <div class="img" aria-hidden="true"><div class="fig" anvil:dom-node="next_img"></div></div>
-              <div class="txt">
-                <h2 class="px-ph hm-next-title" anvil:dom-node="next_title"></h2>
-                <p class="hm-where" anvil:dom-node="next_where"></p>
-                <p class="muted" anvil:dom-node="next_summary"></p>
-                <div class="hm-steps">
-                  <span class="ui-badge" anvil:dom-node="st_read"></span>
-                  <span class="ui-badge" anvil:dom-node="st_drill"></span>
-                  <span class="ui-badge" anvil:dom-node="st_ch"></span>
-                </div>
-                <div class="ui-row"><a class="ui-btn primary" anvil:dom-node="next_go"></a></div>
-              </div>
-            </div>
-            <div class="ui-card" anvil:name="all_done">
-              <h2 class="px-ph">Every started program is complete</h2>
-              <p class="muted">Choose your next program and keep building toward the Director of Product credential.</p>
-              <a class="ui-btn primary" href="#tracks">Browse programs</a>
             </div>
             <section class="px-panel">
               <header><h2>Your programs</h2><a class="small" href="#tracks">All programs</a></header>
@@ -69,20 +74,24 @@
           </div>
           <div class="hm-col">
             <section class="px-panel">
-              <header><h2>Practise like a director</h2></header>
+              <header><h2>Practise the job</h2></header>
               <div class="body hm-pr">
+                <a class="hm-pr-row" href="#second" anvil:dom-node="second_link">
+                  <span class="grow"><b>Second Reader</b><small anvil:dom-node="second_sub">Let a colleague mark one of your written answers.</small></span>
+                  <span class="hm-pr-val" anvil:dom-node="second_val"></span>
+                </a>
+                <a class="hm-pr-row" href="#stories">
+                  <span class="grow"><b>Story Bank</b><small>Your own work, ready for the interview.</small></span>
+                </a>
                 <a class="hm-pr-row" href="#check" anvil:dom-node="check_link">
-                  <i class="ic ic-target"></i>
-                  <span class="grow"><b>Readiness check</b><small anvil:dom-node="check_sub">20 calls in 3 minutes: see where your judgement stands.</small></span>
+                  <span class="grow"><b>Readiness Check</b><small anvil:dom-node="check_sub">20 calls in 3 minutes: see where your judgement stands.</small></span>
                   <span class="hm-pr-val" anvil:dom-node="check_val"></span>
                 </a>
                 <a class="hm-pr-row" href="#loop" anvil:dom-node="loop_link">
-                  <i class="ic ic-clock"></i>
                   <span class="grow"><b>Interview Day</b><small anvil:dom-node="loop_sub">A timed four-round mock director loop.</small></span>
                   <span class="hm-pr-val" anvil:dom-node="loop_val"></span>
                 </a>
                 <a class="hm-pr-row" href="#studio">
-                  <i class="ic ic-pen"></i>
                   <span class="grow"><b>Red Pen Studio</b><small>Sourced margin notes on a strategy one-pager or an outcome roadmap.</small></span>
                 </a>
               </div>

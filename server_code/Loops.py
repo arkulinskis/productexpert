@@ -3,8 +3,8 @@
 Three loop formats (scale-up, startup, enterprise), each with the same four rounds: strategy case (20 min), metrics
 and evidence (12), people leadership (12) and the CEO conversation (8). Each round draws one challenge from that
 format's pool and is asked by a fictional interviewer. The timer is soft: the page shows it, the answer is accepted
-late, and the minutes used are recorded. After the last round the debrief shows each round's model answer and rubric
-(loop_debrief); the member ticks what they covered and finish_loop scores every round, records each written answer
+late, and the minutes used are recorded. After the last round the debrief shows the model answer and rubric of each round
+that was answered (loop_debrief); the member ticks what they covered and finish_loop scores every round, records each written answer
 as an attempt at its challenge (Learning._record_attempt, so it appears under that challenge and counts toward the
 module) and gives a verdict from Strong hire to No hire yet, with the weakest round's module.
 
@@ -138,7 +138,9 @@ def loop_public(row, with_models=False):
              "submitted": bool(r.get("submitted")), "seconds": int(r.get("seconds") or 0)}
         # the challenge itself shows only from the round it's asked in (no peeking at later rounds)
         if i <= current or stage != "round":
-            x["challenge"] = _ch_brief(r["challenge"], with_model=show_models and stage != "round")
+            # a round left empty gets no model answer: write it under its challenge first
+            wrote = len((r.get("answer") or "").strip()) >= MIN_ANSWER
+            x["challenge"] = _ch_brief(r["challenge"], with_model=show_models and stage != "round" and wrote)
             x["answer"] = r.get("answer") or ""
         if stage == "done":
             x["score"] = int(r.get("score") or 0)
