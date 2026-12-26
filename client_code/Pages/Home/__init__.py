@@ -103,10 +103,10 @@ class Home(HomeTemplate):
 
     def _second(self, x):
         n = self.dom_nodes
-        n["second_val"].hidden = not (x and x["new"])
-        if x and x["new"]:
+        n["second_val"].hidden = not x
+        if x:  # how many marks the member has not opened yet
             px.set_text(n["second_sub"], "New marks on an answer you shared.")
-            px.set_text(n["second_val"], "%d new" % x["new"])
+            px.set_text(n["second_val"], "%d new" % x)
 
     def _practice(self, c, lp):
         n = self.dom_nodes
