@@ -38,10 +38,10 @@
       function read() {
         var dark = ctx.color('--c-bg', '#fff').getHSL({}).l < 0.5;
         C.dark = dark;
-        C.ink = new T.Color(dark ? '#e9e9e9' : '#161616'); C.red = new T.Color('#e30613');
+        C.ink = new T.Color(dark ? '#ffffff' : '#161616'); C.red = new T.Color('#e30613');
         C.tile = new T.Color(dark ? '#2b2b2b' : '#dcdcd8'); C.tile2 = new T.Color(dark ? '#333333' : '#d2d2ce'); C.worn = new T.Color(dark ? '#5a2024' : '#cf938d');
-        C.floor = new T.Color(dark ? '#c9c9c6' : '#ffffff'); C.glass = new T.Color(dark ? '#17181a' : '#24262a'); C.lit = new T.Color(dark ? '#ffc46b' : '#f0b04e');
-        C.half = new T.Color(dark ? '#7d7d7d' : '#a3a3a0'); C.slab = new T.Color(dark ? '#1b1b1b' : '#c4c4c0');
+        C.pad = new T.Color(dark ? '#474746' : '#ffffff'); C.floor = new T.Color(dark ? '#c9c9c6' : '#ffffff'); C.glass = new T.Color(dark ? '#17181a' : '#24262a'); C.lit = new T.Color(dark ? '#f4f4f2' : '#8d8d89');
+        C.half = new T.Color(dark ? '#8c8c8c' : '#a3a3a0'); C.slab = new T.Color(dark ? '#1b1b1b' : '#c4c4c0');
       }
       read();
       var hemi = new T.HemisphereLight(0xffffff, C.dark ? 0x222222 : 0xb9b5b0, C.dark ? 1.0 : 1.55); S.add(hemi);
@@ -80,7 +80,7 @@
       function plot(b, i) {
         var s = slotOf(b, i), g = new T.Group(); g.position.set(s[0], 0, s[1]); group.add(g);
         var P = { g: g, idx: Object.keys(plots).length, lv: 0, to: 0, flag: 0, flagTo: 0, lit: 0, litTo: 0, kind: b.kind, y: 0 };
-        var pad = new T.Mesh(rounded(3.1, 3.1, 0.07, 0.06), std(C.floor, 0.75)); pad.receiveShadow = true; pad.userData.id = b.id; g.add(pad); P.pad = pad; ctx.pickables.push(pad);
+        var pad = new T.Mesh(rounded(3.1, 3.1, 0.07, 0.06), std(C.pad, 0.75)); pad.receiveShadow = true; pad.userData.id = b.id; g.add(pad); P.pad = pad; ctx.pickables.push(pad);
         var ring = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(3.2, 0.12, 3.2)), new T.LineBasicMaterial({ color: C.red })); ring.position.y = 0.05; ring.visible = false; g.add(ring); P.ring = ring;
         if (b.kind === 'bet' || b.kind === 'plat') {
           P.ghost = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.7, 1, 1.7)), new T.LineBasicMaterial({ color: C.ink, transparent: true, opacity: C.dark ? 0.5 : 0.38 })); g.add(P.ghost);

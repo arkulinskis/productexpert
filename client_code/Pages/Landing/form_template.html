@@ -178,7 +178,9 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
   .lpc-root .lp-facts dd { font-size: 2.4rem; }
   .ui .lpc-root .lp-pitch h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
 }
+#vs .lp-diagram { grid-row: auto !important; grid-column: auto; border-top: 0; padding-top: 0; }
 /* New Dawn 2026-12-26: headings stand beside their section, lists instead of card grids, the portfolio in the hero */
+.lpc-root .lp-hero-in > .lp-pitch h1 { padding-top: 10px; }
 .lpc-root .lpc-meta { padding: 0; margin-top: 28px; }
 .ui .lpc-root .lp-pitch h1 { font-size: clamp(2.5rem, 6.1vw, 4.7rem); margin-bottom: 26px; line-height: .96; }
 .lpc-root .lp-hero-in { padding-top: 20px; grid-template-rows: auto auto 1fr; }
@@ -342,10 +344,10 @@ body:has(.lpc-root) .ui-footer a { color: #111111; }
 
       <section class="lp-section alt" id="how">
         <div class="ui-wrap lp-how lpc-sec">
+          <div class="lpc-rail"><h2 class="lp-h">Four steps in every module</h2>
+            <p class="lp-sub">Reading about strategy doesn&rsquo;t make you good at it. Every module makes you recall, judge and decide.</p></div>
           <div class="lpc-split">
             <div>
-              <h2 class="lp-h">Four steps in every module</h2>
-              <p class="lp-sub">Reading about strategy doesn&rsquo;t make you good at it. Every module makes you recall, judge and decide.</p>
               <ol class="lp-steps">
                 <li><b>Read a short briefing</b><span>The idea, the evidence, what strong directors do and avoid, with sources you can check.</span></li>
                 <li><b>Drill it</b><span>Recall cards and &ldquo;director&rsquo;s call?&rdquo; judgements, scheduled by spaced repetition so you keep them for months.</span></li>

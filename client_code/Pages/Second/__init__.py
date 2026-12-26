@@ -68,15 +68,16 @@ class Second(SecondTemplate):
         px.set_text(n["lead"], "%s wrote an answer to this case and asks for your honest marks. It takes about five minutes." % who)
         px.set_text(n["situation"], r["situation"])
         px.set_text(n["ask"], r["ask"])
-        px.set_text(n["ans_head"], "%s answer" % (r["name"] + "\u2019s" if r["name"] else "Their"))
+        px.set_text(n["ans_head"], "Your answer" if r["mine"] else "%s answer" % (r["name"] + "\u2019s" if r["name"] else "Their"))
         px.set_text(n["answer"], r["answer"])
         self.rubric.items = r["rubric"]
         for box, size in ((self.missing_box, "1200"), (self.strong_box, "1200"), (self.reader_box, "60")):
             state.set_control_attr(box, "maxlength", size)
-        self.mark_part.visible = not r["mine"] and not r["full"]
+        self.mark_part.visible = r["mine"] or not r["full"]
+        self.send_button.enabled = not r["mine"]
         self._part("read_part")
         if r["mine"]:
-            px.set_text(n["lead"], "This is what your reader sees. Send them the address of this page.")
+            px.set_text(n["lead"], "This is what your reader sees. Send them the address of this page. You can't mark it here yourself.")
         elif r["full"]:
             px.set_text(n["lead"], "This answer already has all the readers it can take. Thank you for offering.")
 

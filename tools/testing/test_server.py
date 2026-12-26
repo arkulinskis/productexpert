@@ -535,7 +535,7 @@ LT.gate_on, LT.early = _gate, _early
 # ---------------------------------------------------------------------------------- Interview Day: no answers before the learner's own
 as_user(ana)
 lid = ok(call("start_loop", "scaleup"))["id"]
-assert "model" not in json.dumps(ok(call("get_loop", lid))["loop"]["rounds"][0]["challenge"])
+assert not {"model", "rubric"} & set(ok(call("get_loop", lid))["loop"]["rounds"][0]["challenge"])
 bad(call("loop_debrief", lid), "not before the last round")
 for i in range(4):
     lp = ok(call("submit_loop_round", lid, i, "" if i == 2 else "I would do the first thing first and say plainly why.", 60))["loop"]
@@ -544,6 +544,13 @@ deb = ok(call("loop_debrief", lid))["loop"]["rounds"]
 assert [("model" in r["challenge"]) for r in deb] == [True, True, False, True], "an empty round shows no model answer"
 fin = ok(call("finish_loop", lid, [[True] * 9] * 4, today))["loop"]
 assert fin["rounds"][2]["score"] == 0 and "model" not in fin["rounds"][2]["challenge"]
+
+# ---------------------------------------------------------------------------------- the case files as plain pages
+CP = importlib.import_module("server_code.CasePages") if "server_code" in M["Learning"].__name__ else importlib.import_module(M["Learning"].__name__.rsplit(".", 1)[0] + ".CasePages")
+for c in CP.CASES:
+    h = CP.case_html(c)
+    assert CP.e(c["lesson"]) in h and all(CP.e(s[1]) in h for s in c["sources"]) and "/#cases/" + c["id"] in h
+assert CP.casebook_html().count("<li>") == len(CP.CASES) and "/case/sonos" in CP.seo_routes.sitemap_xml("https://x.test")
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.

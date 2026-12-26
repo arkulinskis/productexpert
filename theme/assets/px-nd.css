@@ -1,14 +1,15 @@
 /* px-nd.css: the Portfolio, Story Bank and Second Reader, and the opened-up Home and landing (New Dawn, 2026-12-26).
    Same Swiss language as app.css: white field, black hairlines, one red. Loaded after app.css. */
 .row-host { display: contents; }
-.pf-top { padding: 40px 0 26px; }
+.pf-top { padding: 40px 0 0; }
+.pf-top .ui-wrap { padding-top: 12px; padding-bottom: 8px; }
 .pf-top .ui-wrap { position: relative; }
 .pf-top .ui-wrap::before { content: ""; position: absolute; left: 24px; right: 24px; top: -16px; height: 6px; background: var(--c-brand); }
 .ui .pf-top h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 8px 0 12px; }
 .pf-lead { font-size: 1.12rem; line-height: 1.5; color: var(--c-muted); max-width: 40em; margin: 0; text-wrap: pretty; }
 .pf-crumb a { font-weight: 700; font-size: .9rem; }
 .ui .pf-h { font-size: 1.35rem; margin: 0 0 12px; }
-.pf-list > div > * + *, .anvil-role-pf-list > div > * + * { border-top: 1px solid var(--c-rule); }
+.pf-list > div > * + *, .anvil-role-pf-list > div > * + *, .anvil-role-pf-list > div > * + .row-host > *, .anvil-role-pf-list > div > * + * > .row-host > * { border-top: 1px solid var(--c-rule); }
 .anvil-role-pf-list > div { border-top: 2px solid var(--c-ink); }
 .pf-actions { margin-top: 20px; gap: 10px; }
 
