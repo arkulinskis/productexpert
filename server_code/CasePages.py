@@ -26,7 +26,7 @@ h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: 1; letter-spacing: -.04
 h2 { font-size: 1.35rem; letter-spacing: -.02em; margin: 36px 0 8px; }
 p { max-width: 66ch; margin: 0 0 16px; }
 .where { color: var(--muted); }
-.lesson { border-left: 6px solid var(--red); padding-left: 20px; font-size: 1.2rem; font-weight: 600; }
+.lesson { border-top: 2px solid var(--ink); padding-top: 14px; font-size: 1.2rem; font-weight: 600; }
 .go { display: inline-block; background: var(--red); color: #fff; padding: 14px 24px; font-weight: 700; text-decoration: none; margin-top: 12px; }
 ul { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--ink); }
 li { border-bottom: 1px solid var(--rule); padding: 16px 0; }

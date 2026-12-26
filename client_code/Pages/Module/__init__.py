@@ -52,7 +52,12 @@ class Module(ModuleTemplate):
         self.reading_sec.visible = bool(m.get("reading"))
         self.dom_nodes["library_link"].setAttribute("href", "#library/" + t["id"])
         lab = m.get("lab")
-        self.lab_card.visible = bool(lab)
+        practise = m["id"] == "str-portfolio"  # this module is practised in the Portfolio
+        self.lab_card.visible = bool(lab) or practise
+        if practise:
+            self.dom_nodes["lab_link"].setAttribute("href", "#portfolio")
+            px.set_text(self.dom_nodes["lab_head"], "Practise it")
+            px.set_text(self.dom_nodes["lab_text"], "The Portfolio: steer one team through six quarters")
         if lab:
             self.dom_nodes["lab_link"].setAttribute("href", "#labs/" + lab)
             px.set_text(self.dom_nodes["lab_text"], {"peek": "Peeking simulator", "tree": "Metric tree builder",
