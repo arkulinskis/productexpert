@@ -1,0 +1,51 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><p class="pf-crumb"><a href="#room">Interview room</a></p><h1 anvil:dom-node="head">Hard conversations</h1>
+        <p class="pf-lead" anvil:dom-node="lead"></p></div></header>
+      <div class="ui-wrap">
+        <div class="sy-main" anvil:name="brief_part">
+          <section><anvil-component type="RepeatingPanel" name="brief_panel" prop:item_template="Product_Expert.Items.Para" prop:role='[]'></anvil-component>
+            <p><b>Your aim:</b> <span anvil:dom-node="goal"></span></p>
+            <p class="muted" anvil:dom-node="meta"></p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="start_button" prop:text="Start the conversation" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component></div>
+          </section>
+          <section>
+            <div anvil:name="runs_box"><h2 class="pf-h">How it went before</h2><anvil-component type="RepeatingPanel" name="runs_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+            <div class="jb-care"><p><b>This is practice, not HR or legal advice.</b> At work the law, the contract and your company&rsquo;s own rules come first. Talk to HR before a conversation that could end in a warning or in someone losing their job, and never use it to talk anybody out of their rights.</p>
+              <p anvil:dom-node="acas">What a fair process looks like in the UK is described by <a anvil:dom-node="acas_link" target="_blank" rel="noopener">Acas: problems with an employee&rsquo;s performance</a> (opened 27 December 2026). Other countries have their own rules.</p></div>
+          </section>
+        </div>
+
+        <div class="jb-talk" anvil:name="play_part">
+          <p class="muted" anvil:dom-node="count"></p>
+          <anvil-component type="RepeatingPanel" name="turns_panel" prop:item_template="Product_Expert.Items.TalkTurn" prop:role='[]'></anvil-component>
+          <div class="jb-now" anvil:dom-node="now" tabindex="-1"><p class="jb-stage" anvil:dom-node="stage"></p><p class="jb-them big"><b anvil:dom-node="who"></b><span anvil:dom-node="text"></span></p></div>
+          <h2 class="pf-h">You say</h2>
+          <anvil-component type="RepeatingPanel" name="say_panel" prop:item_template="Product_Expert.Items.TalkOption" prop:role='["pf-list"]'></anvil-component>
+          <div class="ui-row pf-actions"><anvil-component type="Button" name="undo_button" prop:text="Take the last one back" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+        </div>
+
+        <div anvil:name="after_part">
+          <section class="jb-end-top"><h2 class="sy-ask" anvil:dom-node="end_head"></h2><p class="pf-lead" anvil:dom-node="end_text"></p>
+            <dl class="jb-meters"><div><dt>Do they still tell you the truth?</dt><dd anvil:dom-node="m_open"></dd><i><span anvil:dom-node="b_open"></span></i></div><div><dt>Do they know what happens next?</dt><dd anvil:dom-node="m_clear"></dd><i><span anvil:dom-node="b_clear"></span></i></div><div><dt>Were they treated properly?</dt><dd anvil:dom-node="m_fair"></dd><i><span anvil:dom-node="b_fair"></span></i></div></dl>
+          </section>
+          <div class="sy-main">
+            <section><h2 class="pf-h">What each sentence did</h2><anvil-component type="RepeatingPanel" name="review_panel" prop:item_template="Product_Expert.Items.TalkTurn" prop:role='[]'></anvil-component></section>
+            <section class="jb-stick"><h2 class="pf-h" anvil:dom-node="w_ask"></h2><p class="muted" anvil:dom-node="w_who"></p>
+              <label class="ui-field"><span class="ui-sr">Your message</span><anvil-component type="TextArea" name="message_box" prop:placeholder="Write it as you would send it."></anvil-component></label>
+              <anvil-component type="RepeatingPanel" name="checks_panel" prop:item_template="Product_Expert.Items.CheckRow" prop:role='[]'></anvil-component>
+              <p class="small muted" anvil:dom-node="checks_note"></p>
+              <div class="ui-row pf-actions"><anvil-component type="Button" name="save_button" prop:text="Keep this talk" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="model_button" prop:text="Show an example" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="again_button" prop:text="Have it again" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component></div>
+              <p class="small muted" anvil:name="guest_line">Nothing here was sent anywhere. With a <a href="#auth/signup">free account</a> you can keep the talk and your message, only for yourself.</p>
+              <div class="sy-notes" anvil:name="model_box"><h3>One way to write it</h3><p anvil:dom-node="model"></p><p class="small muted">An example, not a template. Yours should sound like you.</p></div>
+            </section>
+          </div>
+          <details class="pf-rules"><summary>The rules of the conversation</summary><dl><anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="Product_Expert.Items.RuleRow" prop:role='[]'></anvil-component></dl></details>
+        </div>
+
+        <div class="sr-empty" anvil:name="missing_part"><p>That conversation doesn&rsquo;t exist.</p><a class="ui-btn primary" href="#room">Interview room</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,27 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><p class="muted" anvil:dom-node="where"></p><h1 anvil:dom-node="title"></h1></div></header>
+      <div class="ui-wrap">
+        <div anvil:name="body_part">
+          <div class="sy-main">
+            <section><anvil-component type="RepeatingPanel" name="what_panel" prop:item_template="Product_Expert.Items.Para" prop:role='["jb-prose"]'></anvil-component>
+              <div class="jb-two"><div><h2 class="pf-h">What it gave</h2><p anvil:dom-node="gain"></p></div><div><h2 class="pf-h">What it cost</h2><p anvil:dom-node="cost"></p></div></div>
+              <h2 class="pf-h jb-gap-top">Things to ask</h2><anvil-component type="RepeatingPanel" name="look_panel" prop:item_template="Product_Expert.Items.WhatRow" prop:role='[]'></anvil-component>
+              <h2 class="pf-h jb-gap-top">Sources</h2><anvil-component type="RepeatingPanel" name="sources_panel" prop:item_template="Product_Expert.Items.SourceLink" prop:role='[]'></anvil-component><p class="small muted" anvil:dom-node="checked"></p>
+              <p>Taught in <a anvil:dom-node="mod"></a>.</p>
+            </section>
+            <section><p class="sy-ask jb-mid" anvil:dom-node="ask"></p>
+              <h2 class="pf-h" anvil:dom-node="count"></h2>
+              <anvil-component type="RepeatingPanel" name="comments_panel" prop:item_template="Product_Expert.Items.CommentRow" prop:role='["pf-list"]'></anvil-component>
+              <div anvil:name="guest_box" class="jb-gap-top"><p anvil:dom-node="guest"></p><a class="ui-btn primary" href="#auth">Sign in</a></div>
+              <div anvil:name="write_box" class="jb-gap-top"><label class="ui-field"><span>Your answer</span><anvil-component type="TextArea" name="comment_box" prop:placeholder="What would you have done, and why?"></anvil-component></label><p class="small muted" anvil:dom-node="as"></p><anvil-component type="Button" name="send_button" prop:text="Post it" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+            </section>
+          </div>
+          <section class="pf-sec" anvil:name="others_box"><h2>Earlier weeks</h2><anvil-component type="RepeatingPanel" name="others_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+        </div>
+        <div class="sr-empty" anvil:name="missing_part"><p>There is no teardown at this address, or it isn&rsquo;t out yet.</p><a class="ui-btn primary" href="#teardown">This week&rsquo;s teardown</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

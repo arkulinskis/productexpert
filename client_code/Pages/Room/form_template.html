@@ -1,0 +1,62 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>Interview room</h1>
+        <p class="pf-lead">Answer first. Then see what a panel for a director&rsquo;s job listens for, and tick what you really said.</p></div></header>
+      <div class="ui-wrap">
+        <div anvil:name="index_part">
+          <div class="sy-main">
+            <section><h2 class="pf-h">Three questions, about ten minutes</h2>
+              <anvil-component type="RepeatingPanel" name="areas_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component>
+              <p class="jb-weak" anvil:dom-node="weak"><span anvil:dom-node="weak_text"></span><a anvil:dom-node="weak_link"></a></p>
+              <details class="pf-rules jb-tight"><summary>Pick one question yourself</summary><anvil-component type="RepeatingPanel" name="all_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></details>
+            </section>
+            <section><h2 class="pf-h">Hard conversations</h2>
+              <p class="muted">You choose each sentence. They answer to what you said, by rules you can read afterwards.</p>
+              <anvil-component type="RepeatingPanel" name="talks_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component>
+              <p class="small muted">Practice, not HR or legal advice.</p>
+            </section>
+          </div>
+          <div class="sy-main jb-more">
+            <section anvil:name="gaps_box"><h2 class="pf-h">You have no story for these yet</h2><anvil-component type="RepeatingPanel" name="gaps_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+            <section anvil:name="answers_box"><h2 class="pf-h">Your answers</h2><anvil-component type="RepeatingPanel" name="answers_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component><p class="small muted">Only you can see them.</p></section>
+          </div>
+          <p class="small muted" anvil:name="guest_note">You can practise without an account. Nothing you write is kept then. <a href="#auth/signup">Make a free account</a> to keep your answers and see your weakest area.</p>
+          <p class="small muted">The questions are ours. The shape of a panel was checked against <a anvil:dom-node="src" target="_blank" rel="noopener">an interview guide written for the people who hire directors</a>.</p>
+        </div>
+
+        <div class="jb-room" anvil:name="ask_part">
+          <p class="muted" anvil:dom-node="where"></p>
+          <h2 class="sy-ask" anvil:dom-node="ask"></h2>
+          <div anvil:name="answer_part">
+            <div class="jb-clock"><b class="jb-time" anvil:dom-node="time" role="timer" aria-live="off">0:00</b><p class="muted" anvil:dom-node="hint"></p></div>
+            <div anvil:name="answer_field"><anvil-component type="TextArea" name="answer_box" prop:placeholder="Start with your answer, then the reason."></anvil-component></div>
+            <p class="small muted" anvil:name="fits_box"><span anvil:dom-node="fits"></span> <a href="#stories" anvil:dom-node="fits_link">Write one in the Story Bank</a></p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="done_button" prop:text="I have finished" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Button" name="talk_button" prop:text="Say it aloud instead" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="leave_button" prop:text="Leave" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+          </div>
+          <div anvil:name="told_part">
+            <p class="muted" anvil:dom-node="took"></p>
+            <h3 class="pf-h" anvil:dom-node="told_head" tabindex="-1">What they want to find out</h3>
+            <p class="jb-really" anvil:dom-node="really"></p>
+            <h3 class="pf-h">Tick what you really said</h3>
+            <anvil-component type="Product_Expert.Components.Rubric" name="rubric"></anvil-component>
+            <div class="jb-two"><div><h3 class="pf-h">What loses the room</h3><anvil-component type="RepeatingPanel" name="flags_panel" prop:item_template="Product_Expert.Items.WhatRow" prop:role='[]'></anvil-component></div>
+              <div><h3 class="pf-h">They ask next</h3><p class="jb-then" anvil:dom-node="then"></p></div></div>
+            <p>Read more in <a anvil:dom-node="mod"></a>.</p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="save_button" prop:text="Save, next question" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Button" name="next_button" prop:text="Next without saving" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+            <p class="small muted" anvil:name="guest_line">Your answer isn&rsquo;t kept without an account. <a href="#auth/signup">Make a free one</a></p>
+          </div>
+        </div>
+
+        <div class="jb-room" anvil:name="read_part">
+          <p class="muted" anvil:dom-node="r_when"></p>
+          <h2 class="sy-ask" anvil:dom-node="r_ask"></h2>
+          <p class="jb-text" anvil:dom-node="r_text"></p>
+          <anvil-component type="Product_Expert.Components.Rubric" name="old_rubric"></anvil-component>
+          <div class="ui-row pf-actions"><anvil-component type="Button" name="back_button" prop:text="Back" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component></div>
+        </div>
+        <anvil-component type="Timer" name="clock" prop:interval="0"></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

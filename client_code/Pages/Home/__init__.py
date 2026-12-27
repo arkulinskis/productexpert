@@ -82,6 +82,7 @@ class Home(HomeTemplate):
         self._practice(d.get("check"), d.get("loop"))
         self._portfolio(d.get("portfolio"))
         self._second(d.get("second"))
+        self._decision(d.get("decision"))
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
         self.no_honour.visible = not d["honour"]
         self.honour_panel.visible = bool(d["honour"])
@@ -103,10 +104,17 @@ class Home(HomeTemplate):
 
     def _second(self, x):
         n = self.dom_nodes
-        n["second_val"].hidden = not x
+        n["second_link"].hidden = not x
         if x:  # how many marks the member has not opened yet
             px.set_text(n["second_sub"], "New marks on an answer you shared.")
             px.set_text(n["second_val"], "%d new" % x)
+
+    def _decision(self, x):
+        n = self.dom_nodes
+        n["decision_link"].hidden = not x
+        if x:  # a decision from 60 days ago: what happened?
+            px.set_text(n["decision_sub"], "What came of \u201c%s\u201d?" % x["title"])
+            px.set_text(n["decision_val"], "%d due" % x["n"])
 
     def _practice(self, c, lp):
         n = self.dom_nodes

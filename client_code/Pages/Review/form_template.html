@@ -1,0 +1,36 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>Have your case read</h1>
+        <p class="pf-lead">Send one case of your own. The person who runs Product Expert reads it and writes back: what holds, what a panel would ask, and what to change first.</p></div></header>
+      <div class="ui-wrap">
+        <div class="sy-main" anvil:name="offer_part">
+          <section anvil:name="offer_box">
+            <p class="pf-big jb-price" anvil:dom-node="price"></p><p class="pf-verdict" anvil:dom-node="left"></p>
+            <p anvil:dom-node="days"></p>
+            <div anvil:dom-node="refund_row"><h2 class="pf-h">If it doesn&rsquo;t work out</h2><p class="jb-text" anvil:dom-node="refund"></p></div>
+            <p class="ui-note" anvil:dom-node="test">Test mode: Stripe takes no real money at the moment.</p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="new_button" prop:text="Write your case" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component></div>
+            <p anvil:name="guest_line"><a class="ui-btn primary" href="#auth/signup">Make a free account first</a></p>
+          </section>
+          <section><div anvil:name="items_box"><h2 class="pf-h">Your cases</h2><anvil-component type="RepeatingPanel" name="items_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+            <h2 class="pf-h jb-gap-top">Who sees it</h2><p>You, and the person who writes the review. Leave out names, customers and figures your employer would not want shared: change them, and say that you did.</p>
+            <p>It is one person&rsquo;s written opinion. It isn&rsquo;t a reference, and it promises no job.</p></section>
+        </div>
+        <div class="sy-edit" anvil:name="edit_part">
+          <div class="ui-stack"><label class="ui-field"><span>Title</span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
+            <label class="ui-field"><span>The one question you want answered</span><anvil-component type="TextArea" name="question_box" prop:placeholder="Would you have stopped it earlier?"></anvil-component></label>
+            <label class="ui-field"><span>The case: the situation, what you decided, how it went. Half a page to five pages.</span><anvil-component type="TextArea" name="case_box"></anvil-component></label></div>
+          <aside class="sy-side"><p class="small muted">Only you and the reviewer can read this. You can delete it at any time.</p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="pay_button" prop:text="Save and pay" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="save_button" prop:text="Save for later" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="drop_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component></div></aside>
+        </div>
+        <div class="sy-main" anvil:name="read_part">
+          <section><p class="muted" anvil:dom-node="r_status"></p><h2 class="sy-ask jb-mid" anvil:dom-node="r_title"></h2><div anvil:dom-node="r_review_box"><h3 class="pf-h">The review</h3><p class="jb-text" anvil:dom-node="r_review"></p></div>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="go_pay_button" prop:text="Go on to payment" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="read_back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="erase_button" prop:text="Delete my case" prop:role='["btn", "btn-danger"]'></anvil-component></div></section>
+          <section><h3 class="pf-h">Your question</h3><p class="jb-text" anvil:dom-node="r_question"></p><h3 class="pf-h">Your case</h3><p class="jb-text" anvil:dom-node="r_case"></p></section>
+        </div>
+        <div class="sr-empty" anvil:name="closed_part"><p>Written reviews aren&rsquo;t open at the moment. A colleague can mark your answer in the Second Reader, for free.</p><a class="ui-btn primary" href="#second">Second Reader</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

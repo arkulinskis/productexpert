@@ -19,6 +19,7 @@ class Studio(StudioTemplate):
       #studio                    practice briefs (get_studio_briefs), "My own" document types, the member's saved docs
       #studio/own/<kind>         My own: drafts live in this browser (UI.store) and NOTHING is sent to the server
       #studio/practice/<brief>   a practice brief: write, red-pen (in the browser), Save (members) -> the model answer
+      #studio/paste              paste a finished one-pager: what isn't on the page (Items/PasteCheck, client_code/pastekit.py)
       #studio/doc/<id>           a saved practice doc (owner only, get_studio_doc)
     Red pen it -> grade + notes; .md download and Print include the notes."""
 
@@ -46,6 +47,8 @@ class Studio(StudioTemplate):
             self._open_practice(args[1])
         elif args[0] == "doc" and len(args) > 1:
             self._open_doc(args[1])
+        elif args[0] == "paste":
+            self._paste(args[1] if len(args) > 1 else None)
         else:
             self._index()
 
@@ -54,6 +57,7 @@ class Studio(StudioTemplate):
         self.index_part.visible = view == "index"
         self.edit_part.visible = view == "edit"
         self.missing_part.visible = view == "missing"
+        self.paste_part.visible = view == "paste"
 
     def _index(self):
         self.hero.set(fig="strategy", title="Red Pen Studio",
@@ -73,6 +77,15 @@ class Studio(StudioTemplate):
             self.no_docs.visible = not docs
             self.docs_panel.visible = bool(docs)
         self._show("index")
+
+    def _paste(self, doc_id):
+        from ...Items.PasteCheck import PasteCheck
+        px.title("What isn't on the page")
+        self.hero.set(fig="strategy", title="What isn\u2019t on the page?", crumbs=[["#studio", "Red Pen Studio"], [None, "Paste a one-pager"]],
+                      lead="Paste a strategy you have already written. You see which of ten things a one-pager needs are there, with your own sentence as proof, and which are not.")
+        r = state.call("get_studio_doc", doc_id) if doc_id and state.me() else None
+        self.paste_panel.add_component(PasteCheck(doc=r["doc"] if r else None))
+        self._show("paste")
 
     def _setup_editor(self, kind, mode):
         self._kind, self._mode = kind, mode

@@ -11,7 +11,7 @@ class LabCard(LabCardTemplate):
         super().__init__(**properties)
         x = self.item
         n = self.dom_nodes
-        n["a"].setAttribute("href", "#labs/" + x["id"])
+        n["a"].setAttribute("href", x.get("href") or "#labs/" + x["id"])
         n["fig"].innerHTML = px.fig(x.get("fig"))
         n["where"].textContent = x.get("track_title") or ""
         n["title"].textContent = x.get("title") or ""

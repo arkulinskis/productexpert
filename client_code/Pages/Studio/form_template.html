@@ -15,6 +15,10 @@
             <h2>Your own document</h2>
             <p class="muted">Paste your real strategy or roadmap. <b>It stays in this browser: nothing is sent to us.</b></p>
             <div class="sd-own">
+              <a class="ui-card sd-own-card" href="#studio/paste">
+                <i class="ic ic-copy"></i>
+                <span><b>Paste a one-pager</b><small>Already written? See which of ten things aren&rsquo;t on the page.</small></span>
+              </a>
               <a class="ui-card sd-own-card" href="#studio/own/strategy">
                 <i class="ic ic-scale"></i>
                 <span><b>Strategy one-pager</b><small>Diagnosis, guiding policy, actions, what you won&rsquo;t do, measures and risks.</small></span>
@@ -26,7 +30,7 @@
             </div>
           </section>
           <section class="sd-sec" anvil:name="mine_part">
-            <h2>Your saved practice documents</h2>
+            <h2>Your saved documents</h2>
             <anvil-component type="RepeatingPanel" name="docs_panel" prop:item_template="Product_Expert.Items.StudioDocRow" prop:role='["sd-docs"]'></anvil-component>
             <p class="muted small" anvil:name="no_docs">Nothing saved yet. Save a practice brief to see the model answer and earn 10 XP the first time you reach a B.</p>
           </section>
@@ -39,6 +43,8 @@
             </ul>
           </section>
         </div>
+
+        <div anvil:name="paste_part"><anvil-component type="LinearPanel" name="paste_panel"></anvil-component></div>
 
         <div class="sd-edit" anvil:name="edit_part">
           <div class="ui-card sd-brief no-print" anvil:name="brief_box">

@@ -1,0 +1,29 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>How big is your job now?</h1>
+        <p class="pf-lead">Eight questions about what you decide and answer for today. You see where a director&rsquo;s job is bigger, and what to read first.</p></div></header>
+      <div class="ui-wrap">
+        <div anvil:name="ask_part">
+          <anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="Product_Expert.Items.LevelAsk" prop:role='["jb-asks"]'></anvil-component>
+          <div class="ui-row pf-actions"><anvil-component type="Button" name="compare_button" prop:text="Compare with a director" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><span class="muted" anvil:dom-node="left" role="status"></span></div>
+        </div>
+        <div anvil:name="result_part">
+          <h2 class="sy-ask" anvil:dom-node="head" tabindex="-1"></h2><p class="pf-lead" anvil:dom-node="sub"></p>
+          <div class="sy-main jb-more">
+            <section><h2 class="pf-h">Side by side, widest gap first</h2><anvil-component type="RepeatingPanel" name="gaps_panel" prop:item_template="Product_Expert.Items.LevelGap" prop:role='["pf-list"]'></anvil-component></section>
+            <section class="jb-stick"><h2 class="pf-h">Do these three first</h2><anvil-component type="RepeatingPanel" name="mods_panel" prop:item_template="Product_Expert.Items.ModuleLink" prop:role='["pf-list"]'></anvil-component>
+              <p class="muted" anvil:name="no_mods">You have completed every module we would send you to.</p>
+              <div class="ui-row pf-actions"><anvil-component type="Button" name="save_button" prop:text="Keep this map" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="change_button" prop:text="Change my answers" prop:role='["btn"]'></anvil-component></div>
+              <p class="small muted" anvil:name="guest_line">Your answers stay in this browser. With a <a href="#auth/signup">free account</a> you can keep a map and compare it later.</p>
+              <p class="small muted">The <a href="#check">Readiness Check</a> looks at your judgement. This looks at the size of your job. Missed calls there move a side up here.</p>
+              <div anvil:name="maps_box"><h2 class="pf-h jb-gap-top">Maps you kept</h2><anvil-component type="RepeatingPanel" name="maps_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+            </section>
+          </div>
+        </div>
+        <details class="pf-rules"><summary>How this is worked out</summary><anvil-component type="RepeatingPanel" name="how_panel" prop:item_template="Product_Expert.Items.WhatRow" prop:role='[]'></anvil-component>
+          <p>What a director answers for was checked against one public job description: <a anvil:dom-node="src" target="_blank" rel="noopener"></a>. <span anvil:dom-node="src_when"></span></p></details>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

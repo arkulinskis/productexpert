@@ -74,11 +74,22 @@
           </div>
           <div class="hm-col">
             <section class="px-panel">
-              <header><h2>Practise the job</h2></header>
+              <header><h2>Practise the job</h2><a class="small" href="#practice">All of it</a></header>
               <div class="body hm-pr">
-                <a class="hm-pr-row" href="#second" anvil:dom-node="second_link">
-                  <span class="grow"><b>Second Reader</b><small anvil:dom-node="second_sub">Let a colleague mark one of your written answers.</small></span>
+                <a class="hm-pr-row" href="#decisions" anvil:dom-node="decision_link" hidden>
+                  <span class="grow"><b>Time to look back</b><small anvil:dom-node="decision_sub"></small></span>
+                  <span class="hm-pr-val" anvil:dom-node="decision_val"></span>
+                </a>
+                <a class="hm-pr-row" href="#second" anvil:dom-node="second_link" hidden>
+                  <span class="grow"><b>Second Reader</b><small anvil:dom-node="second_sub"></small></span>
                   <span class="hm-pr-val" anvil:dom-node="second_val"></span>
+                </a>
+                <a class="hm-pr-row" href="#room">
+                  <span class="grow"><b>Interview room</b><small>One question at a time, and hard conversations with your own team.</small></span>
+                </a>
+                <a class="hm-pr-row" href="#loop" anvil:dom-node="loop_link">
+                  <span class="grow"><b>Interview Day</b><small anvil:dom-node="loop_sub">A timed four-round mock director loop.</small></span>
+                  <span class="hm-pr-val" anvil:dom-node="loop_val"></span>
                 </a>
                 <a class="hm-pr-row" href="#stories">
                   <span class="grow"><b>Story Bank</b><small>Your own work, ready for the interview.</small></span>
@@ -86,13 +97,6 @@
                 <a class="hm-pr-row" href="#check" anvil:dom-node="check_link">
                   <span class="grow"><b>Readiness Check</b><small anvil:dom-node="check_sub">20 calls in 3 minutes: see where your judgement stands.</small></span>
                   <span class="hm-pr-val" anvil:dom-node="check_val"></span>
-                </a>
-                <a class="hm-pr-row" href="#loop" anvil:dom-node="loop_link">
-                  <span class="grow"><b>Interview Day</b><small anvil:dom-node="loop_sub">A timed four-round mock director loop.</small></span>
-                  <span class="hm-pr-val" anvil:dom-node="loop_val"></span>
-                </a>
-                <a class="hm-pr-row" href="#studio">
-                  <span class="grow"><b>Red Pen Studio</b><small>Sourced margin notes on a strategy one-pager or an outcome roadmap.</small></span>
                 </a>
               </div>
             </section>

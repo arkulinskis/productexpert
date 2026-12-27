@@ -1,0 +1,11 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>From people who hire directors</h1>
+        <p class="pf-lead">Real people, their own words, shown with their permission.</p></div></header>
+      <div class="ui-wrap"><anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="Product_Expert.Items.NoteCard" prop:role='["pf-list"]'></anvil-component>
+        <div class="sr-empty" anvil:name="empty_part"><p>There are none yet. We only show people who have agreed to it.</p><a class="ui-btn primary" href="#room">Interview room</a></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

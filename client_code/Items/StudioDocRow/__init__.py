@@ -14,8 +14,12 @@ class StudioDocRow(StudioDocRowTemplate):
         n = self.dom_nodes
         n["a"].setAttribute("href", "#studio/doc/" + d["id"])
         n["title"].textContent = d.get("title") or "Untitled"
-        n["sub"].textContent = "%s · %d/100 · %s" % ("Strategy one-pager" if d["kind"] == "strategy" else "Outcome roadmap",
+        paste = d["kind"] == "paste"
+        if paste:
+            n["a"].setAttribute("href", "#studio/paste/" + d["id"])
+        n["sub"].textContent = "Pasted one-pager · %s" % px.date(d.get("updated"), "short") if paste else "%s · %d/100 · %s" % ("Strategy one-pager" if d["kind"] == "strategy" else "Outcome roadmap",
                                                      d.get("score") or 0, px.date(d.get("updated"), "short"))
+        n["grade"].hidden = paste
         n["grade"].textContent = d.get("grade") or "-"
         n["grade"].className = "sd-mini g-" + (d.get("grade") or "D")
         state.set_control_attr(self.delete_button, "aria-label", "Delete " + (d.get("title") or "this document"))

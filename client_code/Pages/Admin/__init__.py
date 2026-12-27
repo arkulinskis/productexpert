@@ -3,7 +3,7 @@ from anvil import *
 from ._anvil_designer import AdminTemplate
 from ... import state
 
-TABS = ["overview", "credentials", "feedback", "users", "demo"]
+TABS = ["overview", "credentials", "feedback", "users", "reviews", "comments", "notes", "demo"]
 
 
 class Admin(AdminTemplate):
@@ -16,11 +16,11 @@ class Admin(AdminTemplate):
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "credentials": self.credentials_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "demo": self.demo_part}
+                 "users": self.users_part, "demo": self.demo_part, "reviews": self.more_part, "comments": self.more_part, "notes": self.more_part}
         tabs = {"overview": self.tab_overview, "credentials": self.tab_credentials, "feedback": self.tab_feedback,
-                "users": self.tab_users, "demo": self.tab_demo}
+                "users": self.tab_users, "demo": self.tab_demo, "reviews": self.tab_reviews, "comments": self.tab_comments, "notes": self.tab_notes}
         for name in TABS:
-            parts[name].visible = name == self.tab
+            parts[name].visible = parts[name] is parts[self.tab]
             tabs[name].classes["on"] = name == self.tab
             state.set_attr(tabs[name], "aria-current", "page" if name == self.tab else None)
         state.set_control_attr(self.search_box, "aria-label", "Search people")
@@ -116,6 +116,19 @@ class Admin(AdminTemplate):
     @handle("search_button", "click")
     def search_button_click(self, **event_args):
         self._users(self.search_box.text)
+
+    # ---- written reviews, teardown comments, hiring managers: each its own form
+    def _reviews(self):
+        from ...Items.AdminReviews import AdminReviews
+        self.more_panel.add_component(AdminReviews())
+
+    def _comments(self):
+        from ...Items.AdminComments import AdminComments
+        self.more_panel.add_component(AdminComments())
+
+    def _notes(self):
+        from ...Items.AdminNotes import AdminNotes
+        self.more_panel.add_component(AdminNotes())
 
     # ---- demo data
     def _demo(self):

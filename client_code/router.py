@@ -36,6 +36,15 @@ PAGES = {
     "portfolio": (None, "The Portfolio"),
     "stories": ("user", "Story Bank"),
     "second": (None, "Second Reader"),
+    "room": (None, "Interview room"),
+    "talk": (None, "Hard conversations"),
+    "budget": (None, "Budget and headcount lab"),
+    "level": (None, "Level map"),
+    "decisions": ("user", "Decision journal"),
+    "teardown": (None, "Weekly teardown"),
+    "review": (None, "Have your case read"),
+    "notes": (None, "From people who hire directors"),
+    "practice": ("user", "Practice"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
@@ -116,6 +125,33 @@ def _form(name):
     if name == "second":
         from .Pages.Second import Second
         return Second
+    if name == "room":
+        from .Pages.Room import Room
+        return Room
+    if name == "talk":
+        from .Pages.Talk import Talk
+        return Talk
+    if name == "budget":
+        from .Pages.Budget import Budget
+        return Budget
+    if name == "level":
+        from .Pages.Level import Level
+        return Level
+    if name == "decisions":
+        from .Pages.Decisions import Decisions
+        return Decisions
+    if name == "teardown":
+        from .Pages.Teardown import Teardown
+        return Teardown
+    if name == "review":
+        from .Pages.Review import Review
+        return Review
+    if name == "notes":
+        from .Pages.Notes import Notes
+        return Notes
+    if name == "practice":
+        from .Pages.Practice import Practice
+        return Practice
     from .Pages.Admin import Admin
     return Admin
 

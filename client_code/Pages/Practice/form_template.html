@@ -1,0 +1,14 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>Practice</h1><p class="pf-lead">What do you need today?</p></div></header>
+      <div class="ui-wrap jb-hub">
+        <section><h2 class="pf-h">I have an interview soon</h2><anvil-component type="RepeatingPanel" name="soon_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+        <section><h2 class="pf-h">I want to know where I stand</h2><anvil-component type="RepeatingPanel" name="where_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+        <section><h2 class="pf-h">I want to practise the job</h2><anvil-component type="RepeatingPanel" name="job_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+        <section><h2 class="pf-h">I&rsquo;m working on something real</h2><anvil-component type="RepeatingPanel" name="work_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+        <section><h2 class="pf-h">I have five minutes to read</h2><anvil-component type="RepeatingPanel" name="read_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

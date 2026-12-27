@@ -4,7 +4,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import LabsTemplate
-from ... import px, state
+from ... import px, router, state
 
 
 class Labs(LabsTemplate):
@@ -23,7 +23,7 @@ class Labs(LabsTemplate):
     def _all(self):
         self.lab_box.visible, self.missing_box.visible = False, False
         self.hero.set(fig="metrics", title="Labs: feel the numbers",
-                      lead="Small simulators for the ideas that are easier to understand with your hands: experiment peeking, metric trees, cohorts and growth accounting, price research and unit economics.",
+                      lead="Small simulators for the ideas that are easier to understand with your hands: experiment peeking, metric trees, cohorts and growth accounting, price research, unit economics and a budget cut.",
                       crumbs=[["#tracks", "Programs"], [None, "Labs"]])
         d = anvil.server.call("get_labs")
         self.labs_panel.items = d["labs"]
@@ -37,6 +37,9 @@ class Labs(LabsTemplate):
             return
         self.missing_box.visible = False
         x = r["lab"]
+        if x.get("href"):  # a lab with a page of its own
+            router.go(x["href"].lstrip("#"))
+            return
         self.signed_in = r["signed_in"]
         px.title(x["title"])
         self.hero.set(fig=x["fig"], title=x["title"], lead=x["blurb"],

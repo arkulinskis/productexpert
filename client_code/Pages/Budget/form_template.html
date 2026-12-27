@@ -1,0 +1,32 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><p class="pf-crumb"><a href="#labs">Labs</a></p><h1>Find $1.8 million</h1>
+        <p class="pf-lead">You run Quayside, software for marinas. It is made up; the sums are not. The company missed its plan, and your line has to cost 20% less a year: $7.2 million instead of $9 million. Decide where it comes from. Then tell the 48 people who work on it.</p></div></header>
+      <div class="ui-wrap">
+        <dl class="jb-bar"><div anvil:dom-node="left_box"><dd anvil:dom-node="found"></dd><dt anvil:dom-node="left"></dt></div><div><dd anvil:dom-node="jobs"></dd><dt>people lose their job</dt></div><div><dd anvil:dom-node="risk"></dd><dt>a year lost or at risk</dt></div><div><dd anvil:dom-node="new"></dd><dt anvil:dom-node="new_label"></dt></div></dl>
+        <p class="jb-care" anvil:dom-node="care"></p>
+        <div class="sy-main">
+          <section><h2 class="pf-h">People</h2><anvil-component type="RepeatingPanel" name="teams_panel" prop:item_template="Product_Expert.Items.StepRow" prop:role='["pf-list"]'></anvil-component></section>
+          <section><h2 class="pf-h">Other spending: how much to cut</h2><anvil-component type="RepeatingPanel" name="spend_panel" prop:item_template="Product_Expert.Items.StepRow" prop:role='["pf-list"]'></anvil-component>
+            <h2 class="pf-h jb-gap-top">What follows</h2><div aria-live="polite"><anvil-component type="RepeatingPanel" name="says_panel" prop:item_template="Product_Expert.Items.WhatRow" prop:role='[]'></anvil-component></div>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="reset_button" prop:text="Start again" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+            <div anvil:name="runs_box"><h2 class="pf-h jb-gap-top">Plans you kept</h2><anvil-component type="RepeatingPanel" name="runs_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+          </section>
+        </div>
+        <p class="muted" anvil:name="not_yet">When you have found the $1.8 million, you write what your team reads.</p>
+        <section class="pf-sec" anvil:name="write_part"><h2>Now tell them</h2><p anvil:dom-node="question"></p>
+          <div class="sy-edit"><label class="ui-field"><span class="ui-sr">Your message</span><anvil-component type="TextArea" name="message_box" prop:placeholder="What happens, to whom, why, and what stops."></anvil-component></label>
+            <div><anvil-component type="RepeatingPanel" name="checks_panel" prop:item_template="Product_Expert.Items.CheckRow" prop:role='[]'></anvil-component><p class="small muted" anvil:dom-node="check_note"></p>
+              <div class="ui-row pf-actions"><anvil-component type="Button" name="save_button" prop:text="Keep plan and message" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="compare_button" prop:text="Compare with other plans" prop:role='["btn"]'></anvil-component></div>
+              <p class="small muted" anvil:name="guest_line">This stays in your browser. With a <a href="#auth/signup">free account</a> you can keep it.</p></div></div>
+        </section>
+        <section class="pf-sec" anvil:name="compare_box"><h2 anvil:dom-node="cmp_head" tabindex="-1">Your plan beside three others</h2><p class="muted">None of the three is the right answer. Each one pays somewhere else.</p>
+          <anvil-component type="RepeatingPanel" name="compare_panel" prop:item_template="Product_Expert.Items.PlanCompare" prop:role='["pf-list"]'></anvil-component>
+          <div class="sy-notes"><h3>A message for the last of the three plans</h3><p anvil:dom-node="model"></p><p class="small muted">An example. The dates and names are made up, like the company.</p></div>
+        </section>
+        <details class="pf-rules"><summary>How the numbers are worked out</summary><dl><anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="Product_Expert.Items.RuleRow" prop:role='[]'></anvil-component></dl></details>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

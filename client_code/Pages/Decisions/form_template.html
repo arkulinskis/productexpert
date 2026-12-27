@@ -1,0 +1,57 @@
+<anvil-form layout="Product_Expert.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="jb">
+      <header class="pf-top"><div class="ui-wrap"><h1>Decision journal</h1>
+        <p class="pf-lead">Write down what you decided and what you expect. In 60 days this page asks what happened. Judgement grows in the difference.</p></div></header>
+      <div class="ui-wrap">
+        <div anvil:name="list_part">
+          <div anvil:name="due_box" class="jb-due"><h2 class="pf-h">Time to look back</h2><anvil-component type="RepeatingPanel" name="due_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+          <div class="ui-row pf-actions"><anvil-component type="Button" name="new_button" prop:text="Write down a decision" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component></div>
+          <div class="sr-empty" anvil:name="empty_note"><p>Start with one you made this week, while you still remember what you were unsure about. A small one is fine: a feature you dropped, a price, a hire.</p></div>
+          <div class="sy-main jb-more">
+            <section>
+              <div anvil:name="open_box"><h2 class="pf-h">Waiting</h2><anvil-component type="RepeatingPanel" name="open_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+              <div anvil:name="done_box"><h2 class="pf-h jb-gap-top">Looked back</h2><anvil-component type="RepeatingPanel" name="done_panel" prop:item_template="Product_Expert.Items.LineRow" prop:role='["pf-list"]'></anvil-component></div>
+            </section>
+            <section anvil:name="tally_box"><h2 class="pf-h" anvil:dom-node="tally_head"></h2><p anvil:dom-node="tally"></p>
+              <p class="small muted">Only you can see this journal. Leave out names and figures your employer would not want written down. No emails: the date shows here and on Home.</p></section>
+          </div>
+        </div>
+
+        <div class="sy-edit" anvil:name="edit_part">
+          <div class="ui-stack"><h2 class="pf-h" anvil:dom-node="edit_head"></h2>
+            <label class="ui-field"><span>In a few words</span><anvil-component type="TextBox" name="title_box" prop:placeholder="One onboarding for all plans"></anvil-component></label>
+            <label class="ui-field"><span>What did you decide?</span><anvil-component type="TextArea" name="choice_box" prop:placeholder="And what did you give up for it?"></anvil-component></label>
+            <label class="ui-field"><span>Why?</span><anvil-component type="TextArea" name="why_box" prop:placeholder="What you knew, and what you didn\u2019t."></anvil-component></label>
+            <label class="ui-field"><span>What do you expect to have happened in 60 days?</span><anvil-component type="TextArea" name="expected_box" prop:placeholder="Something you could check. A number, if you have one."></anvil-component></label>
+          </div>
+          <aside class="sy-side">
+            <label class="ui-field"><span>How sure are you?</span><anvil-component type="DropDown" name="sure_box"></anvil-component></label>
+            <label class="ui-field"><span>Decided on</span><input type="date" class="jb-date" anvil:dom-node="decided"></label>
+            <p class="small muted" anvil:dom-node="edit_note"></p>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="save_button" prop:text="Write it down" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="edit_delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component></div>
+          </aside>
+        </div>
+
+        <div class="sy-main" anvil:name="look_part">
+          <section><p class="muted" anvil:dom-node="l_when"></p><h2 class="sy-ask jb-mid" anvil:dom-node="l_title"></h2>
+            <h3 class="jb-lab">You decided</h3><p class="jb-text" anvil:dom-node="l_choice"></p>
+            <h3 class="jb-lab">Because</h3><p class="jb-text" anvil:dom-node="l_why"></p>
+            <h3 class="jb-lab">You expected</h3><p class="jb-text jb-exp" anvil:dom-node="l_expected"></p></section>
+          <section>
+            <div anvil:name="wait_box"><p anvil:dom-node="l_wait"></p><div class="ui-row"><anvil-component type="Button" name="date_button" prop:text="Put the date in my calendar" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="sooner_button" prop:text="I already know" prop:role='["btn", "btn-ghost"]'></anvil-component></div></div>
+            <div class="ui-stack" anvil:name="look_form">
+              <label class="ui-field"><span>What happened?</span><anvil-component type="TextArea" name="happened_box"></anvil-component></label>
+              <label class="ui-field"><span>Compared with what you expected</span><anvil-component type="DropDown" name="went_box"></anvil-component></label>
+              <label class="ui-field" anvil:name="again_field"><span>Knowing only what you knew then, would you decide the same?</span><anvil-component type="DropDown" name="again_box"></anvil-component></label>
+              <label class="ui-field"><span>What do you do differently next time? (you can leave this empty)</span><anvil-component type="TextArea" name="learned_box"></anvil-component></label>
+              <div><anvil-component type="Button" name="look_button" prop:text="Keep this" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+            </div>
+            <div anvil:name="look_done"><h2 class="pf-h" anvil:dom-node="d_head"></h2><p class="jb-text" anvil:dom-node="d_happened"></p><p anvil:dom-node="d_again"></p><div anvil:dom-node="d_learned_row"><h3 class="jb-lab">Next time</h3><p class="jb-text" anvil:dom-node="d_learned"></p></div></div>
+            <div class="ui-row pf-actions"><anvil-component type="Button" name="look_back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger"]'></anvil-component></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
