@@ -130,6 +130,13 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   the hidden truth of an untested bet), Landscape component (px-nd.js; label buttons are the keyboard way in), Story Bank
   (storykit.py rules, Stories.py), Second Reader (SecondReader.py; get_second_read must never send the owner's marks, the
   model answer or an email), CasePages.py (/casebook, /case/<id>). CSS for all of it, and for Home, is px-nd.css.
+- **Round 2 features (2026-12-27)**: rules live in small pure client modules that the server imports too (talkkit, budgetkit, levelkit, pastekit, wordcheck):
+  change them there and run test_server.py, which works the budget sums out a second time. Pages: Room, Talk, Budget, Level, Decisions, Teardown, Review,
+  Notes, Practice. CSS prefix `jb-` at the end of px-nd.css. A TextBox of type "number" gives an int in the browser (the mock doesn't show it).
+- **More teardowns**: add dicts to content_teardowns.py, one per Monday, only from sources you have opened; the date decides what is shown. Neutral words.
+- **Written reviews** (Reviews.py): settings in app_settings "review"; _reserve writes that row first, which is what stops two people taking the last place.
+  No webhook: Stripe is asked whenever the page or the admin list is opened. Never show a case to anyone but its author and an admin.
+- **Hiring manager notes**: real people only. Never write an example.
 - **Answers after writing**: Curriculum.challenge_public sends no model answer or rubric. reveal_challenge / reveal_exam
   send them after an answer is handed in; reveal_exam stores that answer and it is the one that counts; an Interview Day
   round left empty gets none. Keep it so in anything new.

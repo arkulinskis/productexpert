@@ -148,6 +148,8 @@ def result(plan):
 def money(k):
     """Thousands of dollars -> '$150k' or '$1.85m'."""
     k = int(round(k))
+    if not k:
+        return "$0"
     if abs(k) < 1000:
         return "%s$%dk" % ("-" if k < 0 else "", abs(k))
     return "%s$%sm" % ("-" if k < 0 else "", ("%.3f" % (abs(k) / 1000.0)).rstrip("0").rstrip("."))

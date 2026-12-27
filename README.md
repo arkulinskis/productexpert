@@ -101,6 +101,24 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 - **Second Reader** (`#second`, `#second/<code>`, 2026-12-26): send one written answer through a link. The reader needs no
   account and sees the case, the answer and the criteria; not your marks, the model answer or your email, and your name only
   if you tick it. Links can be switched off or deleted. One open link is free.
+- **Practice** (`#practice`): every way to practise, sorted by what you need today. The account menu has this one link.
+- **Interview room** (`#room`, 2026-12-27): 24 director interview questions in eight areas, one at a time with a soft clock, written or said aloud
+  (nothing is recorded). What a panel listens for comes from the server after the answer; the member ticks what they said, and is shown
+  which of their own stories fits. A guest can practise; a member's answers are kept.
+- **Hard conversations** (`#talk/dana`, `#talk/rivals`, `#talk/ending`): someone struggling, two leads who want the same area, a product that ends.
+  Seven turns, three things to say each time, and the other person reacts by written rules (client_code/talkkit.py). No AI. Then you write the
+  message that follows. Practice, not HR or legal advice.
+- **Budget and headcount lab** (`#budget`): take 20% ($1.8 million) out of a made-up product line and tell the team. The sums and every consequence follow
+  rules shown on the page (client_code/budgetkit.py, checked again on the server).
+- **Level map** (`#level`): eight questions about what you decide today beside a director's scope, how it was worked out, and three modules to read first.
+- **Decision journal** (`#decisions`, members): what you decided, what you expect, how sure you are. It can be corrected for a day; after 60 days the page
+  (and Home) asks what happened. No emails. Ten decisions are free.
+- **Weekly teardown** (`#teardown`, plain pages `/teardown` and `/teardown/<id>`): one public product decision a week with sources, chosen by date.
+  Members comment and report; three reports hide a comment until an admin has looked. Written up to the week of 8 February 2027 (server_code/content_teardowns.py).
+- **One-pager check** (`#studio/paste`): paste a strategy, see which of ten things are on the page. Plain rules, on the device; nothing is stored unless you save it.
+- **Written review** (`#review`): one case read by the person who runs the app. Off until Admin > Written reviews has places, a price, delivery days and refund words.
+  Without the Stripe key it only collects interest. The last place can't be sold twice.
+- **Hiring manager notes** (`#notes`): hidden until an admin has entered a real person with proof of their permission.
 - **Dashboard** (`#home`): one next step beside your latest portfolio run, then rank (Associate PM → VP of Product) and XP, streak, drills due, this week of the study plan,
   exams ready, continue where you left off, every program's progress, credentials, case of the day, Honour Roll.
 - **Study plan** (`#plan`): background (PM 3+ years, senior/group PM, design/eng/data leader, founder/GM), goal (become
@@ -123,11 +141,11 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
   saved as an attempt under its challenge. The dashboard shows the latest readiness score and loop verdict.
 
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes admin on first sign-in): overview, credentials (search,
-revoke/reinstate), feedback inbox (older messages), users, demo data (six fictional product leaders with progress and
+revoke/reinstate), feedback inbox (older messages), users, written reviews, reported comments, hiring managers (with the question sheet), demo data (six fictional product leaders with progress and
 certificates, marked as sample records).
 
 **Lifetime access** ($39 once; off until the App Secret `stripe_secret_key` is set, see server_code/lifetime_config.py): the
-second and third Portfolio company, a full Story Bank and more open Second Reader links. Programs, drills, labs, cases,
+second and third Portfolio company, a full Story Bank, more open Second Reader links and a journal beyond ten decisions. Programs, drills, labs, cases,
 exams and certificates stay free, and accounts made before the sale starts keep everything.
 
 **Names**: a name others can see is always one the person typed, never made from an email address (common.typed_name).
@@ -173,13 +191,14 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py, px.py (helpers over the JS engines)
                 Layouts/Shell; Pages: Landing, Auth, Home, Tracks, Module, Study, Challenge, Exam, Credentials, Certificate,
-                Verify, Cases, Library, Labs, Plan, Portfolio, Stories, Second, Profile, Admin; Components: Hero, Landscape, BetBoard, LabStage, Drill, Rubric,
+                Verify, Cases, Library, Labs, Plan, Portfolio, Stories, Second, Practice, Room, Talk, Budget, Level, Decisions, Teardown, Review, Notes, Profile, Admin; Components: Hero, Landscape, BetBoard, LabStage, Drill, Rubric,
                 Certificate, Seal, Ring, Bar; Items/* (cards and rows); Dialogs/LinkBox
 server_code/    content_core.py (Foundations), content_strategy/discovery/growth/business/org/influence/frontier.py
                 (the programs), content_cases.py (case files), content_library.py (the Library), Curriculum.py,
                 Learning.py, Exams.py, Credentials.py, Labs.py, Plan.py, Accounts.py, Admin.py, DemoData.py, Feedback.py,
                 common.py, SchemaCheck.py
-                Portfolio.py, Stories.py, SecondReader.py, CasePages.py, Lifetime.py
+                Portfolio.py, Stories.py, SecondReader.py, CasePages.py, Lifetime.py,
+                Room.py + content_room.py, Talks.py, BudgetLab.py, Levels.py, Decisions.py, Teardowns.py + content_teardowns.py, Reviews.py, ManagerNotes.py, Practice.py
 theme/assets/   app.css (tokens + pages + role layer), px-nd.css + px-nd.js (Portfolio, Story Bank, Second Reader, Home; the 3D), px-kit.js (diagrams, bet board hero, stamp, certificate, ring,
                 confetti), px-labs.js (the five labs), app-kit.js, icons.css (generated), theme.css (spinner), icon.svg + PNGs
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/ (flow, phone, admin, exam, a11y, design, seed)
