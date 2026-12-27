@@ -105,7 +105,7 @@ def save_decision(decision_id, data, stamp=None, client_day=None):
             return dict(C.fail(STALE), stale=_public(row, day))
         if row["closed"] or row["looked"] or not _editable(row):
             return C.fail("It is more than a day old, so it stays as you wrote it. That is the point: hindsight can't improve it.")
-        row.update(updated=C.now(), **vals)
+        row.update(updated=max(C.now(), row["updated"] + dt.timedelta(milliseconds=1)), **vals)   # always a new stamp, also within one clock tick
         return C.ok(decision=_public(row, day))
     if C.rate_limited("decision", 40, 3600):
         return C.fail("That's a lot of decisions in one hour. Come back later.")
