@@ -98,7 +98,7 @@ TALKS: list = [
                           (None, "Dana", "Fine.", "She writes something down and turns the notebook over.")],
                   "go": [(None, "formal")],
                   "opts": [
-                      _o("give", "The second product goes to Omar until the first of March. I'll tell her today. And if you ask me which comes first, you'll have an answer the same day.", {"open": 1, "fair": 1},
+                      _o("give", "The second product goes to Omar until the first of March. I'll tell Omar today. And if you ask me which comes first, you'll have an answer the same day.", {"open": 1, "fair": 1},
                          "You asked for something and gave something, with a name and a date. Now it is an agreement.", "relief"),
                       _o("see", "I'll see what I can do.", {"clear": -1},
                          "She has heard this before. She will plan as if the answer were no."),

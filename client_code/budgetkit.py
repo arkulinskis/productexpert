@@ -44,6 +44,15 @@ RULES = [
 ]
 
 
+def _the(name):
+    """Reports, but the Guest app and the Booking engine: how the name reads inside a sentence."""
+    return "the " + name if name in ("Guest app", "Booking engine") else name
+
+
+def _and(names):
+    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
+
+
 def start():
     """A plan is {"people": {team: people}, "cut": {line: thousands}, "end": [team ids]}."""
     return {"people": {t["id"]: t["people"] for t in TEAMS}, "cut": {s["id"]: 0 for s in SPEND}, "end": []}
@@ -185,7 +194,7 @@ def says(r):
         t = [x for x in TEAMS if x["name"] == name][0]
         out.append({"text": "%s ends. %s a year goes with it, and its customers have to be told." % ("The Guest app" if t["id"] == "guest" else name, money(t["rev"])), "tone": "mixed"})
     if r["thin"]:
-        out.append({"text": "Fewer than four people are left for new work in %s. They give about half." % " and ".join([", ".join(r["thin"][:-1]), r["thin"][-1]] if len(r["thin"]) > 1 else r["thin"]), "tone": "mixed"})
+        out.append({"text": "Fewer than four people are left for new work in %s. They give about half." % _and([_the(x) for x in r["thin"]]), "tone": "mixed"})
     return out
 
 

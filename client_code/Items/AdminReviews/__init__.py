@@ -36,7 +36,8 @@ class AdminReviews(AdminReviewsTemplate):
     def _settings(self, extra=None):
         changes = dict(extra or {})
         for name in ("places", "price", "days"):
-            v = (getattr(self, name + "_box").text or "").strip()
+            box = getattr(self, name + "_box").text   # a number box gives a number, an empty one None or ""
+            v = "" if box is None else str(box).strip()
             if v:
                 changes[name] = v
         changes["refund"] = self.refund_box.text or ""

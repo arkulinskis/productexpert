@@ -657,6 +657,14 @@ as_user(ana); bad(call("save_paste", None, "x", "tiny")); pd = ok(call("save_pas
 assert pd["title"] == "My strategy" and len(pd["doc"]["text"]) <= 12000 and pd["kind"] == "paste"
 as_user(bob); bad(call("save_paste", pd["id"], "x", "y" * 60)); bad(call("get_studio_doc", pd["id"]))
 
+# ---- the one-pager check: a loose word is not a choice, and a goal is called a goal
+_pk = importlib.import_module("app.pastekit")
+_r = {i["id"]: i["found"] for i in _pk.read("Small firms never send an invoice in their first month. We will grow revenue by 20% by June.")["items"]}
+assert not _r["choice"] and not _r["no"], _r
+assert any("goal" in m for m in _pk.read("Grow revenue by 20% by June.")["remarks"])
+_r = {i["id"]: i["found"] for i in _pk.read("We focus on one setup path instead of three. We won't build a mobile app this year.")["items"]}
+assert _r["choice"] and _r["no"], _r
+
 # ---- hiring manager notes: hidden until a real one, and never without proof of permission
 as_user(admin); bad(call("admin_save_manager_note", None, {"name": "Test Person", "role": "Head of product", "answers": ["A page of tools"], "published": True}), "no permission, no page")
 mn = ok(call("admin_save_manager_note", None, {"name": "Test Person", "role": "Head of product", "answers": ["A page of tools"]}))["note"]

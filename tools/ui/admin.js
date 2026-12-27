@@ -65,6 +65,12 @@
     type(visible('.anvil-role-ad-search-box'), 'nobody-matches-this'); visible('.anvil-role-ic-search button').click();
     await until(() => $$('.ad-user-row').length === 0, 'search narrows');
     ok(/0 people/.test(document.body.textContent), 'users: search');
+    await page('#admin/reviews', () => $$('.jb-admin input').length >= 3);
+    ok($$('.jb-admin input').length >= 3, 'written reviews: the settings');
+    await page('#admin/comments', () => /Teardowns are written up to/.test(document.body.textContent));
+    ok(true, 'comments: the reports list');
+    await page('#admin/notes', () => /Their permission/.test(document.body.textContent) && $$('.jb-admin textarea').length >= 7);
+    ok(true, 'hiring managers: the form asks for permission');
     await page('#admin/demo', () => $('.ad-demo'));
     ok(/Status:/.test($('.ad-demo').textContent), 'demo: status line');
     log.push('PASSED');

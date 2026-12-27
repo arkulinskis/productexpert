@@ -8,6 +8,10 @@ from ... import px, router, state
 STATUS = {"draft": "Not sent yet", "interest": "Noted", "reserved": "Waiting for payment", "paid": "Being reviewed", "delivered": "Your review is here", "refunded": "Refunded"}
 
 
+def _money(d):
+    return "$%d" % d["price"] if d["currency"] == "USD" else "%s %d" % (d["currency"], d["price"])
+
+
 class Review(ReviewTemplate):
     """#review: a written review of your own case by the person who runs the app. Hidden until the admin opens it; without a
     Stripe key it only takes a note of interest and names no price. #review/paid/<session> = back from Stripe, which is asked
@@ -43,9 +47,9 @@ class Review(ReviewTemplate):
         me = d["signed_in"]
         if d["on"]:
             pay = d["pay"]
-            px.set_text(n["price"], "%s %d" % (d["currency"], d["price"]) if pay else "Not open yet")
+            px.set_text(n["price"], _money(d) if pay else "Not open yet")
             px.set_text(n["left"], "%d of %d places free" % (d["left"], d["places"]) if pay else "We are finding out whether people want this")
-            px.set_text(n["days"], "Within %d days of paying, here on this page" % d["days"] if pay else "Write your case and we have a note of it. There is nothing to pay.")
+            px.set_text(n["days"], "Written within %d days of paying. You read it here on this page." % d["days"] if pay else "Write your case and we have a note of it. There is nothing to pay.")
             px.set_text(n["refund"], d["refund"] if pay else "")
             n["refund_row"].hidden, n["test"].hidden = not pay, not (pay and d["test"])
         self.new_button.visible = bool(d["on"] and me)
@@ -75,7 +79,7 @@ class Review(ReviewTemplate):
         self.pay_button.visible = bool(pay)
         full = bool(pay and self.d["left"] < 1)
         self.pay_button.enabled = not full
-        self.pay_button.text = "All places are taken" if full else "Save and pay %s %d" % (self.d["currency"], self.d["price"]) if pay else ""
+        self.pay_button.text = "All places are taken" if full else "Save and pay " + _money(self.d) if pay else ""
         self.save_button.text = "Save for later" if pay else "Send"
         self.save_button.role = ["btn"] if pay else ["btn", "btn-primary"]
         self.drop_button.visible = x is not None
