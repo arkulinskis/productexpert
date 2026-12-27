@@ -17,7 +17,7 @@ class TalkTurn(TalkTurnTemplate):
         n["why_box"].hidden = not t.get("open")
         if t.get("open"):
             n["why"].textContent = t["why"]
-            n["moves"].textContent = " · ".join(["%s %s%d" % (SHORT.get(k, k), "+" if v > 0 else "\u2212", abs(v)) for k, v in t["moves"]]) or "Nothing moved"
+            n["moves"].textContent = " · ".join(["%s %s%d" % (SHORT.get(k, k), "+" if v > 0 else "\u2212", abs(v)) for k, v in t["moves"]]) or ("Good, and there was nothing left to gain" if t.get("full") else "Nothing moved")
 
 
 SHORT = {"open": "Tells you the truth", "clear": "Knows what comes next", "fair": "Treated properly"}

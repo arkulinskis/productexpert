@@ -571,7 +571,7 @@ as_user(ana); ok(call("delete_room_answer", ra["id"]))
 # ---- hard conversations
 way = []
 while not TK.T.play("dana", way)["done"]:
-    way.append(TK.T.play("dana", way)["now"]["options"][0]["id"])
+    way.append(TK.T.TALK["dana"]["nodes"][[n for n, x in TK.T.TALK["dana"]["nodes"].items() if {o["id"] for o in x["opts"]} == {o["id"] for o in TK.T.play("dana", way)["now"]["options"]}][0]]["opts"][0]["id"])
 bad(call("save_talk", "dana", way[:-1], "")); bad(call("save_talk", "dana", ["x"] * 25, "")); bad(call("save_talk", ["dana"], way, "")); bad(call("save_talk", "dana", ["zz"] * 7, "")); bad(call("save_talk", "dana", [1] * 7, ""))
 run = ok(call("save_talk", "dana", way, "Hello Dana", today))
 assert run["xp_gained"] == 10 and ok(call("save_talk", "dana", way, "again", today))["xp_gained"] == 2 and run["run"]["ending"] == TK.T.play("dana", way)["ending"]["head"]
@@ -656,6 +656,17 @@ ok(call("admin_judge_comment", cm["id"], False)); assert not len(T.comment_repor
 as_user(ana); bad(call("save_paste", None, "x", "tiny")); pd = ok(call("save_paste", None, "", "Small firms leave us in the first month. " * 500))["doc"]
 assert pd["title"] == "My strategy" and len(pd["doc"]["text"]) <= 12000 and pd["kind"] == "paste"
 as_user(bob); bad(call("save_paste", pd["id"], "x", "y" * 60)); bad(call("get_studio_doc", pd["id"]))
+
+# ---- the conversations: neither the place nor the length of a line gives the good one away
+_spots, _long, _all = {0: 0, 1: 0, 2: 0}, 0, 0
+for _tid, _t in TK.T.TALK.items():
+    for _at, _node in _t["nodes"].items():
+        _s = TK.T.shown(_tid, _at, _node["opts"])
+        _best = max(_s, key=lambda o: sum(o["fx"].values()))
+        _all += 1
+        _spots[_s.index(_best)] += 1
+        _long += len(_best["text"]) == max(len(o["text"]) for o in _s)
+assert min(_spots.values()) >= 4 and _all * 0.2 <= _long <= _all * 0.5, (_spots, _long, _all)
 
 # ---- the one-pager check: a loose word is not a choice, and a goal is called a goal
 _pk = importlib.import_module("app.pastekit")
