@@ -102,7 +102,7 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
   account and sees the case, the answer and the criteria; not your marks, the model answer or your email, and your name only
   if you tick it. Links can be switched off or deleted. One open link is free.
 - **Practice** (`#practice`): every way to practise, sorted by what you need today. The account menu has this one link.
-- **Interview room** (`#room`, 2026-12-27): 24 director interview questions in eight areas, one at a time with a soft clock, written or said aloud
+- **Interview room** (`#room`, 2026-12-27): 24 director interview questions (strategy, people, conflict; eight themes), one at a time with a soft clock, written or said aloud
   (nothing is recorded). What a panel listens for comes from the server after the answer; the member ticks what they said, and is shown
   which of their own stories fits. A guest can practise; a member's answers are kept.
 - **Hard conversations** (`#talk/dana`, `#talk/rivals`, `#talk/ending`): someone struggling, two leads who want the same area, a product that ends.

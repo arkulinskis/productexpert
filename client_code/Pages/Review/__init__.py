@@ -49,7 +49,7 @@ class Review(ReviewTemplate):
             pay = d["pay"]
             px.set_text(n["price"], _money(d) if pay else "Not open yet")
             px.set_text(n["left"], "%d of %d places free" % (d["left"], d["places"]) if pay else "We are finding out whether people want this")
-            px.set_text(n["days"], "Written within %d days of paying. You read it here on this page." % d["days"] if pay else "Write your case and we have a note of it. There is nothing to pay.")
+            px.set_text(n["days"], "Written within %d days of paying. You read it here on this page." % d["days"] if pay else "Send your case, and we note that you want this. There is nothing to pay.")
             px.set_text(n["refund"], d["refund"] if pay else "")
             n["refund_row"].hidden, n["test"].hidden = not pay, not (pay and d["test"])
         self.new_button.visible = bool(d["on"] and me)
