@@ -11,7 +11,7 @@ SHARE_OWN, SHARE_ALL = 0.04, 0.01
 MAX_MOVE = 6          # how many people a team can grow by
 
 # id, name, what it does, people, cost of one person, people needed to keep what exists running, revenue, can it be ended
-TEAMS = [
+TEAMS: list = [
     {"id": "core", "name": "Booking engine", "line": "The part every marina uses, every day.", "people": 12, "cost": 150, "run": 5, "rev": 8200, "end": False},
     {"id": "pay", "name": "Payments", "line": "Deposits, invoices, refunds.", "people": 8, "cost": 160, "run": 4, "rev": 3400, "end": False},
     {"id": "guest", "name": "Guest app", "line": "Boaters book and check in by phone.", "people": 7, "cost": 145, "run": 3, "rev": 900, "end": True},
@@ -20,7 +20,7 @@ TEAMS = [
     {"id": "plat", "name": "Reliability", "line": "Servers, security, nights and weekends.", "people": 6, "cost": 165, "run": 5, "rev": 0, "end": False},
 ]
 # id, name, what it is, budget, step, how much can go before it hurts
-SPEND = [
+SPEND: list = [
     {"id": "open", "name": "Open posts", "line": "Four people you were allowed to hire and haven't.", "max": 600, "step": 150, "slack": 600},
     {"id": "cloud", "name": "Cloud and hosting", "line": "Servers, storage, backups.", "max": 900, "step": 50, "slack": 150},
     {"id": "agency", "name": "Outside testers", "line": "They test the booking engine before each release.", "max": 480, "step": 40, "slack": 120},
@@ -59,10 +59,14 @@ def _whole(v):
 def clean(plan):
     """(plan with whole numbers inside the limits, problem or None)."""
     plan = plan if isinstance(plan, dict) else {}
-    people = plan.get("people") if isinstance(plan.get("people"), dict) else {}
-    cut = plan.get("cut") if isinstance(plan.get("cut"), dict) else {}
-    end = plan.get("end") if isinstance(plan.get("end"), (list, tuple)) else []
-    out: dict = {"people": {}, "cut": {}, "end": [t["id"] for t in TEAMS if t["end"] and t["id"] in end]}
+    people, cut, end = plan.get("people"), plan.get("cut"), plan.get("end")
+    if not isinstance(people, dict):
+        people = {}
+    if not isinstance(cut, dict):
+        cut = {}
+    if not isinstance(end, (list, tuple)):
+        end = []
+    out = {"people": {}, "cut": {}, "end": [t["id"] for t in TEAMS if t["end"] and t["id"] in end]}
     for t in TEAMS:
         n = _whole(people.get(t["id"], t["people"]))
         if n is None or n < 0 or n > t["people"] + MAX_MOVE:

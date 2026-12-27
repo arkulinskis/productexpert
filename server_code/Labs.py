@@ -28,6 +28,9 @@ LABS = [
     {"id": "unit", "title": "Unit economics lab", "module": "biz-economics", "fig": "pnl", "minutes": 8,
      "blurb": "Two segments, one budget. Change price, churn, gross margin and acquisition cost to see LTV, LTV:CAC and payback move.",
      "goal": "Get the new self-serve segment to LTV:CAC of 3 or more with payback under 12 months, using realistic levers."},
+    {"id": "budget", "title": "Budget and headcount lab", "module": "com-board", "fig": "pnl", "minutes": 20, "href": "#budget",
+     "blurb": "Your product line has to cost 20% less a year. Decide where it comes from, see what follows, then write what the team reads tomorrow.",
+     "goal": "Find $1.8m a year, and explain it to the people it concerns."},   # its own page; saved by BudgetLab.save_budget
 ]
 LAB_BY_ID = {x["id"]: x for x in LABS}
 
@@ -71,7 +74,7 @@ def get_lab(lab_id):
 @anvil.server.callable(require_user=True)
 def save_lab_run(lab_id, score, detail=None, client_day=None):
     me = C.require_user()
-    if lab_id not in LAB_BY_ID:
+    if lab_id not in LAB_BY_ID or LAB_BY_ID[lab_id].get("href"):
         return C.fail("That lab doesn't exist.")
     try:
         score = max(0, min(100, int(score)))

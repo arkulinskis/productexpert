@@ -7,7 +7,7 @@ SOURCE = {"label": "GitLab handbook: Product Management Leadership (Group Manage
           "url": "https://handbook.gitlab.com/job-description-library/product/product-management-leadership/", "checked": "27 December 2026"}
 TOP = 3
 # id, name, the question, four answers from narrow to a director's, modules for it (in order), programs it belongs to
-SIDES = [
+SIDES: list = [
     {"id": "scope", "name": "What you answer for", "ask": "If it goes wrong, what lands on your desk?", "modules": ["str-portfolio", "core-judgement"], "tracks": ["str", "core"],
      "steps": ["A feature, or one part of a product", "One product or area, with one team", "Several teams whose work has to fit together", "A whole product line, and what it does for the business"]},
     {"id": "horizon", "name": "How far ahead", "ask": "How far ahead do your decisions reach?", "modules": ["str-kernel", "str-dynamics"], "tracks": ["str"],
@@ -25,7 +25,7 @@ SIDES = [
     {"id": "system", "name": "How work gets decided", "ask": "Who set up the way your teams plan and decide?", "modules": ["org-cadence", "org-design"], "tracks": ["org"],
      "steps": ["It was there when I came", "I run the planning for my team", "I changed how several teams plan together", "I designed it: who decides what, how often, and what happens when it's late"]},
 ]
-SIDE = {s["id"]: s for s in SIDES}
+SIDE: dict = {s["id"]: s for s in SIDES}
 
 HOW = [
     "Each answer is a step from 1 to 4. Step 4 is what we describe as a director's scope. The gap is the number of steps in between.",

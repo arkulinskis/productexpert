@@ -14,6 +14,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Curriculum as K
+from . import pastekit
 from . import redpen
 
 MAX_DOCS = 60
@@ -150,6 +151,29 @@ def save_studio_doc(doc_id, brief_id, doc, title=None, client_day=None):
         add_xp(me, XP_FIRST_B, today(client_day))
         gained = XP_FIRST_B
     return C.ok(doc=_doc_public(row, full=True), result=result, xp_gained=gained)
+
+
+@anvil.server.callable(require_user=True)
+@tables.in_transaction
+def save_paste(doc_id, title, text):
+    """Keep a pasted strategy, because the member asked for it. No score: the checklist only says what is on the page."""
+    me = C.require_user()
+    body = C.text(text, pastekit.MAX_TEXT, multiline=True)
+    if len(body) < 40:
+        return C.fail("There is nothing to save yet.")
+    if C.rate_limited("studio_save", 40, 3600):
+        return C.fail("That's a lot of saves in one hour. Take a break and come back.")
+    name = C.text(title, 120) or "My strategy"
+    row = _own(doc_id, me) if doc_id else None
+    if doc_id and (row is None or row["kind"] != "paste"):
+        return C.fail("That document isn't yours, or it was deleted.")
+    if row is None:
+        if len(app_tables.studio_docs.search(user=me)) >= MAX_DOCS:
+            return C.fail("You have %d saved documents. Delete a few first." % MAX_DOCS)
+        row = app_tables.studio_docs.add_row(user=me, kind="paste", brief=None, title=name, doc={"text": body}, score=None, grade=None, created=C.now(), updated=C.now(), xp_awarded=False, is_demo=False)
+    else:
+        row.update(title=name, doc={"text": body}, updated=C.now())
+    return C.ok(doc=_doc_public(row, full=True))
 
 
 @anvil.server.callable(require_user=True)

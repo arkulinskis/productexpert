@@ -116,7 +116,7 @@ def get_dashboard(client_day=None):
                             for k, v in sorted(creds.items(), key=lambda kv: kv[1]["issued"] or "")],
             "week": [{"day": d.isoformat(), "active": d in seen_days} for d in week],
             "case": K.case_brief(case), "honour": _honour(6), "plan": _plan(me), "check": _check(me), "loop": _loop(me),
-            "portfolio": _portfolio(me), "second": _second(me)}
+            "portfolio": _portfolio(me), "second": _second(me), "decision": _decision(me, day)}
 
 
 def _check(me):
@@ -137,6 +137,11 @@ def _portfolio(me):
 def _second(me):
     from . import SecondReader
     return SecondReader.new_marks(me)
+
+
+def _decision(me, day):
+    from . import Decisions
+    return Decisions.due_brief(me, day)
 
 
 def _plan(me):

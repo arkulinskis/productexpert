@@ -8,7 +8,7 @@ MAX_TEXT = 12000
 ONE_PAGE = 700   # words
 
 # id, what should be there, the question to answer when it is missing, the rule in words, source key in redpen.SRC, module
-LIST = [
+LIST: list = [
     {"id": "problem", "name": "The problem", "gap": "What is hard right now, in one sentence, without your solution in it?", "rule": "a sentence with a word such as problem, losing, slow, fell, risk, too many", "src": "rumelt", "module": "str-kernel"},
     {"id": "evidence", "name": "Evidence for it", "gap": "Which number, or what customers said, shows that the problem is real today?", "rule": "a sentence with a number that isn't a goal or a date, or with interviews, survey, data", "src": "rumelt", "module": "dsc-assumptions"},
     {"id": "who", "name": "Which customers", "gap": "Which customers is this for, and which not?", "rule": "a sentence that names a kind of customer: small, large, new, segment, teams, firms, buyers", "src": "martin", "module": "biz-positioning"},

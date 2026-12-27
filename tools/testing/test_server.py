@@ -21,7 +21,8 @@ _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
 for _name in ("pfmodel.py", "storykit.py"):
     shutil.copy(PROJECT / "client_code" / _name, _tmp / "app" / _name)
-shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
+for _name in ("redpen", "budgetkit", "levelkit", "pastekit", "talkkit", "wordcheck"):
+    shutil.copy(PROJECT / "client_code" / (_name + ".py"), _tmp / "app" / (_name + ".py"))  # client modules the server imports (one package in Anvil)
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
@@ -332,7 +333,7 @@ assert call("get_library")["saved"] == [], "reading lists are per person"
 
 as_user(None)
 labs = call("get_labs")
-assert len(labs["labs"]) == 5 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
+assert len(labs["labs"]) == 6 and all(x["best"] is None and x["module_title"] for x in labs["labs"])
 assert ok(call("get_lab", "peek"))["lab"]["track"] == "dsc"
 bad(call("get_lab", "nope"))
 as_user(ana)
@@ -545,6 +546,173 @@ assert [("model" in r["challenge"]) for r in deb] == [True, True, False, True], 
 fin = ok(call("finish_loop", lid, [[True] * 9] * 4, today))["loop"]
 assert fin["rounds"][2]["score"] == 0 and "model" not in fin["rounds"][2]["challenge"]
 
+# ---------------------------------------------------------------------------------- round 2: the interview room
+RM, TK, BL, LV, DC, TD, RV, MN = (M[x] for x in ("Room", "Talks", "BudgetLab", "Levels", "Decisions", "Teardowns", "Reviews", "ManagerNotes"))
+for q in RM.Q.QUESTIONS:
+    assert q["module"] in K.MODULES and q["theme"] in RM.S.THEME and len(q["listen"]) == 5 and len(q["flags"]) == 2, q["id"]
+as_user(None)
+room = call("get_room")
+assert len(room["questions"]) == 24 and "listen" not in json.dumps(room) and RM.Q.QUESTIONS[0]["really"] not in json.dumps(room), "nothing is given away before an answer"
+bad(call("reveal_room", "s-ninety", "short", 5)); bad(call("reveal_room", ["x"], "x" * 50, 0)); bad(call("reveal_room", "s-ninety", None, "nan?"))
+assert len(ok(call("reveal_room", "s-ninety", "I would talk to the ten largest customers first, then to the leads.", 0))["told"]["listen"]) == 5
+ok(call("reveal_room", "s-ninety", "", 25), "spoken")
+as_user(ana)
+ra = ok(call("save_room_answer", "s-ninety", "I would talk to customers first. " * 300, True, 10 ** 7, [True, True, False, True, False, True, True], today))["answer"]
+full = ok(call("get_room_answer", ra["id"]))["answer"]
+assert ra["score"] == 60 and ra["seconds"] == RM.MAX_SECONDS and len(full["answer"]) == RM.MAX_TEXT
+bad(call("save_room_answer", "nope", "x" * 50, False, 0, [])); bad(call("save_room_answer", "s-ninety", "", False, None, None))
+room = call("get_room")
+assert [a["avg"] for a in room["areas"]] == [60, None, None] and room["areas"][0]["module"]["id"] == "core-judgement"
+assert "stop" not in [g["id"] for g in room["gaps"]] and "conflict" in [g["id"] for g in room["gaps"]], "Ana has a story about stopping, none about conflict"
+as_user(bob)
+bad(call("get_room_answer", ra["id"])); bad(call("delete_room_answer", ra["id"])); assert not call("get_room")["answers"]
+as_user(ana); ok(call("delete_room_answer", ra["id"]))
+
+# ---- hard conversations
+way = []
+while not TK.T.play("dana", way)["done"]:
+    way.append(TK.T.play("dana", way)["now"]["options"][0]["id"])
+bad(call("save_talk", "dana", way[:-1], "")); bad(call("save_talk", "dana", ["x"] * 25, "")); bad(call("save_talk", ["dana"], way, "")); bad(call("save_talk", "dana", ["zz"] * 7, "")); bad(call("save_talk", "dana", [1] * 7, ""))
+run = ok(call("save_talk", "dana", way, "Hello Dana", today))
+assert run["xp_gained"] == 10 and ok(call("save_talk", "dana", way, "again", today))["xp_gained"] == 2 and run["run"]["ending"] == TK.T.play("dana", way)["ending"]["head"]
+as_user(bob); bad(call("get_talk", run["run"]["id"])); bad(call("delete_talk", run["run"]["id"])); assert not call("get_talks")["items"]
+as_user(ana); assert ok(call("get_talk", run["run"]["id"]))["run"]["path"] == way; ok(call("delete_talk", run["run"]["id"]))
+
+# ---- the budget lab: the sums, worked out here a second time without the module's own code
+B = BL.B
+assert sum(t["people"] * t["cost"] for t in B.TEAMS) + sum(s["max"] for s in B.SPEND) == B.BUDGET == 9000 and B.TARGET * 5 == B.BUDGET and sum(t["rev"] for t in B.TEAMS) == B.REVENUE == 13000
+for p in B.PLANS:
+    plan, why = B.clean(p["plan"]); assert not why, why
+    r = B.result(plan)
+    cost, was = {t["id"]: t["cost"] for t in B.TEAMS}, {t["id"]: t["people"] for t in B.TEAMS}
+    by_hand = sum((was[k] - plan["people"][k]) * cost[k] for k in was) + sum(plan["cut"].values())
+    assert r["saving"] == by_hand >= B.TARGET and r["jobs"] == sum(was.values()) - sum(plan["people"].values()) and r["exit"] == 50 * r["jobs"] and r["first_year"] == r["saving"] - r["exit"], p["name"]
+    assert r["jobs"] + r["moved"] == sum(max(0, was[k] - plan["people"][k]) for k in was)
+mv = B.PLANS[2]["plan"]
+assert B.result(B.clean(mv)[0])["jobs"] == 7 and B.result(B.clean(mv)[0])["moved"] == 4 and "Seven people" in B.MODEL and "Four of the people" in B.MODEL, "the example message is about this plan"
+msg = "We are ending Reports on 31 March. Seven people lose their jobs, and I spoke to each of them this morning before I wrote this."
+bad(call("save_budget", B.start(), msg)); bad(call("save_budget", mv, "too short")); bad(call("save_budget", {"people": {"core": 10 ** 9}}, msg)); bad(call("save_budget", "junk", msg)); bad(call("save_budget", dict(mv, people=dict(mv["people"], core=float("inf"))), msg))
+one = ok(call("save_budget", mv, msg, today)); assert one["xp_gained"] == M["Labs"].LAB_XP and [x for x in call("get_labs")["labs"] if x["id"] == "budget"][0]["best"] == 100
+bad(call("save_lab_run", "budget", 100), "only with a plan that works")
+as_user(bob); bad(call("delete_budget_run", one["run"]["id"])); assert not call("get_budget_runs")["items"]
+
+# ---- the level map
+as_user(None); lvl = call("get_level"); assert all(m in lvl["modules"] for s in LV.V.SIDES for m in s["modules"]) and not lvl["maps"]
+ans = {s["id"]: 1 for s in LV.V.SIDES}; ans["money"] = 0
+three = LV.V.first_three(ans); assert three[0]["module"] == "biz-economics" and len(three) == 3 and len({x["side"] for x in three}) == 3
+assert LV.V.first_three(ans, done=["biz-economics"])[0]["module"] == "com-board" and LV.V.first_three({s["id"]: 3 for s in LV.V.SIDES}, done=list(K.MODULES)) == []
+assert LV.V.first_three({s["id"]: 1 for s in LV.V.SIDES}, missed_tracks=["inf"])[0]["module"] == "inf-exec"
+as_user(ana); bad(call("save_level", {"money": 1})); bad(call("save_level", None)); bad(call("save_level", dict(ans, money=4))); lid2 = ok(call("save_level", ans))["id"]
+as_user(bob); bad(call("delete_level", lid2)); assert not call("get_level")["maps"]
+
+# ---- the decision journal
+as_user(ana)
+dec = {"title": "One onboarding for all plans", "choice": "We build one setup path and end the other two.", "why": "Three paths, three teams.", "expected": "First invoice within a week goes from 38 to 50 of 100.", "sure": 70, "decided": today}
+for junk in ({"title": ""}, {"sure": 71}, {"sure": True}, {"decided": "2099-01-01"}, {"decided": "x"}, {"expected": ""}):
+    bad(call("save_decision", None, dict(dec, **junk), None, today), str(junk))
+d1 = ok(call("save_decision", None, dec, None, today))["decision"]
+assert d1["look_on"] == (dt.date.fromisoformat(today) + dt.timedelta(days=60)).isoformat() and not d1["due"] and d1["editable"] and call("get_dashboard")["decision"] is None
+d2 = ok(call("save_decision", d1["id"], dict(dec, sure=80), d1["stamp"], today))["decision"]
+r = bad(call("save_decision", d1["id"], dict(dec, sure=50), d1["stamp"], today), "an older tab must not win"); assert r["stale"]["sure"] == 80
+row = T.decisions.search()[0]
+row.update(created=now - dt.timedelta(days=61), look_on=dt.date.fromisoformat(today))
+bad(call("save_decision", d1["id"], dict(dec, expected="What I always said would happen."), d2["stamp"], today), "hindsight")
+assert call("get_dashboard", today)["decision"] == {"n": 1, "title": dec["title"]} and call("get_practice", today)["due"]["n"] == 1
+bad(call("look_back", d1["id"], "It went to 47 of 100.", "great", True, "", d2["stamp"], today)); bad(call("look_back", d1["id"], "It went to 47 of 100.", "worse", None, "", d2["stamp"], today)); bad(call("look_back", d1["id"], "It went to 47 of 100.", "worse", True, "", d1["stamp"], today))
+e = ok(call("look_back", d1["id"], "Too few new customers to say.", "early", None, "", d2["stamp"], today)); assert not e["decision"]["closed"] and not e["decision"]["due"] and e["xp_gained"] == 0
+f = ok(call("look_back", d1["id"], "It went to 47 of 100.", "worse", True, "Ask sooner", e["decision"]["stamp"], today)); assert f["decision"]["closed"] and not f["decision"]["editable"]
+bad(call("look_back", d1["id"], "Again, it went well", "better", True, "", f["decision"]["stamp"], today))
+as_user(bob); bad(call("save_decision", d1["id"], dec, f["decision"]["stamp"], today)); bad(call("look_back", d1["id"], "x" * 20, "as", True, "", f["decision"]["stamp"])); bad(call("delete_decision", d1["id"])); assert not call("get_decisions")["items"]
+assert DC.tally([{"closed": True, "verdict": v, "sure": s, "again": True} for v, s in (("as", 90), ("worse", 70), ("better", 80), ("early", 10))]) == {"n": 3, "need": 0, "sure": 80, "good": 2, "pct": 67, "again": 3}
+_gate = LT.gate_on; LT.gate_on = lambda s=None: True
+as_user(late)
+for n in range(DC.FREE_DECISIONS):
+    ok(call("save_decision", None, dict(dec, title="Decision %d" % n), None, today))
+bad(call("save_decision", None, dec, None, today), "the eleventh is lifetime"); LT.gate_on = _gate
+
+# ---- the weekly teardown
+for t in TD.TEARDOWNS:
+    assert dt.date.fromisoformat(t["start"]).weekday() == 0 and t["module"] in K.MODULES and t["sources"] and all(s[1].startswith("https://") for s in t["sources"]), t["id"]
+    assert TD.P.e(t["ask"]) in TD.teardown_html(t)
+later = TD.TEARDOWNS[-1]
+assert len(TD.published(dt.date(2026, 12, 27))) == 1 and TD.published(dt.date(2027, 1, 4))[0]["id"] == "slack-plans"
+as_user(None)
+cur = ok(call("get_teardown"))
+if later not in TD.published():
+    bad(call("get_teardown", later["id"]), "not out yet"); assert later["title"] not in TD.index_html() and later["id"] not in json.dumps(cur)
+tid = cur["teardown"]["id"]
+as_user(bob)
+bad(call("add_comment", tid, "short")); bad(call("add_comment", tid, "Look at https://example.com for the whole story")); bad(call("add_comment", "nope", "x" * 40))
+cm = ok(call("add_comment", tid, "I would have shown each customer their own next bill first. " + "x" * 3000))["comment"]
+assert len(cm["text"]) == TD.LIMIT and "bob@" not in json.dumps(cm) and cm["name"] == M["common"].name_of(bob)
+as_user(None); g = call("get_teardown", tid); assert g["count"] == 1 and g["comments"] == [], "a guest sees how many, not what"
+as_user(ana); bad(call("delete_comment", cm["id"])); bad(call("report_comment", cm["id"], "x")); ok(call("report_comment", cm["id"], "rude")); assert call("report_comment", cm["id"], "rude")["already"] and len(call("get_teardown", tid)["comments"]) == 1
+as_user(late); ok(call("report_comment", cm["id"], "rude")); as_user(admin); assert ok(call("report_comment", cm["id"], "wrong"))["hidden"]
+as_user(bob); assert not call("get_teardown", tid)["comments"]
+as_user(admin); a = call("admin_comments"); assert a["waiting"] == 1 and len(a["items"][0]["reports"]) == 3; ok(call("admin_judge_comment", cm["id"], True)); assert len(call("get_teardown", tid)["comments"]) == 1
+ok(call("admin_judge_comment", cm["id"], False)); assert not len(T.comment_reports.search()) and not len(T.teardown_comments.search())
+
+# ---- a pasted strategy
+as_user(ana); bad(call("save_paste", None, "x", "tiny")); pd = ok(call("save_paste", None, "", "Small firms leave us in the first month. " * 500))["doc"]
+assert pd["title"] == "My strategy" and len(pd["doc"]["text"]) <= 12000 and pd["kind"] == "paste"
+as_user(bob); bad(call("save_paste", pd["id"], "x", "y" * 60)); bad(call("get_studio_doc", pd["id"]))
+
+# ---- hiring manager notes: hidden until a real one, and never without proof of permission
+as_user(admin); bad(call("admin_save_manager_note", None, {"name": "Test Person", "role": "Head of product", "answers": ["A page of tools"], "published": True}), "no permission, no page")
+mn = ok(call("admin_save_manager_note", None, {"name": "Test Person", "role": "Head of product", "answers": ["A page of tools"]}))["note"]
+as_user(None); assert not call("get_manager_notes")["items"] and not call("get_practice")["notes"]
+as_user(admin); proof = {"permission_words": "Yes, you can show this with my name.", "permission_how": "By email", "permission_on": today}
+bad(call("admin_save_manager_note", mn["id"], dict(proof, name="Test Person", role="Head of product", answers=["A page of tools"], published=True, permission_on="2099-01-01")))
+ok(call("admin_save_manager_note", mn["id"], dict(proof, name="Test Person", role="Head of product", answers=["A page of tools"], published=True)))
+as_user(None); pub = call("get_manager_notes")["items"]; assert len(pub) == 1 and "permission" not in json.dumps(pub), "the proof stays with the admin"
+as_user(admin); ok(call("admin_delete_manager_note", mn["id"]))
+
+# ---- written reviews: off, then interest only, then paid, one place, with a pretend Stripe
+as_user(ana); case = ("Two plans or one?", "Would you sell this as one plan or as two?", "We sell to small firms. " * 40)
+assert call("get_review") == {"ok": True, "on": False, "signed_in": True, "items": []}; bad(call("save_review_case", None, *case), "off")
+as_user(admin); bad(call("admin_review_settings", {"on": True}), "not before it is filled in")
+for junk in ({"price": 0}, {"price": 2001}, {"price": "x"}, {"places": 21}, {"days": 0}, {"price": float("inf")}):
+    bad(call("admin_review_settings", junk), str(junk))
+ok(call("admin_review_settings", {"price": 120, "places": 1, "days": 7, "refund": "Your money back if it isn't there in seven days."})); assert call("get_review")["on"] is False; ok(call("admin_review_settings", {"on": True}))
+as_user(ana); off = call("get_review"); assert off["on"] and not off["pay"] and "price" not in off, "without a key there is no price"
+bad(call("save_review_case", None, "Two plans", "?", case[2])); ca = ok(call("save_review_case", None, *case))["item"]; assert ca["status"] == "interest"; bad(call("review_checkout", ca["id"]))
+_key, _st, sess = LT.stripe_key, LT._stripe, {}
+
+
+def pretend(path, fields=None, method="POST"):
+    if path == "checkout/sessions":
+        f = dict(fields); sid = "cs_test_%d" % (len(sess) + 1)
+        sess[sid] = {"id": sid, "url": "https://checkout.stripe.test/" + sid, "status": "open", "payment_status": "unpaid", "amount_total": int(f["line_items[0][price_data][unit_amount]"]), "metadata": {"review": f["metadata[review]"]}, "payment_intent": None}
+        return sess[sid]
+    if path.endswith("/expire"):
+        sess[path.split("/")[2]]["status"] = "expired"; return {}
+    return {} if path == "refunds" else sess[path.split("/")[-1]]
+
+
+LT.stripe_key, LT._stripe = (lambda: "sk_test_x"), pretend
+as_user(bob); bad(call("review_checkout", ca["id"]), "someone else's case"); cb = ok(call("save_review_case", None, *case))["item"]; assert cb["status"] == "draft" and call("get_review")["left"] == 1
+as_user(ana); assert "cs_test_1" in ok(call("review_checkout", ca["id"]))["url"] and "cs_test_1" in ok(call("review_checkout", ca["id"]))["url"], "the same page again, not a second one"
+as_user(bob); bad(call("review_checkout", cb["id"]), "the only place is taken"); bad(call("review_confirm", "cs_test_1"), "not Bob's payment")
+as_user(ana); bad(call("review_confirm", "cs_test_1"), "not paid yet"); bad(call("save_review_case", ca["id"], *case)); bad(call("delete_review_case", ca["id"]))
+T.case_reviews.get(session="cs_test_1").update(reserved_until=now - dt.timedelta(minutes=1))
+as_user(bob); assert "cs_test_2" in ok(call("review_checkout", cb["id"]))["url"], "Ana's place lapsed: Stripe closed her page first"; assert sess["cs_test_1"]["status"] == "expired"
+sess["cs_test_2"].update(status="complete", payment_status="paid", payment_intent="pi_2")
+T.case_reviews.get(session="cs_test_2").update(reserved_until=now - dt.timedelta(minutes=1))
+as_user(ana); bad(call("review_checkout", ca["id"]), "Bob had paid: his place is his, although the clock ran out")
+bad(call("lifetime_confirm", "cs_test_2"), "a review doesn't buy lifetime access")
+as_user(bob); mine = ok(call("review_confirm", "cs_test_2"))["item"]; assert mine["status"] == "paid" and mine["due"] and ok(call("review_confirm", "cs_test_2"))
+as_user(ana); assert cb["id"] not in json.dumps(call("get_review")) and call("get_review")["left"] == 0
+as_user(admin); adm = call("admin_reviews"); assert adm["taken"] == 1 and "Ana" not in json.dumps(adm["items"]), "a draft is not shown to the admin"
+bad(call("admin_deliver_review", cb["id"], "Nice.")); ok(call("admin_deliver_review", cb["id"], "One plan. " * 40)); assert call("get_review")["left"] == 1
+as_user(bob); assert "One plan" in call("get_review")["items"][0]["review"]; assert ok(call("delete_review_case", cb["id"]))["gone"] is False; assert not T.case_reviews.get(session="cs_test_2")["case_text"]
+as_user(admin); ok(call("admin_refund_review", cb["id"])); ok(call("admin_review_settings", {"on": False})); as_user(ana); assert not call("get_review")["on"]
+LT.stripe_key, LT._stripe = _key, _st
+
+for fn, need in (("save_room_answer", 6), ("save_talk", 3), ("save_budget", 2), ("save_level", 1), ("get_decisions", 0), ("save_decision", 2), ("add_comment", 2), ("save_paste", 3), ("save_review_case", 4), ("review_checkout", 1)):
+    as_user(None); assert denied(fn, *[None] * need), fn
+for fn, need in (("admin_reviews", 0), ("admin_review_settings", 1), ("admin_deliver_review", 2), ("admin_refund_review", 1), ("admin_comments", 0), ("admin_judge_comment", 2), ("admin_manager_notes", 0), ("admin_save_manager_note", 2), ("admin_delete_manager_note", 1)):
+    as_user(ana); assert denied(fn, *[None] * need), fn
+
 # ---------------------------------------------------------------------------------- the case files as plain pages
 CP = importlib.import_module("server_code.CasePages") if "server_code" in M["Learning"].__name__ else importlib.import_module(M["Learning"].__name__.rsplit(".", 1)[0] + ".CasePages")
 for c in CP.CASES:
@@ -555,7 +723,7 @@ assert CP.casebook_html().count("<li>") == len(CP.CASES) and "/case/sonos" in CP
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
-          "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
+          "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab", "get_room", "reveal_room", "get_level", "get_teardown", "get_review", "get_manager_notes", "get_practice",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs", "lifetime_status", "lifetime_confirm",
           "get_portfolio", "get_second_read", "mark_second_read"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
