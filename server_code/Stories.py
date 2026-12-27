@@ -35,6 +35,7 @@ def get_stories():
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def save_story(story_id, story):
     me = C.require_user()
     if not isinstance(story, dict):
@@ -60,6 +61,7 @@ def save_story(story_id, story):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def practise_story(story_id, points, client_day=None):
     """One spoken or written run-through, rated by the member. Nothing they said is sent."""
     me = C.require_user()

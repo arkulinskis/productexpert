@@ -62,6 +62,7 @@ def _may_open(me):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def start_second_read(attempt_id, show_name=False):
     """A link for one recorded attempt at a challenge."""
     me = C.require_user()
@@ -89,6 +90,7 @@ def my_second_reads():
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def set_second_read(code, active):
     me = C.require_user()
     row = _own(code, me)
@@ -129,6 +131,7 @@ def get_second_read(code):
 
 
 @anvil.server.callable
+@tables.in_transaction
 def mark_second_read(code, points, strong, missing, reader=None):
     """Public: the reader's marks. No account; the name is whatever they type, or none."""
     row = app_tables.second_reads.get(code=C.text(code, 40))

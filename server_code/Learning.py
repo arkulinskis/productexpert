@@ -208,6 +208,7 @@ def get_study(scope, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def rate_item(item_id, knew, client_day=None):
     me = C.require_user()
     if item_id not in K.ITEMS:
@@ -234,6 +235,7 @@ def rate_item(item_id, knew, client_day=None):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def mark_read(module_id, client_day=None):
     me = C.require_user()
     if module_id not in K.MODULES:
@@ -289,6 +291,7 @@ def score_points(points, n):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_challenge(challenge_id, answer, points, client_day=None):
     me = C.require_user()
     ch = K.CHALLENGES.get(challenge_id)

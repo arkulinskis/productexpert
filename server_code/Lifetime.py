@@ -370,6 +370,8 @@ def lifetime_confirm(session_id):
     except Exception as e:
         print("Lifetime confirm failed: %r" % (e,))
         return C.fail("We couldn't check the payment yet. Refresh in a minute.")
+    if (session.get("metadata") or {}).get("lifetime") != "1":   # another product sold with the same key (a written review)
+        return C.fail("That payment wasn't for lifetime access.")
     pi = session.get("payment_intent") if isinstance(session.get("payment_intent"), dict) else None
     row = _record(session, pi)
     if row is None:

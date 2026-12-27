@@ -218,6 +218,7 @@ def get_loop(loop_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def submit_loop_round(loop_id, index, answer, seconds):
     """Hand in the current round (late is fine: the timer is soft). Short or empty answers are kept but score 0."""
     me = C.require_user()
@@ -253,6 +254,7 @@ def loop_debrief(loop_id):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def finish_loop(loop_id, points, client_day=None):
     """Score each round from the rubric ticks, record the answers as challenge attempts and give the verdict."""
     from .Learning import _record_attempt, score_points, today

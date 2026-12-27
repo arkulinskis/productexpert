@@ -155,6 +155,7 @@ def play_quarter(run_id, q, alloc, why):
 
 
 @anvil.server.callable(require_user=True)
+@tables.in_transaction
 def rate_portfolio(run_id, points, client_day=None):
     """After the debrief: the member's own ticks on their notes. The first rated run of each company gives XP."""
     me = C.require_user()
