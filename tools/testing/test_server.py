@@ -744,7 +744,7 @@ assert CP.casebook_html().count("<li>") == len(CP.CASES) and "/case/sonos" in CP
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab", "get_room", "reveal_room", "get_level", "get_teardown", "get_review", "get_manager_notes", "get_practice",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs", "lifetime_status", "lifetime_confirm",
-          "get_portfolio", "get_second_read", "mark_second_read"}
+          "get_portfolio", "get_second_read", "mark_second_read", "recordings_page", "recordings_all", "recording_link",}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
