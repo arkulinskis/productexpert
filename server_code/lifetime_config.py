@@ -17,7 +17,7 @@ FREE = [
     "Four stories in your Story Bank, one open Second Reader link and ten decisions in your journal",
 ]
 PAID = [
-    "169 recordings: the course read aloud, 7 hours",
+    "220 recordings: the course read aloud, 8 hours",
     "Two longer Portfolio companies: a cut of eight people, and twelve new hires to place",
     "A Story Bank as big as you need",
     "Up to twenty Second Reader links open at once",
